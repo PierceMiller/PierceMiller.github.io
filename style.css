@@ -363,9 +363,21 @@ img,svg,video{max-width:100%}
 .quote-chip figcaption{margin-top:.55rem;color:var(--muted);font-size:.72rem}
 .quote-chip figcaption strong{color:var(--ink);font-weight:600}
 @media(max-width:900px){
- .hero-core{margin-bottom:8.2rem}
- .quote-chip{left:50%;right:auto;top:auto;bottom:-7.9rem;width:min(340px,92vw);transform:translateX(-50%) translateY(14px) scale(.94)}
+ .hero{padding-top:5rem}
+ .hero-core{width:min(300px,78vw);margin-bottom:10.6rem}
+ .core-readout{bottom:.7rem}
+ .quote-chip{left:50%;right:auto;top:auto;bottom:-10.2rem;width:min(350px,94vw);min-height:9.6rem;display:flex;flex-direction:column;justify-content:center;padding:.85rem 1rem;background:rgba(3,14,22,.94);border-color:rgba(34,211,238,.65);box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 28px rgba(34,211,238,.22);transform:translateX(-50%) translateY(14px) scale(.94);will-change:transform,opacity}
  .quote-chip.show{transform:translateX(-50%) translateY(0) scale(1)}
- .quote-chip::before{left:50%;right:auto;top:-4px;bottom:auto}
+ .quote-chip::before{left:50%;right:auto;top:-4px;bottom:auto;transform:translateX(-50%)}
+ .qc-label{opacity:1;font-size:.62rem}
+ .quote-chip blockquote{font-size:.92rem;line-height:1.5;color:#E6F2FB}
+ .quote-chip figcaption{color:#A9BCCB;font-size:.74rem}
+ .hero-status{margin-top:.4rem}
+}
+@media(max-width:480px){
+ .hero{padding:4.8rem .9rem 2rem}
+ .hero-name{font-size:15.5vw}
+ .hero-core{width:min(272px,74vw);margin-top:.2rem}
+ .hero-sub{font-size:.98rem}
 }
 @media(prefers-reduced-motion:reduce){.quote-chip{transition:none}}
