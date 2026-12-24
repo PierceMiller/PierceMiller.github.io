@@ -192,3 +192,78 @@ header h2 {
     display: block;
   }
 }
+/* Leave Pierce a message */
+.chatbot .leave-message {
+  border-top: 1px solid #ddd;
+  background: #fff;
+  padding: 10px 20px 70px;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+.leave-message-toggle {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: bold;
+  background: #25d366;
+}
+.leave-message-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.leave-message-form[hidden] {
+  display: none;
+}
+.leave-message-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #333;
+}
+.leave-message-form input,
+.leave-message-form textarea {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 0.95rem;
+  font-weight: normal;
+  outline: none;
+  resize: vertical;
+}
+.leave-message-form input:focus,
+.leave-message-form textarea:focus {
+  border-color: #25d366;
+}
+.leave-message-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #666;
+}
+.leave-message-status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #1a7f37;
+}
+.leave-message-status.error {
+  color: #721c24;
+}
+.leave-message-submit {
+  border: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: bold;
+  background: #f5593d;
+}
+.leave-message-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

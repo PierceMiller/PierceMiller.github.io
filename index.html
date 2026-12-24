@@ -236,6 +236,26 @@
 
       </li>
     </ul>
+    <div class="leave-message">
+      <button type="button" class="leave-message-toggle">Leave Pierce a message</button>
+      <form class="leave-message-form" hidden novalidate>
+        <label>
+          Your name
+          <input type="text" name="name" maxlength="100" autocomplete="name" required>
+        </label>
+        <label>
+          Your WhatsApp number
+          <input type="tel" name="whatsapp" maxlength="25" autocomplete="tel" placeholder="e.g. 021 123 4567" required>
+        </label>
+        <label>
+          Message
+          <textarea name="message" maxlength="2000" rows="3" required></textarea>
+        </label>
+        <p class="leave-message-note">Pierce can reply to you on WhatsApp.</p>
+        <p class="leave-message-status" role="status" aria-live="polite"></p>
+        <button type="submit" class="leave-message-submit">Send message</button>
+      </form>
+    </div>
     <div class="chat-input">
       <textarea placeholder="Enter a message..." spellcheck="false" required></textarea>
       <span id="send-btn" class="material-symbols-rounded">send</span>
