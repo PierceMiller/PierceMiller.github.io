@@ -323,3 +323,26 @@ img,svg,video{max-width:100%}
 .kw figcaption{margin-top:.65rem;color:var(--muted);font-size:.82rem}
 .kw figcaption strong{color:var(--ink);font-weight:600}
 @media(max-width:640px){.kind-words{padding:1.8rem 1rem}.kw blockquote{font-size:.94rem}}
+
+/* Proper hero: portrait-as-interface split */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);grid-template-areas:"name photo" "status photo" "sub photo" "ctas photo" "scroll photo";column-gap:clamp(2rem,5vw,5rem);align-items:center;text-align:left;min-height:100svh;padding:7.5rem clamp(1.2rem,6vw,6rem) 4rem;max-width:1600px;margin:0 auto}
+.hero-name{grid-area:name;font-size:clamp(4.5rem,10.5vw,11.5rem);align-self:end}
+.hero-line-back{-webkit-text-stroke:2px rgba(242,239,230,.7)}
+.hero-line-front{color:var(--ink)}
+.hero-photo{grid-area:photo;justify-self:end;width:min(520px,100%);height:min(72svh,760px);aspect-ratio:auto;margin:0;clip-path:polygon(0 0,calc(100% - 42px) 0,100% 42px,100% 100%,42px 100%,0 calc(100% - 42px));-webkit-mask-image:none;mask-image:none;background:radial-gradient(ellipse at 50% 22%,rgba(34,211,238,.35),transparent 60%),linear-gradient(180deg,#12233a,#070B11);box-shadow:0 40px 100px rgba(0,0,0,.55)}
+.hero-photo img{object-position:center 18%;filter:grayscale(.55) contrast(1.12) brightness(.94)}
+.hero-photo::after{background:linear-gradient(180deg,rgba(34,211,238,.18),transparent 38%,rgba(7,11,17,.72) 92%)}
+.hero-photo::before{content:"";position:absolute;inset:18px;border:1px solid rgba(34,211,238,.35);z-index:3;pointer-events:none;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px))}
+.hero-terminal{z-index:4}
+.hero-status{grid-area:status;justify-self:start;margin-top:1.4rem}
+.hero-sub{grid-area:sub;margin:1.2rem 0 0;max-width:560px}
+.hero-ctas{grid-area:ctas;justify-content:flex-start;margin-top:1.6rem}
+.scroll-cue{grid-area:scroll;justify-self:start;margin-top:2rem}
+.corner{position:absolute;z-index:2}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;grid-template-areas:"name" "photo" "status" "sub" "ctas";min-height:auto;padding:5.2rem 1rem 2.4rem;text-align:center;row-gap:0}
+ .hero-name{font-size:17vw;text-align:center}
+ .hero-photo{justify-self:center;width:min(340px,86vw);height:min(46svh,420px);margin-top:1rem}
+ .hero-status{justify-self:center}.hero-sub{margin-inline:auto}.hero-ctas{justify-content:center}.scroll-cue{display:none}
+}
+@media(max-width:480px){.hero-photo{height:min(42svh,360px)}.hero-name{font-size:16.5vw}}
