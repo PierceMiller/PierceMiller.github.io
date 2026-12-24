@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lab — Pierce Miller's Homelab</title>
-<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server, UniFi networking, Tailscale mesh VPN and Sonarr media automation — nothing exposed publicly.">
+<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server, UniFi networking, Tailscale mesh VPN and a Sonarr, Radarr, Prowlarr and Requestrr automation stack — nothing exposed publicly.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0E14'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%2322D3EE' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,14 +26,19 @@
 .stat{background:var(--card);border:1px solid var(--line);padding:1.8rem;clip-path:var(--notch)}
 .stat b{font-family:Anton,sans-serif;font-size:3.2rem;color:var(--accent);display:block;line-height:1}
 .stat span{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:1.2rem}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.2rem}
+@media(min-width:1100px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
+.svc-logo{height:76px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D1626,#132238);border:1px solid var(--line);clip-path:var(--notch);margin-bottom:1rem}
+.svc-logo img{height:46px;width:auto;max-width:70%;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.svc:hover .svc-logo img{transform:scale(1.06)}
+.svc-logo img{transition:transform .2s}
 .svc{background:var(--card);border:1px solid var(--line);padding:1.8rem;clip-path:var(--notch);transition:border-color .2s,transform .2s}
 .svc:hover{border-color:var(--accent);transform:translateY(-3px)}
 .svc h3{font-size:1.7rem;margin:.6rem 0 .5rem}
 .svc p{color:var(--muted)}
 .svc .mark{font-family:Anton,sans-serif;font-size:1.1rem;color:#04121a;background:var(--accent);display:inline-block;padding:.35rem .8rem;clip-path:var(--notch)}
 .pipe{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:1rem}
-.pipe-step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);padding:1.3rem;text-align:center;clip-path:var(--notch)}
+.pipe-step{flex:1 1 128px;background:var(--card);border:1px solid var(--line);padding:1.3rem;text-align:center;clip-path:var(--notch)}
 .pipe-step b{font-family:Anton,sans-serif;text-transform:uppercase;display:block;font-size:1.15rem}
 .pipe-step span{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 .pipe-arrow{align-self:center;color:var(--accent);font-size:1.4rem;padding:0 .4rem}
@@ -92,7 +97,7 @@
         <path class="link tunnel" d="M150 280 C350 340 550 340 750 280"/>
         <g><rect class="node" x="40" y="70" width="110" height="80" rx="6"/><text x="95" y="105" text-anchor="middle">INTERNET</text><text class="sub" x="95" y="125" text-anchor="middle">WAN</text></g>
         <g><rect class="node" x="300" y="70" width="150" height="80" rx="6"/><text x="375" y="105" text-anchor="middle">ROUTER +</text><text x="375" y="125" text-anchor="middle">UNIFI AP</text></g>
-        <g><rect class="node" x="600" y="70" width="150" height="80" rx="6"/><text x="675" y="105" text-anchor="middle">PEGASUS</text><text class="sub" x="675" y="125" text-anchor="middle">PLEX · SONARR</text></g>
+        <g><rect class="node" x="585" y="70" width="180" height="80" rx="6"/><text x="675" y="100" text-anchor="middle">PEGASUS</text><text class="sub" x="675" y="120" text-anchor="middle">PLEX · SONARR · RADARR</text><text class="sub" x="675" y="136" text-anchor="middle">PROWLARR · REQUESTRR</text></g>
         <g><rect class="node" x="300" y="230" width="150" height="80" rx="6"/><text x="375" y="265" text-anchor="middle">CLIENTS</text><text class="sub" x="375" y="285" text-anchor="middle">TV · PHONE · LAPTOP</text></g>
         <g><rect class="node" x="600" y="230" width="150" height="80" rx="6"/><text x="675" y="265" text-anchor="middle">TAILSCALE</text><text class="sub" x="675" y="285" text-anchor="middle">MESH VPN</text></g>
         <text x="450" y="345" text-anchor="middle" class="sub">REMOTE ACCESS TUNNEL — NO OPEN PORTS</text>
@@ -104,11 +109,13 @@
     <p class="eyebrow mono">03 / SERVICES</p>
     <h2>RUNNING <em>now</em></h2>
     <div class="svc-grid">
-      <article class="svc"><span class="mark">PLEX</span><h3>Plex Media Server</h3><p><span class="dot"></span>Movies and TV libraries streamed to every screen in the house — and, over Tailscale, anywhere else.</p></article>
-      <article class="svc"><span class="mark">SONARR</span><h3>Sonarr</h3><p><span class="dot"></span>TV automation: watches for new episodes, grabs them, renames and files them into the library without being asked.</p></article>
-      <article class="svc"><span class="mark">TAILSCALE</span><h3>Tailscale</h3><p><span class="dot"></span>WireGuard mesh VPN tying phone, laptop and server together. Secure remote access with zero public exposure.</p></article>
-      <article class="svc"><span class="mark">UNIFI</span><h3>UniFi Wi-Fi</h3><p><span class="dot"></span>Enterprise-grade access point coverage — the home network run like a small office, because it basically is one.</p></article>
-      <!-- placeholders: add Radarr / Prowlarr / Overseerr cards if Pierce confirms -->
+      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async"></div><h3>Plex Media Server</h3><p><span class="dot"></span>Movies and TV libraries streamed to every screen in the house — and, over Tailscale, anywhere else.</p></article>
+      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async"></div><h3>Sonarr</h3><p><span class="dot"></span>TV automation: watches for new episodes, grabs them, renames and files them into the library without being asked.</p></article>
+      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async"></div><h3>Radarr</h3><p><span class="dot"></span>The movie counterpart: monitors releases, upgrades quality when better copies land, keeps the film library complete.</p></article>
+      <article class="svc"><div class="svc-logo"><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async"></div><h3>Prowlarr</h3><p><span class="dot"></span>Indexer manager feeding Sonarr and Radarr — one place to configure search sources, synced everywhere automatically.</p></article>
+      <article class="svc"><div class="svc-logo"><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async"></div><h3>Requestrr</h3><p><span class="dot"></span>Discord bot front door: request a movie or show in chat and it lands straight in Radarr or Sonarr. No admin panel needed.</p></article>
+      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async"></div><h3>Tailscale</h3><p><span class="dot"></span>WireGuard mesh VPN tying phone, laptop and server together. Secure remote access with zero public exposure.</p></article>
+      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="UniFi logo" loading="lazy" decoding="async"></div><h3>UniFi Wi-Fi</h3><p><span class="dot"></span>Enterprise-grade access point coverage — the home network run like a small office, because it basically is one.</p></article>
     </div>
   </section>
 
@@ -116,8 +123,9 @@
     <p class="eyebrow mono">04 / AUTOMATION</p>
     <h2>THE <em>pipeline</em></h2>
     <div class="pipe">
-      <div class="pipe-step"><b>Request</b><span>Pick a show</span></div><div class="pipe-arrow">→</div>
-      <div class="pipe-step"><b>Sonarr</b><span>Finds episodes</span></div><div class="pipe-arrow">→</div>
+      <div class="pipe-step"><b>Requestrr</b><span>Ask in Discord</span></div><div class="pipe-arrow">→</div>
+      <div class="pipe-step"><b>Prowlarr</b><span>Searches indexers</span></div><div class="pipe-arrow">→</div>
+      <div class="pipe-step"><b>Sonarr / Radarr</b><span>Grab + monitor</span></div><div class="pipe-arrow">→</div>
       <div class="pipe-step"><b>Library</b><span>Renamed + filed</span></div><div class="pipe-arrow">→</div>
       <div class="pipe-step"><b>Plex</b><span>Metadata + art</span></div><div class="pipe-arrow">→</div>
       <div class="pipe-step"><b>Devices</b><span>Press play</span></div>
