@@ -25,7 +25,7 @@
 <header class="nav">
   <a class="brand" href="#top">PIERCE<span>MILLER</span></a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#journal">Journal</a><a href="./lab.html">Lab</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#journal">Journal</a><a href="#lab">Lab</a><a href="#contact">Contact</a>
   </nav>
   <div class="nav-actions">
     <a class="icon-link" href="https://github.com/PierceMiller" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
@@ -157,44 +157,19 @@
       <article class="card project reveal"><p class="card-num mono">P.06</p><div class="thumb tile-music"><span class="vinyl" aria-hidden="true"></span><span class="tile-word">MUSIC PLAYER</span></div><h3>Music Player</h3><p>A browser-based music player experiment.</p><p class="tags mono">WEB · JAVASCRIPT</p><a href="https://piercemiller.github.io/music%20player/" target="_blank" rel="noopener">Visit →</a></article>
     </div>
 
-    <!-- WIDGET LAB -->
-    <div class="widget-lab reveal">
-      <div class="wl-copy">
-        <p class="eyebrow mono">WIDGET LAB — TRY IT LIVE</p>
-        <h3>Carbon Capture <em>Tree Donation Box</em></h3>
-        <p>A widget I built for TreeTime — slide to pick a monthly donation and watch the trees, CO&#8322; captured and car-equivalents update live. Interactive front-end pieces like this are my favourite kind of build: small, tactile, and doing real good.</p>
-        <div class="wl-links">
-          <a class="btn btn-ghost btn-small" href="https://codepen.io/NZPierce1/pen/PoezabO" target="_blank" rel="noopener">View on CodePen &#8599;</a>
-          <a class="btn btn-ghost btn-small" href="https://treetimeappmap.github.io/map/" target="_blank" rel="noopener">TreeTime map &#8599;</a>
-        </div>
-      </div>
-      <div class="cc-box" role="group" aria-label="Carbon Capture Tree Donation Box demo">
-        <span class="cc-tree" id="ccTree" aria-hidden="true">&#127793;</span>
-        <h4>Plant trees monthly</h4>
-        <p class="cc-sub">Offset your footprint, one forest at a time.</p>
-        <p class="cc-amount" id="ccAmount">$25</p>
-        <p class="cc-per">per month</p>
-        <input type="range" id="ccRange" min="5" max="100" step="5" value="25" aria-label="Monthly donation in dollars">
-        <div class="cc-ticks mono"><span>$5</span><span>$50</span><span>$100</span></div>
-        <div class="cc-stats">
-          <div><strong id="ccTrees">5</strong><span id="ccTreesLabel">Trees / month</span></div>
-          <div><strong id="ccCo2">105 kg</strong><span>CO&#8322; / year</span></div>
-          <div><strong id="ccCars">0.02</strong><span>Cars offset</span></div>
-        </div>
-        <button class="cc-cta" id="ccCta" type="button">Donate &amp; plant trees</button>
-        <p class="cc-note" id="ccNote" aria-live="polite"></p>
-      </div>
-    </div>
   </section>
 
 
-  <!-- JOURNAL -->
-  <section class="section">
+  <!-- THE LAB (embedded homelab diagram) -->
+  <section id="lab" class="section lab-section">
     <p class="eyebrow mono">THE LAB — HOMELAB SHOWCASE</p>
     <h2>INSIDE <em>Pegasus</em></h2>
-    <p style="max-width:65ch;color:var(--muted);margin-bottom:2rem">Plex media server, UniFi networking, Tailscale mesh, Pi-hole ad blocking and Sonarr automation — the home stack, run like production. Zero public ports.</p>
+    <p class="lab-copy">Plex, UniFi, Tailscale mesh, Pi-hole and the *arr stack — the home network, run like production. Zero public ports.</p>
     <div class="lab-chips mono" aria-hidden="true"><span>462 MOVIES</span><span>167 SHOWS</span><span>8 SERVICES</span><span>0 OPEN PORTS</span></div>
-    <a class="btn btn-primary" href="./lab.html">Enter the lab</a>
+    <div class="lab-embed reveal">
+      <iframe src="lab.html" title="Pierce Miller's homelab — Pegasus network diagram" loading="lazy"></iframe>
+    </div>
+    <p class="lab-embed-note mono"><a href="./lab.html" target="_blank" rel="noopener">Open the diagram full-screen &#8599;</a></p>
   </section>
 
   <section id="journal" class="section">
