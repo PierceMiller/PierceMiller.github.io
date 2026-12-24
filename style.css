@@ -233,3 +233,53 @@ h2 em{margin-left:.06em}
 @media(prefers-reduced-motion:reduce){
   .js .reveal,.js .reveal-lines,.js .split-left,.js .split-right{opacity:1;transform:none}
 }
+
+/* ===== Life pass (Pierce: "more images more life") ===== */
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;filter:grayscale(.6) contrast(1.05);mask-image:linear-gradient(180deg,#000 55%,transparent 96%);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);pointer-events:none}
+.hero>*:not(.hero-bg){position:relative;z-index:1}
+.status-dot{animation:dotpulse 2s ease-in-out infinite}
+@keyframes dotpulse{50%{opacity:.35}}
+.card-icon{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;color:var(--accent);background:rgba(34,211,238,.08);clip-path:var(--notch);margin-bottom:.8rem;transition:transform .35s ease,background .35s ease}
+.card-icon svg{width:24px;height:24px}
+.card:hover .card-icon{transform:translateY(-3px) scale(1.06);background:rgba(34,211,238,.16)}
+.role{grid-template-columns:minmax(0,1.5fr) minmax(200px,.95fr) minmax(150px,.62fr)}
+.role-media{clip-path:var(--notch);overflow:hidden;background:var(--card)}
+.role-media img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:grayscale(.55) contrast(1.05);transition:filter .45s ease,transform .6s ease}
+.role:hover .role-media img{filter:grayscale(0);transform:scale(1.05)}
+.role-media figcaption{padding:.5rem .7rem;font-size:.62rem;color:#C7D5E6}
+@media(max-width:980px){.role{grid-template-columns:minmax(0,1.5fr) minmax(200px,1fr)}.role-media{display:none}}
+/* Project logo tiles */
+.thumb{height:132px;position:relative;overflow:hidden;flex-direction:column;gap:.45rem;background:#0D1626}
+.thumb .tile-word{font-family:Anton,sans-serif;font-size:1.05rem;letter-spacing:.22em;color:var(--ink)}
+.thumb svg{width:54px;height:auto;transition:transform .45s ease}
+.project:hover .thumb svg,.project:hover .thumb img{transform:scale(1.07)}
+.tile-selah{background:radial-gradient(circle at 50% 0%,rgba(181,138,58,.28),transparent 60%),linear-gradient(150deg,#174d3d,#0d2f25 70%)}
+.tile-selah .serif{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;letter-spacing:.02em;text-transform:none;color:#f7f4eb}
+.tile-movies{background:radial-gradient(circle at 50% 115%,rgba(229,160,13,.35),transparent 62%),linear-gradient(150deg,#1a1a1e,#050506)}
+.tile-movies{flex-direction:row;align-items:center}
+.tile-4k{font-family:Anton,sans-serif;font-size:2.6rem;color:#e5a00d;line-height:1}
+.tile-movies svg{width:30px}
+.tile-accounts{background:radial-gradient(circle at 50% 0%,rgba(112,205,160,.25),transparent 60%),linear-gradient(150deg,#153044,#0b131c)}
+.accounts-mark{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#9ee8c2,#5ba8a1);display:grid;place-items:center;color:#09241d;font-weight:900;font-size:27px;font-family:Archivo,sans-serif;transition:transform .45s ease}
+.project:hover .accounts-mark{transform:scale(1.08) rotate(-3deg)}
+.tile-tree{background:#0d2f25}
+.tile-tree>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:grayscale(.3);transition:transform .6s ease,opacity .45s ease}
+.project:hover .tile-tree>img{opacity:.68}
+.tile-tree svg,.tile-tree .tile-word{position:relative;z-index:1}
+.tile-tree .tile-word{text-transform:none;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.02em;font-size:1.25rem}
+.tile-payload{background:linear-gradient(150deg,#dff3fb,#a8d8ea)}
+.tile-payload img{height:74px;width:auto;transition:transform .45s ease}
+.tile-payload .dark{color:#153044}
+.tile-music{background:radial-gradient(circle at 50% 0%,rgba(140,90,255,.4),transparent 62%),linear-gradient(150deg,#532ab9,#1c0f3d)}
+.vinyl{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#22D3EE 0 18%,#111 19% 34%,#2a2a33 35% 36%,#111 37% 58%,#2a2a33 59% 60%,#111 61%);box-shadow:0 6px 22px rgba(0,0,0,.55);transition:transform .8s ease}
+.project:hover .vinyl{transform:rotate(140deg) scale(1.06)}
+/* Journal scattered grid */
+.journal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:.9rem}
+.j-item{position:relative;overflow:hidden;clip-path:var(--notch);background:var(--card)}
+.j-item img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.45) contrast(1.05);transition:filter .45s ease,transform .65s ease}
+.j-item:hover img{filter:grayscale(0);transform:scale(1.06)}
+.j-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:.55rem .75rem;font-size:.62rem;color:#E6EEF7;background:linear-gradient(transparent,rgba(4,10,16,.85))}
+.j-tall{grid-row:span 2}
+.j-wide{grid-column:span 2}
+@media(max-width:820px){.journal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}.j-wide{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){.status-dot{animation:none}}
