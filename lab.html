@@ -18,6 +18,9 @@
 .lab-hero{min-height:92svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 1.2rem 4rem;position:relative}
 .lab-title{font-size:clamp(4.5rem,18vw,16rem);line-height:.86}
 .lab-title .outline{color:transparent;-webkit-text-stroke:2px var(--accent)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;width:min(760px,100%);margin-top:2.2rem;text-align:left}
+.hero-stats .stat{padding:1rem 1.1rem}.hero-stats .stat b{font-size:2.2rem}
+@media(max-width:620px){.hero-stats{grid-template-columns:1fr 1fr}}
 .status-row{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
 .status-chip{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line);padding:.55rem 1rem;background:rgba(16,24,38,.7);clip-path:var(--notch)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-right:.5rem;animation:pulse 2s ease-in-out infinite}
@@ -26,31 +29,11 @@
 .stat{background:var(--card);border:1px solid var(--line);padding:1.8rem;clip-path:var(--notch)}
 .stat b{font-family:Anton,sans-serif;font-size:3.2rem;color:var(--accent);display:block;line-height:1}
 .stat span{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.2rem}
-@media(min-width:1100px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
-.svc{background:var(--card);border:1px solid var(--line);padding:0 0 1.6rem;clip-path:var(--notch);overflow:hidden;transition:border-color .2s,transform .2s;display:flex;flex-direction:column}
-.svc:hover{border-color:var(--accent);transform:translateY(-4px)}
-.svc-logo{height:178px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:1.3rem}
-.svc-logo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.22),transparent 58%)}
-.svc-logo img{height:108px;width:108px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 10px 26px rgba(0,0,0,.5));transition:transform .25s}
-.svc:hover .svc-logo img{transform:scale(1.1) rotate(-2deg)}
-.svc-logo .svc-status{position:absolute;top:.9rem;right:1rem;z-index:2;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.42);padding:.32rem .6rem;border-radius:999px}
-.svc h3{font-size:1.7rem;margin:0 1.5rem .5rem}
-.svc p{color:var(--muted);margin:0 1.5rem}
-.brand-plex .svc-logo{background:linear-gradient(140deg,#1a1a1a,#3a2a05 55%,#E5A00D 135%)}
-.brand-sonarr .svc-logo{background:linear-gradient(140deg,#0b2a3d,#155e7d 55%,#2596BE 130%)}
-.brand-radarr .svc-logo{background:linear-gradient(140deg,#2a2103,#6b5510 55%,#FFCB3D 135%)}
-.brand-prowlarr .svc-logo{background:linear-gradient(140deg,#1c1030,#4c1d95 55%,#dc2626 140%)}
-.brand-requestrr .svc-logo{background:linear-gradient(140deg,#101736,#3b2f8f 55%,#7c5cff 135%)}
-.brand-tailscale .svc-logo{background:linear-gradient(140deg,#050505,#1f2937 60%,#4b5563 135%)}
-.brand-unifi .svc-logo{background:linear-gradient(140deg,#001a33,#0057b8 60%,#00a9e0 135%)}
-.brand-pihole .svc-logo{background:linear-gradient(140deg,#2b0206,#96060C 60%,#E4002B 135%)}
-.pipe-logo{height:44px;width:44px;object-fit:contain;display:block;margin:0 auto .7rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+.pipe-logo{height:34px;width:34px;object-fit:contain;display:block;margin:0 auto .7rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
 .pipe-logos{display:flex;gap:.45rem;justify-content:center;margin-bottom:.7rem}
 .pipe-logos .pipe-logo{margin:0;height:38px;width:38px}
-.svc .mark{font-family:Anton,sans-serif;font-size:1.1rem;color:#04121a;background:var(--accent);display:inline-block;padding:.35rem .8rem;clip-path:var(--notch)}
 .pipe{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:1rem}
-.pipe-step{flex:1 1 128px;background:var(--card);border:1px solid var(--line);padding:1.3rem;text-align:center;clip-path:var(--notch)}
+.pipe-step{flex:1 1 128px;background:var(--card);border:1px solid var(--line);padding:.9rem .6rem;text-align:center;clip-path:var(--notch)}
 .pipe-step b{font-family:Anton,sans-serif;text-transform:uppercase;display:block;font-size:1.15rem}
 .pipe-step span{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 .pipe-arrow{align-self:center;color:var(--accent);font-size:1.4rem;padding:0 .4rem}
@@ -70,9 +53,6 @@
 .stat{padding:1.25rem 1.4rem;border:none;filter:drop-shadow(0 1px 0 rgba(242,239,230,.14))}
 .stat b{font-size:2.7rem}
 .stat small{display:block;margin-top:.45rem;color:#C7D5E6;font-size:.86rem}
-.svc{border:none;filter:drop-shadow(0 1px 0 rgba(242,239,230,.14))}
-.svc:hover{border-color:transparent;filter:drop-shadow(0 0 1px rgba(34,211,238,.85))}
-@media(min-width:1100px){.svc-grid{grid-template-columns:repeat(12,1fr)}.svc{grid-column:span 3}.svc:nth-child(n+5){grid-column:span 3}}
 .pipe-step{border:none;clip-path:none;box-shadow:inset 0 0 0 1px rgba(242,239,230,.14)}
 .topo-wrap{border:none;filter:drop-shadow(0 1px 0 rgba(242,239,230,.14))}
 .sec-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.7rem;margin-top:1.8rem;max-width:860px}
@@ -80,7 +60,6 @@
 .sec-ctas{justify-content:flex-start;margin-top:2rem}
 @media(max-width:820px){
  .lab-hero{min-height:auto;padding:5.6rem 1rem 2.4rem}
- .svc-logo{height:150px}.svc-logo img{height:92px;width:92px}
  .pipe{flex-direction:column}.pipe-arrow{transform:rotate(90deg);padding:.25rem 0}
  .topo{min-width:560px}
  .stat-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}
@@ -213,24 +192,18 @@
       <span class="status-chip"><span class="dot"></span>PI-HOLE FILTERING</span>
       <span class="status-chip">PUBLIC PORTS OPEN: 0</span>
     </div>
-  </section>
-
-  <section class="section">
-    <p class="eyebrow mono">01 / MEDIA SERVER</p>
-    <h2>PEGASUS <em>flies</em></h2>
-    <p style="max-width:65ch;color:var(--muted);margin-bottom:2rem">A self-hosted Plex server, curated like a product: matched metadata, hand-built playlists and collections, and a library that stays tidy because it's maintained, not just accumulated.</p>
-    <div class="stat-grid">
-      <div class="stat"><b>462</b><span>Movies</span><small>Curated + matched</small></div>
-      <div class="stat"><b>167</b><span>TV Shows</span><small>Series, not episodes</small></div>
-      <div class="stat"><b>12</b><span>Movie Playlists</span><small>Hand-built collections</small></div>
-      <div class="stat"><b>8</b><span>TV Collections</span><small>Kept current</small></div>
+    <div class="hero-stats">
+      <div class="stat"><b>462</b><span>Movies</span></div>
+      <div class="stat"><b>167</b><span>TV Shows</span></div>
+      <div class="stat"><b>12 + 8</b><span>Playlists + Collections</span></div>
+      <div class="stat"><b>8</b><span>Services Running</span></div>
     </div>
     <!-- stats as of 24 Dec 2026 check; refresh periodically -->
   </section>
 
   <section class="section ground-navy">
-    <p class="eyebrow mono">02 / TOPOLOGY</p>
-    <h2>HOW IT <em>connects</em></h2>
+    <p class="eyebrow mono">01 / THE SETUP</p>
+    <h2>HOW IT <em>all connects</em></h2>
     <div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Pi-hole filters DNS on the home network, blocking ads for every device">
       <!-- placeholders if Pierce supplies them: VLAN IDs, subnets, hardware models -->
       <aside class="dg-services">
@@ -307,23 +280,8 @@
     </div>
   </section>
 
-  <section class="section">
-    <p class="eyebrow mono">03 / SERVICES</p>
-    <h2>RUNNING <em>now</em></h2>
-    <div class="svc-grid">
-      <article class="svc brand-plex"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async"></div><h3>Plex Media Server</h3><p><span class="dot"></span>Movies and TV libraries streamed to every screen in the house — and, over Tailscale, anywhere else.</p></article>
-      <article class="svc brand-sonarr"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async"></div><h3>Sonarr</h3><p><span class="dot"></span>TV automation: watches for new episodes, grabs them, renames and files them into the library without being asked.</p></article>
-      <article class="svc brand-radarr"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async"></div><h3>Radarr</h3><p><span class="dot"></span>The movie counterpart: monitors releases, upgrades quality when better copies land, keeps the film library complete.</p></article>
-      <article class="svc brand-prowlarr"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async"></div><h3>Prowlarr</h3><p><span class="dot"></span>Indexer manager feeding Sonarr and Radarr — one place to configure search sources, synced everywhere automatically.</p></article>
-      <article class="svc brand-requestrr"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async"></div><h3>Requestrr</h3><p><span class="dot"></span>Discord bot front door: request a movie or show in chat and it lands straight in Radarr or Sonarr. No admin panel needed.</p></article>
-      <article class="svc brand-tailscale"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async"></div><h3>Tailscale</h3><p><span class="dot"></span>WireGuard mesh VPN tying phone, laptop and server together. Secure remote access with zero public exposure.</p></article>
-      <article class="svc brand-unifi"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="UniFi logo" loading="lazy" decoding="async"></div><h3>UniFi Wi-Fi</h3><p><span class="dot"></span>Enterprise-grade access point coverage — the home network run like a small office, because it basically is one.</p></article>
-      <article class="svc brand-pihole"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/pihole/FFFFFF" alt="Pi-hole logo" loading="lazy" decoding="async"></div><h3>Pi-hole</h3><p><span class="dot"></span>Network-wide ad blocking at the DNS level — every device on the LAN gets a cleaner, faster internet, no browser extensions required.</p></article>
-    </div>
-  </section>
-
   <section class="section ground-navy">
-    <p class="eyebrow mono">04 / AUTOMATION</p>
+    <p class="eyebrow mono">02 / AUTOMATION</p>
     <h2>THE <em>pipeline</em></h2>
     <div class="pipe">
       <div class="pipe-step"><img class="pipe-logo" src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async"><b>Requestrr</b><span>Ask in Discord</span></div><div class="pipe-arrow">→</div>
@@ -333,13 +291,13 @@
       <div class="pipe-step"><img class="pipe-logo" src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async"><b>Plex</b><span>Metadata + art</span></div><div class="pipe-arrow">→</div>
       <div class="pipe-step"><b>Devices</b><span>Press play</span></div>
     </div>
-    <p style="max-width:65ch;color:var(--muted);margin-top:2rem">The point isn't the media — it's the automation. A system that monitors, fetches, organises and serves, with alerting when something breaks. Same discipline as supporting users at work: root cause first, automate the fix, document it.</p>
+    <p style="max-width:65ch;color:var(--muted);margin-top:2rem">Ask in Discord, press play on any screen. Everything between is automated — monitored, filed and served without manual steps.</p>
   </section>
 
   <section class="section">
-    <p class="eyebrow mono">05 / SECURITY</p>
+    <p class="eyebrow mono">03 / SECURITY</p>
     <h2>NOTHING <em>exposed</em></h2>
-    <p style="max-width:65ch;color:var(--muted)">No port forwarding. No public admin panels. Every service is reachable only inside the house or through the Tailscale mesh, authenticated per device. The lab is a showcase of the stack — not an invitation to it.</p>
+    <p style="max-width:65ch;color:var(--muted)">Reachable only at home or through Tailscale, authenticated per device. A showcase of the stack — not an invitation to it.</p>
     <ul class="sec-list mono">
       <li>NO PORT FORWARDING</li><li>TAILSCALE-ONLY REMOTE ACCESS</li>
       <li>PER-DEVICE AUTHENTICATION</li><li>NO PUBLIC ADMIN PANELS</li>
