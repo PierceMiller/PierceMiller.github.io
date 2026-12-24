@@ -8,6 +8,19 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+
+  // HUD nav live clock (Auckland)
+  var clockEl = document.getElementById("navClock");
+  if (clockEl) {
+    var tickClock = function () {
+      try {
+        clockEl.textContent = new Intl.DateTimeFormat("en-NZ", { timeZone: "Pacific/Auckland", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
+      } catch (e) { clockEl.textContent = new Date().toLocaleTimeString("en-NZ", { hour12: false }); }
+    };
+    tickClock();
+    setInterval(tickClock, 1000);
+  }
+
   // Mobile nav
   var toggle = document.querySelector(".nav-toggle");
   var links = document.querySelector(".nav-links");
