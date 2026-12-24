@@ -62,9 +62,34 @@
 .topo .tunnel{stroke:#34d399}
 @keyframes flow{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion:reduce){.topo .link,.dot{animation:none}}
+
+/* final polish */
+.lab-hero{min-height:74svh;padding:6.2rem 1.2rem 3rem}
+.lab-title{font-size:clamp(4.2rem,15vw,13rem)}
+.stat{padding:1.25rem 1.4rem;border:none;filter:drop-shadow(0 1px 0 rgba(242,239,230,.14))}
+.stat b{font-size:2.7rem}
+.stat small{display:block;margin-top:.45rem;color:#C7D5E6;font-size:.86rem}
+.svc{border:none;filter:drop-shadow(0 1px 0 rgba(242,239,230,.14))}
+.svc:hover{border-color:transparent;filter:drop-shadow(0 0 1px rgba(34,211,238,.85))}
+@media(min-width:1100px){.svc-grid{grid-template-columns:repeat(12,1fr)}.svc{grid-column:span 3}.svc:nth-child(n+5){grid-column:span 4}}
+.pipe-step{border:none;clip-path:none;box-shadow:inset 0 0 0 1px rgba(242,239,230,.14)}
+.topo-wrap{border:none;filter:drop-shadow(0 1px 0 rgba(242,239,230,.14))}
+.sec-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.7rem;margin-top:1.8rem;max-width:860px}
+.sec-list li{padding:.8rem 1rem;background:rgba(34,211,238,.06);box-shadow:inset 3px 0 0 var(--accent);font-size:.72rem;color:#D7E3F0}
+.sec-ctas{justify-content:flex-start;margin-top:2rem}
+@media(max-width:820px){
+ .lab-hero{min-height:auto;padding:5.6rem 1rem 2.4rem}
+ .svc-logo{height:150px}.svc-logo img{height:92px;width:92px}
+ .pipe{flex-direction:column}.pipe-arrow{transform:rotate(90deg);padding:.25rem 0}
+ .topo{min-width:560px}
+ .stat-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}
+ .stat{padding:1rem}.stat b{font-size:2.1rem}
+}
+@media(max-width:420px){.stat-grid{grid-template-columns:1fr 1fr}.status-chip{font-size:.64rem;padding:.45rem .7rem}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#lab-main">Skip to content</a>
 <div class="topology" aria-hidden="true"></div>
 <header class="nav">
   <a class="brand" href="./index.html">PIERCE<span>MILLER</span></a>
@@ -72,7 +97,7 @@
     <a href="./index.html#about">About</a><a href="./index.html#projects">Projects</a><a href="./lab.html" aria-current="page">Lab</a><a href="./index.html#contact">Contact</a>
   </nav>
 </header>
-<main>
+<main id="lab-main">
   <section class="lab-hero">
     <p class="eyebrow mono">PM—02 / HOMELAB — AUCKLAND, NZ</p>
     <h1 class="lab-title"><span class="outline">THE</span> LAB</h1>
@@ -90,10 +115,10 @@
     <h2>PEGASUS <em>flies</em></h2>
     <p style="max-width:65ch;color:var(--muted);margin-bottom:2rem">A self-hosted Plex server, curated like a product: matched metadata, hand-built playlists and collections, and a library that stays tidy because it's maintained, not just accumulated.</p>
     <div class="stat-grid">
-      <div class="stat"><b>462</b><span>Movies</span></div>
-      <div class="stat"><b>167</b><span>TV Shows</span></div>
-      <div class="stat"><b>12</b><span>Movie Playlists</span></div>
-      <div class="stat"><b>8</b><span>TV Collections</span></div>
+      <div class="stat"><b>462</b><span>Movies</span><small>Curated + matched</small></div>
+      <div class="stat"><b>167</b><span>TV Shows</span><small>Series, not episodes</small></div>
+      <div class="stat"><b>12</b><span>Movie Playlists</span><small>Hand-built collections</small></div>
+      <div class="stat"><b>8</b><span>TV Collections</span><small>Kept current</small></div>
     </div>
     <!-- stats as of 24 Dec 2026 check; refresh periodically -->
   </section>
@@ -148,7 +173,11 @@
     <p class="eyebrow mono">05 / SECURITY</p>
     <h2>NOTHING <em>exposed</em></h2>
     <p style="max-width:65ch;color:var(--muted)">No port forwarding. No public admin panels. Every service is reachable only inside the house or through the Tailscale mesh, authenticated per device. The lab is a showcase of the stack — not an invitation to it.</p>
-    <div class="hero-ctas" style="margin-top:2.5rem">
+    <ul class="sec-list mono">
+      <li>NO PORT FORWARDING</li><li>TAILSCALE-ONLY REMOTE ACCESS</li>
+      <li>PER-DEVICE AUTHENTICATION</li><li>NO PUBLIC ADMIN PANELS</li>
+    </ul>
+    <div class="hero-ctas sec-ctas">
       <a class="btn btn-primary" href="./index.html#contact">Leave me a message</a>
       <a class="btn btn-ghost" href="./index.html">Back to portfolio</a>
     </div>
