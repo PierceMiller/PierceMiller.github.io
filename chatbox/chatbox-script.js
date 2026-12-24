@@ -105,8 +105,8 @@ if (leaveMessageForm) {
     submitBtn.disabled = false;
     if (stored || notified) {
       leaveMessageForm.reset();
-      setStatus("Thanks! Your message has been sent — Pierce can reply on WhatsApp.", false);
-      chatbox.appendChild(createChatLi("Thanks, your message has been sent to Pierce."));
+      setStatus("Thanks, ill make sure to message you as soon as possible!", false);
+      chatbox.appendChild(createChatLi("Thanks, ill make sure to message you as soon as possible!"));
       chatbox.scrollTo(0, chatbox.scrollHeight);
     } else {
       setStatus("Sorry, that didn't send. Please try again.", true);
