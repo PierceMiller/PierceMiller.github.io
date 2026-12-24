@@ -270,3 +270,16 @@ header h2 {
  .chatbot{right:12px;left:12px;width:auto;bottom:84px;height:auto;max-height:calc(100dvh - 100px);border-radius:14px}
  .chatbot-toggler{right:18px;bottom:18px}
 }
+
+/* Mobile-friendly chat (375/390px, iOS no-zoom, safe areas) */
+@media(max-width:640px){
+  .chatbot-toggler{width:56px;height:56px;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+  .chatbot{left:12px;right:12px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom));max-height:calc(100dvh - 108px - env(safe-area-inset-bottom));border-radius:16px}
+  .chatbot header{padding:12px 48px}
+  .chatbot header span{display:flex;align-items:center;justify-content:center;width:44px;height:44px;right:6px}
+  .chatbot .chatbox{padding:14px 14px 8px}
+  .chatbot .leave-message{padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+  .leave-message-form input,.leave-message-form textarea{font-size:16px;min-height:48px;padding:12px}
+  .leave-message-form textarea{min-height:84px}
+  .leave-message-submit{min-height:52px;font-size:16px}
+}
