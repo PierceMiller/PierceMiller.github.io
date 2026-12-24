@@ -8,9 +8,10 @@
 <meta property="og:title" content="Pierce Miller — Senior IT Support Analyst">
 <meta property="og:description" content="Senior IT support, automation and web building. Leave Pierce a message and he'll reply on WhatsApp.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='30' font-weight='700' fill='%2338bdf8' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0E14'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%2322D3EE' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0">
 <link rel="stylesheet" href="./style.css">
@@ -18,11 +19,10 @@
 <script src="chatbox/chatbox-script.js" defer></script>
 </head>
 <body>
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-glow" aria-hidden="true"></div>
+<div class="topology" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="#top"><span class="brand-mark">P</span> Pierce Miller</a>
+  <a class="brand" href="#top">PIERCE<span>MILLER</span></a>
   <nav class="nav-links" aria-label="Sections">
     <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   </nav>
@@ -36,65 +36,82 @@
 
 <main id="top">
   <!-- HERO -->
-  <section class="hero reveal">
-    <div class="hero-text">
-      <p class="eyebrow"><span class="status-dot"></span> Senior IT Support Analyst</p>
-      <h1>Pierce Miller</h1>
-      <p class="hero-sub">Calm, senior support for people and the systems they rely on — plus a builder's habit of automating the fix, not just closing the ticket.</p>
-      <div class="hero-ctas">
-        <button class="btn btn-primary" data-open-chat>Leave me a message</button>
-        <a class="btn btn-ghost" href="#projects">View projects</a>
-      </div>
-      <p class="hero-meta mono">[years] in IT · Auckland, New Zealand</p>
-    </div>
-    <div class="hero-card">
+  <section class="hero" id="hero">
+    <p class="corner corner-tl mono">PM—01 / PORTFOLIO</p>
+    <p class="corner corner-tr mono">[years] IN IT</p>
+    <h1 class="hero-name" aria-label="Pierce Miller">
+      <span class="hero-line hero-line-back">PIERCE</span>
+      <span class="hero-line hero-line-front">MILLER</span>
+    </h1>
+    <figure class="hero-photo" id="heroPhoto">
       <img src="https://www.rothbury.co.nz/brokerphoto/_brokerGenericDisplay/Pierce-Miller.jpg?v=1747278268" alt="Pierce Miller">
-      <div class="hero-card-bar mono"><span>pierce@support</span><span class="ok">● all systems normal</span></div>
+      <div class="hero-terminal mono" aria-hidden="true">
+        <p>&gt; whoami</p><p>pierce.miller — senior support</p>
+        <p>&gt; status</p><p class="ok">all systems normal ●</p>
+        <p>&gt; motto</p><p>root cause first. prevention always.</p>
+      </div>
+    </figure>
+    <div class="hero-status mono">
+      <p><span class="status-dot"></span>SENIOR IT SUPPORT ANALYST</p>
+      <p>AUCKLAND, NZ — ALL SYSTEMS NORMAL</p>
     </div>
-    <a class="scroll-hint" href="#about" aria-label="Scroll down">↓</a>
+    <p class="hero-sub">Calm support for <em>people</em> and the systems they <em>rely on</em> — plus a builder's habit of automating the fix, not just closing the ticket.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary magnetic" data-open-chat>Leave me a message</button>
+      <a class="btn btn-ghost magnetic" href="#projects">View projects</a>
+    </div>
+    <a class="scroll-cue mono" href="#about">SCROLL<span aria-hidden="true">↓</span></a>
   </section>
 
+  <div class="marquee marquee-a" aria-hidden="true"><div class="marquee-track"><span>SUPPORT • AUTOMATE • BUILD • SUPPORT • AUTOMATE • BUILD •&nbsp;</span><span>SUPPORT • AUTOMATE • BUILD • SUPPORT • AUTOMATE • BUILD •&nbsp;</span></div></div>
+
   <!-- ABOUT -->
-  <section id="about" class="section reveal">
-    <p class="eyebrow">01 · About</p>
-    <h2>Support people can actually relax around</h2>
-    <div class="cols">
-      <p>I'm a Senior IT Support Analyst who believes great support is equal parts technical depth and patience. No question — small or big — should make someone feel flustered for asking it. My job is to make the technology disappear so people can get on with theirs.</p>
-      <p>Outside the ticket queue, I build. Web apps, dashboards and automations that remove the repetitive work — because the best support ticket is the one that never needs to be raised. That builder's mindset feeds straight back into how I solve problems at work: root cause first, workaround second, prevention always.</p>
+  <section id="about" class="section ground-navy">
+    <p class="eyebrow mono">01 / ABOUT</p>
+    <h2 class="reveal-lines">Support people can<br>actually <em>relax</em> around</h2>
+    <div class="about-grid">
+      <figure class="about-photo reveal"><img src="https://www.rothbury.co.nz/brokerphoto/_brokerGenericDisplay/Pierce-Miller.jpg?v=1747278268" alt="Pierce Miller portrait"><figcaption class="mono">PIERCE MILLER — AKL, NZ</figcaption></figure>
+      <div class="about-copy reveal">
+        <p>I'm a Senior IT Support Analyst who believes great support is equal parts technical depth and patience. No question — small or big — should make someone feel flustered for asking it. My job is to make the technology disappear so people can get on with theirs.</p>
+        <p>Outside the ticket queue, I build. Web apps, dashboards and automations that remove the repetitive work — because the best support ticket is the one that never needs to be raised. That builder's mindset feeds straight back into how I solve problems at work: <span class="scribble">root cause first</span>, workaround second, prevention always.</p>
+      </div>
     </div>
+    <div class="split-entrance" aria-hidden="true"><span class="split-word split-left">SUPPORT</span><span class="split-slash">/</span><span class="split-word split-right">BUILD</span></div>
   </section>
 
   <!-- EXPERTISE -->
-  <section id="expertise" class="section reveal">
-    <p class="eyebrow">02 · Expertise</p>
-    <h2>What I bring to a team</h2>
+  <section id="expertise" class="section">
+    <p class="eyebrow mono">02 / EXPERTISE</p>
+    <h2 class="reveal-lines">What I bring<br>to a <em>team</em></h2>
     <div class="card-grid">
-      <article class="card"><h3>End-user support &amp; escalation</h3><p>Senior-level troubleshooting with a calm, clear communication style — the person teams escalate to when it matters.</p></article>
-      <article class="card"><h3>Microsoft 365 &amp; identity</h3><p>Accounts, access, mail and collaboration tooling kept secure and working for the people who depend on them daily.</p></article>
-      <article class="card"><h3>Device &amp; endpoint support</h3><p>Laptops, peripherals and workplace tech set up properly, maintained proactively, and fixed fast when they break.</p></article>
-      <article class="card"><h3>Automation &amp; scripting</h3><p>Spotting the repetitive task and scripting it away, so support time goes on people, not process.</p></article>
-      <article class="card"><h3>Web development</h3><p>Modern, human-centred websites and tools — designed, built and shipped end to end.</p></article>
-      <article class="card"><h3>Stakeholder liaison</h3><p>Translating between technical teams, vendors and the business, in plain language everyone can act on.</p></article>
+      <article class="card reveal"><p class="card-num mono">/01</p><h3>End-user support &amp; escalation</h3><p>Senior-level troubleshooting with a calm, clear communication style — the person teams escalate to when it matters.</p></article>
+      <article class="card reveal"><p class="card-num mono">/02</p><h3>Microsoft 365 &amp; identity</h3><p>Accounts, access, mail and collaboration tooling kept secure and working for the people who depend on them daily.</p></article>
+      <article class="card reveal"><p class="card-num mono">/03</p><h3>Device &amp; endpoint support</h3><p>Laptops, peripherals and workplace tech set up properly, maintained proactively, and fixed fast when they break.</p></article>
+      <article class="card reveal"><p class="card-num mono">/04</p><h3>Automation &amp; scripting</h3><p>Spotting the repetitive task and scripting it away, so support time goes on people, not process.</p></article>
+      <article class="card reveal"><p class="card-num mono">/05</p><h3>Web development</h3><p>Modern, human-centred websites and tools — designed, built and shipped end to end.</p></article>
+      <article class="card reveal"><p class="card-num mono">/06</p><h3>Stakeholder liaison</h3><p>Translating between technical teams, vendors and the business, in plain language everyone can act on.</p></article>
     </div>
-    <p class="placeholder-note mono">Certifications: [certifications]</p>
+    <p class="placeholder-note mono">CERTIFICATIONS: [certifications]</p>
   </section>
 
+  <div class="marquee marquee-b" aria-hidden="true"><div class="marquee-track reverse"><span>CALM • PATIENT • ROOT-CAUSE • CALM • PATIENT • ROOT-CAUSE •&nbsp;</span><span>CALM • PATIENT • ROOT-CAUSE • CALM • PATIENT • ROOT-CAUSE •&nbsp;</span></div></div>
+
   <!-- EXPERIENCE -->
-  <section id="experience" class="section reveal">
-    <p class="eyebrow">03 · Experience</p>
-    <h2>Where I've worked</h2>
+  <section id="experience" class="section ground-navy">
+    <p class="eyebrow mono">03 / EXPERIENCE</p>
+    <h2 class="reveal-lines">Where I've<br><em>worked</em></h2>
     <div class="timeline">
-      <article class="role">
+      <article class="role reveal">
         <div class="role-head"><h3>Senior IT Support Analyst</h3><span class="mono">[dates]</span></div>
         <p class="role-org">Rothbury Insurance Brokers</p>
         <p>Senior support for brokers and staff across the business — trusted by leadership for patient, unflustered help with everything from day-to-day tech challenges to trickier systems problems. [scope: users / sites / team]</p>
       </article>
-      <article class="role">
+      <article class="role reveal">
         <div class="role-head"><h3>Web project work</h3><span class="mono">[dates]</span></div>
         <p class="role-org">TreeTime</p>
         <p>Built and refined TreeTime's web presence, including a seamless monthly donation flow and Mapbox map updates — work the director describes as "absolutely brilliant".</p>
       </article>
-      <article class="role">
+      <article class="role reveal">
         <div class="role-head"><h3>[previous role]</h3><span class="mono">[dates]</span></div>
         <p class="role-org">[previous employer]</p>
         <p>[Earlier experience — to be filled in.]</p>
@@ -103,15 +120,15 @@
   </section>
 
   <!-- TESTIMONIALS -->
-  <section class="section reveal">
-    <p class="eyebrow">04 · Kind words</p>
-    <h2>What people say</h2>
+  <section class="section">
+    <p class="eyebrow mono">04 / KIND WORDS</p>
+    <h2 class="reveal-lines">What people<br><em>say</em></h2>
     <div class="card-grid two">
-      <figure class="card quote">
+      <figure class="card quote reveal">
         <blockquote>“Pierce. Thank you for your tireless patience in helping me with all of my technological challenges! No question, small or big seems to fluster you. We are lucky to have you as part of our team. Thank you!”</blockquote>
         <figcaption><img src="https://www.rothbury.co.nz/brokerphoto/_brokerGenericDisplay/Rachel_McKay.jpg?v=1733186282" alt="Rachel McKay"><span><strong>Rachel McKay</strong><br>Executive General Manager – People &amp; Culture, Rothbury Insurance Brokers</span></figcaption>
       </figure>
-      <figure class="card quote">
+      <figure class="card quote reveal">
         <blockquote>“I highly recommend working with Pierce! The project looks absolutely brilliant — I hadn't figured out how to handle the monthly donation, but Pierce made it seamless. The Mapbox updates are fantastic too — really impressed!”</blockquote>
         <figcaption><img src="images/TreeTime-founder-Nick-Muir.jpg" alt="Nick Muir"><span><strong>Nick Muir</strong><br>Director, TreeTime</span></figcaption>
       </figure>
@@ -119,35 +136,35 @@
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects" class="section reveal">
-    <p class="eyebrow">05 · Projects</p>
-    <h2>Things I've built</h2>
-    <div class="card-grid">
-      <article class="card project"><h3>Selah</h3><p>A modern Bible-learning website. “Read deeply. Live faithfully.”</p><p class="tags mono">Web app · Supabase</p><a href="selah/" target="_blank" rel="noopener">Visit →</a></article>
-      <article class="card project"><h3>Movies 4K</h3><p>A movie catalogue and Plex portal for a personal 4K media library.</p><p class="tags mono">Web app · Plex</p></article>
-      <article class="card project"><h3>Accounts Dashboard</h3><p>A personal finance dashboard with live bank sync, budgets, bills and reporting.</p><p class="tags mono">Supabase · Akahu API</p></article>
-      <article class="card project"><h3>TreeTime</h3><p>Donation flow and interactive Mapbox map for TreeTime.</p><p class="tags mono">Web · Mapbox</p><a href="https://treetimeappmap.github.io/map/" target="_blank" rel="noopener">Visit →</a></article>
-      <article class="card project"><h3>Payload Calculator</h3><p>A handy aviation payload calculator tool.</p><p class="tags mono">Web tool</p><a href="projects/payload/index.html" target="_blank" rel="noopener">Visit →</a></article>
-      <article class="card project"><h3>Music Player</h3><p>A browser-based music player experiment.</p><p class="tags mono">Web · JavaScript</p><a href="https://piercemiller.github.io/music%20player/" target="_blank" rel="noopener">Visit →</a></article>
+  <section id="projects" class="section ground-navy">
+    <p class="eyebrow mono">05 / PROJECTS</p>
+    <h2 class="reveal-lines">Things I've<br><em>built</em></h2>
+    <div class="card-grid projects-grid">
+      <article class="card project reveal"><p class="card-num mono">P.01</p><h3>Selah</h3><p>A modern Bible-learning website. “Read deeply. Live faithfully.”</p><p class="tags mono">WEB APP · SUPABASE</p><a href="selah/" target="_blank" rel="noopener">Visit →</a></article>
+      <article class="card project reveal"><p class="card-num mono">P.02</p><h3>Movies 4K</h3><p>A movie catalogue and Plex portal for a personal 4K media library.</p><p class="tags mono">WEB APP · PLEX</p></article>
+      <article class="card project reveal"><p class="card-num mono">P.03</p><h3>Accounts Dashboard</h3><p>A personal finance dashboard with live bank sync, budgets, bills and reporting.</p><p class="tags mono">SUPABASE · AKAHU API</p></article>
+      <article class="card project reveal"><p class="card-num mono">P.04</p><h3>TreeTime</h3><p>Donation flow and interactive Mapbox map for TreeTime.</p><p class="tags mono">WEB · MAPBOX</p><a href="https://treetimeappmap.github.io/map/" target="_blank" rel="noopener">Visit →</a></article>
+      <article class="card project reveal"><p class="card-num mono">P.05</p><h3>Payload Calculator</h3><p>A handy aviation payload calculator tool.</p><p class="tags mono">WEB TOOL</p><a href="projects/payload/index.html" target="_blank" rel="noopener">Visit →</a></article>
+      <article class="card project reveal"><p class="card-num mono">P.06</p><h3>Music Player</h3><p>A browser-based music player experiment.</p><p class="tags mono">WEB · JAVASCRIPT</p><a href="https://piercemiller.github.io/music%20player/" target="_blank" rel="noopener">Visit →</a></article>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="section reveal">
-    <p class="eyebrow">06 · Contact</p>
-    <h2>Let's talk</h2>
+  <section id="contact" class="section contact">
+    <p class="eyebrow mono">06 / CONTACT</p>
+    <h2 class="reveal-lines contact-h">LET'S<br><em>talk</em></h2>
     <p class="contact-sub">Leave a message with your WhatsApp number and I'll reply there as soon as possible — or find me on LinkedIn and GitHub.</p>
     <div class="hero-ctas">
-      <button class="btn btn-primary" data-open-chat>Leave me a message</button>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/pierce-miller/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/PierceMiller" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="./Resume.pdf" target="_blank" rel="noopener">Download CV</a>
+      <button class="btn btn-primary magnetic" data-open-chat>Leave me a message</button>
+      <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/pierce-miller/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost magnetic" href="https://github.com/PierceMiller" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost magnetic" href="./Resume.pdf" target="_blank" rel="noopener">Download CV</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>© <span id="year"></span> Pierce Miller · Senior IT Support Analyst</p>
+  <p class="mono">© <span id="year"></span> PIERCE MILLER · SENIOR IT SUPPORT ANALYST</p>
   <a href="https://www.biblegateway.com/passage/?search=John%203%3A16&amp;version=NIV" target="_blank" rel="noopener">John 3:16</a>
 </footer>
 
@@ -180,6 +197,9 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="./script.js"></script>
 </body>
 </html>
