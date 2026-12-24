@@ -50,9 +50,14 @@
 .dg-drop{position:relative;height:44px;--dg-home-x:calc(var(--dg-a)/2);--dg-mesh-x:calc(var(--dg-a) + 92px + (100% - var(--dg-a) - 92px)*.78)}
 .dg-drop i{position:absolute;display:block}
 .dg-bus-stem{left:50%;top:0;width:2px;height:50%;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
-.dg-bus-bar{left:var(--dg-home-x);right:calc(100% - var(--dg-mesh-x));top:50%;height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow 1s linear infinite}
+/* bus splits at the centre junction: left half flows LEFT toward At Home,
+   right half flows RIGHT toward the mesh (Pierce: "half of the lines going
+   right, the other half going left") */
+.dg-bus-bar{top:50%;height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow 1s linear infinite}
+.dg-bus-bar-left{left:var(--dg-home-x);right:50%;animation-direction:reverse}
+.dg-bus-bar-right{left:50%;right:calc(100% - var(--dg-mesh-x))}
 .dg-bus-home,.dg-bus-mesh{top:50%;width:2px;height:50%;transform:translateX(-50%)}
-.dg-bus-home{left:var(--dg-home-x);background:#FBBF24}
+.dg-bus-home{left:var(--dg-home-x);background:repeating-linear-gradient(180deg,#FBBF24 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
 .dg-bus-mesh{left:var(--dg-mesh-x);background:repeating-linear-gradient(180deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
 .dg-bus-home::after,.dg-bus-mesh::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent}
 .dg-bus-home::after{border-top:9px solid #FBBF24}
@@ -86,7 +91,7 @@
 .dg-conn-tunnel span{color:#C4B5FD}
 /* Tailscale mesh envelope wrapping Pegasus — the VPN layer FOR the server */
 .dg-mesh{grid-column:3;grid-row:1/3;position:relative;border:2px dashed rgba(167,139,250,.75);border-radius:18px;background:rgba(167,139,250,.045);padding:1.7rem 1rem 1.1rem}
-.dg-mesh-label{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.55rem;background:#0B0F1A;border:1px solid rgba(167,139,250,.75);border-radius:999px;padding:.45rem 1rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#DDD6FE;white-space:nowrap}
+.dg-mesh-label{position:absolute;top:0;left:1.4rem;transform:translateY(-50%);display:flex;align-items:center;gap:.55rem;background:#0B0F1A;border:1px solid rgba(167,139,250,.75);border-radius:999px;padding:.45rem 1rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#DDD6FE;white-space:nowrap}
 .dg-mesh-label img{width:20px;height:20px}
 .dg-mesh-note{margin-top:.9rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#C4B5FD}
 .dg-server{background:rgba(7,14,10,.55);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:1rem .8rem .9rem}
@@ -121,7 +126,7 @@
  .dg-conn .dg-arrow::after{right:auto;left:50%;top:auto;bottom:-1px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}
  .dg-conn-lan .dg-arrow::after{border-top:9px solid #FBBF24}
  .dg-conn-tunnel .dg-arrow::after{border-top:9px solid #A78BFA}
- .dg-mesh-label{font-size:.56rem;padding:.4rem .7rem;max-width:94%}
+ .dg-mesh-label{font-size:.56rem;padding:.4rem .7rem;max-width:94%;left:50%;transform:translate(-50%,-50%)}
  .dg-drop{display:none}
  .dg-clients{grid-template-columns:repeat(3,1fr)}
  .dg-logo-grid{grid-template-columns:repeat(3,1fr)}
@@ -238,7 +243,7 @@ main#lab-main{height:100dvh;display:flex}
             <p class="dg-label">UniFi AP</p><p class="dg-sub2">Wi-Fi</p>
           </div>
         </div>
-        <div class="dg-drop" aria-hidden="true"><i class="dg-bus-stem"></i><i class="dg-bus-bar"></i><i class="dg-bus-home"></i><i class="dg-bus-mesh"></i><i class="dg-bus-dot"></i></div>
+        <div class="dg-drop" aria-hidden="true"><i class="dg-bus-stem"></i><i class="dg-bus-bar dg-bus-bar-left"></i><i class="dg-bus-bar dg-bus-bar-right"></i><i class="dg-bus-home"></i><i class="dg-bus-mesh"></i><i class="dg-bus-dot"></i></div>
         <div class="dg-stage">
           <div class="dg-zone dg-zone-clients">
             <h4>At Home</h4>
