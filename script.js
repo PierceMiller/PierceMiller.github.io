@@ -1,4 +1,4 @@
-// Pierce Miller — portfolio v2 interactions (GSAP/Lenis enhanced, vanilla fallback)
+// Pierce Miller — portfolio interactions (native scroll, IO reveals; no Lenis/GSAP)
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
@@ -62,66 +62,8 @@
     });
   }
 
-  // Smooth scroll (Lenis) + GSAP ScrollTrigger, with graceful fallback
-  var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
-  if (!reduced && typeof window.Lenis !== "undefined") {
-    var lenis = new window.Lenis({ lerp: 0.09 });
-    if (hasGsap) {
-      lenis.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-      window.gsap.ticker.lagSmoothing(0);
-    } else {
-      var raf = function (time) { lenis.raf(time); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    }
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        var target = document.querySelector(a.getAttribute("href"));
-        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -76 }); }
-      });
-    });
-  }
-
-  if (!reduced && hasGsap) {
-    window.gsap.registerPlugin(window.ScrollTrigger);
-    // Hero entrance
-    window.gsap.from(".hero-line-back", { yPercent: 60, opacity: 0, duration: 1, ease: "power4.out" });
-    window.gsap.from(".hero-photo", { y: 50, opacity: 0, scale: 0.96, duration: 0.9, delay: 0.15, ease: "power4.out", clearProps: "transform,opacity" });
-    window.gsap.from(".hero-line-front", { yPercent: 60, opacity: 0, duration: 1, delay: 0.3, ease: "power4.out" });
-    window.gsap.from(".hero-status,.hero-sub,.hero-ctas", { y: 30, opacity: 0, duration: 0.8, delay: 0.55, stagger: 0.12, ease: "power3.out" });
-    // Hero photo shrinks/parallaxes away as you scroll into About
-    // Scrub only transform (never opacity) and clear on return to top,
-    // so the photo always restores without a reload.
-    window.gsap.to(".hero-photo", {
-      scale: 0.88, y: -36, ease: "none", overwrite: "auto", immediateRender: false,
-      scrollTrigger: {
-        trigger: ".hero", start: "top top", end: "bottom top", scrub: true,
-        invalidateOnRefresh: true,
-        onLeaveBack: function () { window.gsap.set(".hero-photo", { clearProps: "transform,opacity" }); }
-      }
-    });
-    window.gsap.to(".hero-line-back", {
-      xPercent: -6, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-    });
-    window.gsap.to(".hero-line-front", {
-      xPercent: 6, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-    });
-    // Headline block reveals
-    document.querySelectorAll(".reveal-lines").forEach(function (h) {
-      window.gsap.from(h, {
-        y: 36, opacity: 0, duration: 0.55, ease: "power4.out",
-        scrollTrigger: { trigger: h, start: "top 86%" }
-      });
-    });
-    // Split SUPPORT / BUILD entrance
-    window.gsap.from(".split-left", { xPercent: -35, opacity: 0, duration: 0.6, ease: "power4.out", scrollTrigger: { trigger: ".split-entrance", start: "top 88%" } });
-    window.gsap.from(".split-right", { xPercent: 35, opacity: 0, duration: 0.6, ease: "power4.out", scrollTrigger: { trigger: ".split-entrance", start: "top 88%" } });
-  }
-
-  // Scroll-reveal (works with or without GSAP)
-  var revealEls = document.querySelectorAll(".reveal");
+  // Scroll-reveal via IntersectionObserver only (lightweight, no scroll hijacking)
+  var revealEls = document.querySelectorAll(".reveal,.reveal-lines,.split-entrance");
   if (reduced || !("IntersectionObserver" in window)) {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   } else {
