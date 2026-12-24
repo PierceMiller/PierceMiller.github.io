@@ -77,7 +77,7 @@
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
       a.addEventListener("click", function (e) {
         var target = document.querySelector(a.getAttribute("href"));
-        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -70 }); }
+        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -76 }); }
       });
     });
   }
@@ -86,13 +86,19 @@
     window.gsap.registerPlugin(window.ScrollTrigger);
     // Hero entrance
     window.gsap.from(".hero-line-back", { yPercent: 60, opacity: 0, duration: 1, ease: "power4.out" });
-    window.gsap.from(".hero-photo", { y: 80, opacity: 0, scale: 0.94, duration: 1.1, delay: 0.15, ease: "power4.out" });
+    window.gsap.from(".hero-photo", { y: 50, opacity: 0, scale: 0.96, duration: 0.9, delay: 0.15, ease: "power4.out", clearProps: "transform,opacity" });
     window.gsap.from(".hero-line-front", { yPercent: 60, opacity: 0, duration: 1, delay: 0.3, ease: "power4.out" });
     window.gsap.from(".hero-status,.hero-sub,.hero-ctas", { y: 30, opacity: 0, duration: 0.8, delay: 0.55, stagger: 0.12, ease: "power3.out" });
     // Hero photo shrinks/parallaxes away as you scroll into About
+    // Scrub only transform (never opacity) and clear on return to top,
+    // so the photo always restores without a reload.
     window.gsap.to(".hero-photo", {
-      scale: 0.82, y: -60, opacity: 0.35, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+      scale: 0.88, y: -36, ease: "none", overwrite: "auto", immediateRender: false,
+      scrollTrigger: {
+        trigger: ".hero", start: "top top", end: "bottom top", scrub: true,
+        invalidateOnRefresh: true,
+        onLeaveBack: function () { window.gsap.set(".hero-photo", { clearProps: "transform,opacity" }); }
+      }
     });
     window.gsap.to(".hero-line-back", {
       xPercent: -6, ease: "none",
@@ -105,13 +111,13 @@
     // Headline block reveals
     document.querySelectorAll(".reveal-lines").forEach(function (h) {
       window.gsap.from(h, {
-        y: 70, opacity: 0, duration: 0.9, ease: "power4.out",
+        y: 36, opacity: 0, duration: 0.55, ease: "power4.out",
         scrollTrigger: { trigger: h, start: "top 86%" }
       });
     });
     // Split SUPPORT / BUILD entrance
-    window.gsap.from(".split-left", { xPercent: -60, opacity: 0, duration: 0.9, ease: "power4.out", scrollTrigger: { trigger: ".split-entrance", start: "top 88%" } });
-    window.gsap.from(".split-right", { xPercent: 60, opacity: 0, duration: 0.9, ease: "power4.out", scrollTrigger: { trigger: ".split-entrance", start: "top 88%" } });
+    window.gsap.from(".split-left", { xPercent: -35, opacity: 0, duration: 0.6, ease: "power4.out", scrollTrigger: { trigger: ".split-entrance", start: "top 88%" } });
+    window.gsap.from(".split-right", { xPercent: 35, opacity: 0, duration: 0.6, ease: "power4.out", scrollTrigger: { trigger: ".split-entrance", start: "top 88%" } });
   }
 
   // Scroll-reveal (works with or without GSAP)
@@ -122,12 +128,12 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry, i) {
         if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = (i % 3) * 0.08 + "s";
+          entry.target.style.transitionDelay = (i % 3) * 0.04 + "s";
           entry.target.classList.add("in");
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.05, rootMargin: "0px 0px -4% 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
