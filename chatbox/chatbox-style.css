@@ -193,12 +193,46 @@ header h2 {
   }
 }
 /* Leave Pierce a message */
+/* Panel is a flex column capped to the viewport so the message
+   button/form and chat input always stay visible and clickable
+   (previously the fixed 510px chatbox pushed them off-screen,
+   underneath the absolutely-positioned chat input). */
+.chatbot {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 110px);
+}
+.chatbot header {
+  flex: 0 0 auto;
+}
+.chatbot .chatbox {
+  flex: 1 1 auto;
+  min-height: 120px;
+  height: auto;
+  padding-bottom: 30px;
+}
+.chatbot .chat-input {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 2;
+}
 .chatbot .leave-message {
+  position: relative;
+  z-index: 2;
+  flex: 0 1 auto;
   border-top: 1px solid #ddd;
   background: #fff;
-  padding: 10px 20px 70px;
-  max-height: 45vh;
+  padding: 10px 20px;
+  max-height: 50dvh;
   overflow-y: auto;
+}
+@media (max-width: 490px) {
+  .chatbot {
+    max-height: 100dvh;
+  }
+  .chatbot .chatbox {
+    height: auto;
+  }
 }
 .leave-message-toggle {
   width: 100%;
