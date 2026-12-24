@@ -43,6 +43,9 @@
 .dg-device{height:var(--dg-device-h);display:flex;align-items:flex-end;justify-content:center}
 .dg-device svg{height:74px;width:auto}
 .dg-link-h{height:2px;min-width:20px;margin-top:calc(var(--dg-device-h)/2);background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 13px);opacity:.85;animation:dgflow 1s linear infinite}
+/* router→UniFi: UniFi node is wider than its centred icon, so extend the
+   dashed segment across that dead space to the icon edge (fibre-side gap) */
+.dg-top .dg-link-h:nth-child(4){width:calc(100% + max(0px,(min(210px,22vw) - 111px)/2))}
 @keyframes dgflow{to{background-position:13px 0}}
 .dg-drop{position:relative;height:44px;--dg-home-x:calc(var(--dg-a)/2);--dg-mesh-x:calc(var(--dg-a) + 92px + (100% - var(--dg-a) - 92px)*.78)}
 .dg-drop i{position:absolute;display:block}
