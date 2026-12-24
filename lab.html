@@ -28,14 +28,25 @@
 .stat span{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.2rem}
 @media(min-width:1100px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
-.svc-logo{height:76px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D1626,#132238);border:1px solid var(--line);clip-path:var(--notch);margin-bottom:1rem}
-.svc-logo img{height:46px;width:auto;max-width:70%;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
-.svc:hover .svc-logo img{transform:scale(1.06)}
-.svc-logo img{transition:transform .2s}
-.svc{background:var(--card);border:1px solid var(--line);padding:1.8rem;clip-path:var(--notch);transition:border-color .2s,transform .2s}
-.svc:hover{border-color:var(--accent);transform:translateY(-3px)}
-.svc h3{font-size:1.7rem;margin:.6rem 0 .5rem}
-.svc p{color:var(--muted)}
+.svc{background:var(--card);border:1px solid var(--line);padding:0 0 1.6rem;clip-path:var(--notch);overflow:hidden;transition:border-color .2s,transform .2s;display:flex;flex-direction:column}
+.svc:hover{border-color:var(--accent);transform:translateY(-4px)}
+.svc-logo{height:178px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:1.3rem}
+.svc-logo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.22),transparent 58%)}
+.svc-logo img{height:108px;width:108px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 10px 26px rgba(0,0,0,.5));transition:transform .25s}
+.svc:hover .svc-logo img{transform:scale(1.1) rotate(-2deg)}
+.svc-logo .svc-status{position:absolute;top:.9rem;right:1rem;z-index:2;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.42);padding:.32rem .6rem;border-radius:999px}
+.svc h3{font-size:1.7rem;margin:0 1.5rem .5rem}
+.svc p{color:var(--muted);margin:0 1.5rem}
+.brand-plex .svc-logo{background:linear-gradient(140deg,#1a1a1a,#3a2a05 55%,#E5A00D 135%)}
+.brand-sonarr .svc-logo{background:linear-gradient(140deg,#0b2a3d,#155e7d 55%,#2596BE 130%)}
+.brand-radarr .svc-logo{background:linear-gradient(140deg,#2a2103,#6b5510 55%,#FFCB3D 135%)}
+.brand-prowlarr .svc-logo{background:linear-gradient(140deg,#1c1030,#4c1d95 55%,#dc2626 140%)}
+.brand-requestrr .svc-logo{background:linear-gradient(140deg,#101736,#3b2f8f 55%,#7c5cff 135%)}
+.brand-tailscale .svc-logo{background:linear-gradient(140deg,#050505,#1f2937 60%,#4b5563 135%)}
+.brand-unifi .svc-logo{background:linear-gradient(140deg,#001a33,#0057b8 60%,#00a9e0 135%)}
+.pipe-logo{height:44px;width:44px;object-fit:contain;display:block;margin:0 auto .7rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+.pipe-logos{display:flex;gap:.45rem;justify-content:center;margin-bottom:.7rem}
+.pipe-logos .pipe-logo{margin:0;height:38px;width:38px}
 .svc .mark{font-family:Anton,sans-serif;font-size:1.1rem;color:#04121a;background:var(--accent);display:inline-block;padding:.35rem .8rem;clip-path:var(--notch)}
 .pipe{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:1rem}
 .pipe-step{flex:1 1 128px;background:var(--card);border:1px solid var(--line);padding:1.3rem;text-align:center;clip-path:var(--notch)}
@@ -96,10 +107,10 @@
         <path class="link" d="M375 150 V230"/><path class="link" d="M675 150 V230"/>
         <path class="link tunnel" d="M150 280 C350 340 550 340 750 280"/>
         <g><rect class="node" x="40" y="70" width="110" height="80" rx="6"/><text x="95" y="105" text-anchor="middle">INTERNET</text><text class="sub" x="95" y="125" text-anchor="middle">WAN</text></g>
-        <g><rect class="node" x="300" y="70" width="150" height="80" rx="6"/><text x="375" y="105" text-anchor="middle">ROUTER +</text><text x="375" y="125" text-anchor="middle">UNIFI AP</text></g>
-        <g><rect class="node" x="585" y="70" width="180" height="80" rx="6"/><text x="675" y="100" text-anchor="middle">PEGASUS</text><text class="sub" x="675" y="120" text-anchor="middle">PLEX · SONARR · RADARR</text><text class="sub" x="675" y="136" text-anchor="middle">PROWLARR · REQUESTRR</text></g>
+        <g><rect class="node" x="300" y="70" width="150" height="80" rx="6"/><image href="https://cdn.simpleicons.org/ubiquiti/FFFFFF" x="322" y="86" width="30" height="30"/><text x="392" y="105" text-anchor="middle">ROUTER +</text><text x="392" y="125" text-anchor="middle">UNIFI AP</text></g>
+        <g><rect class="node" x="585" y="70" width="180" height="80" rx="6"/><image href="https://cdn.simpleicons.org/plex/E5A00D" x="600" y="82" width="26" height="26"/><text x="688" y="100" text-anchor="middle">PEGASUS</text><text class="sub" x="675" y="120" text-anchor="middle">PLEX · SONARR · RADARR</text><text class="sub" x="675" y="136" text-anchor="middle">PROWLARR · REQUESTRR</text></g>
         <g><rect class="node" x="300" y="230" width="150" height="80" rx="6"/><text x="375" y="265" text-anchor="middle">CLIENTS</text><text class="sub" x="375" y="285" text-anchor="middle">TV · PHONE · LAPTOP</text></g>
-        <g><rect class="node" x="600" y="230" width="150" height="80" rx="6"/><text x="675" y="265" text-anchor="middle">TAILSCALE</text><text class="sub" x="675" y="285" text-anchor="middle">MESH VPN</text></g>
+        <g><rect class="node" x="600" y="230" width="150" height="80" rx="6"/><image href="https://cdn.simpleicons.org/tailscale/FFFFFF" x="618" y="246" width="28" height="28"/><text x="692" y="265" text-anchor="middle">TAILSCALE</text><text class="sub" x="675" y="285" text-anchor="middle">MESH VPN</text></g>
         <text x="450" y="345" text-anchor="middle" class="sub">REMOTE ACCESS TUNNEL — NO OPEN PORTS</text>
       </svg>
     </div>
@@ -109,13 +120,13 @@
     <p class="eyebrow mono">03 / SERVICES</p>
     <h2>RUNNING <em>now</em></h2>
     <div class="svc-grid">
-      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async"></div><h3>Plex Media Server</h3><p><span class="dot"></span>Movies and TV libraries streamed to every screen in the house — and, over Tailscale, anywhere else.</p></article>
-      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async"></div><h3>Sonarr</h3><p><span class="dot"></span>TV automation: watches for new episodes, grabs them, renames and files them into the library without being asked.</p></article>
-      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async"></div><h3>Radarr</h3><p><span class="dot"></span>The movie counterpart: monitors releases, upgrades quality when better copies land, keeps the film library complete.</p></article>
-      <article class="svc"><div class="svc-logo"><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async"></div><h3>Prowlarr</h3><p><span class="dot"></span>Indexer manager feeding Sonarr and Radarr — one place to configure search sources, synced everywhere automatically.</p></article>
-      <article class="svc"><div class="svc-logo"><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async"></div><h3>Requestrr</h3><p><span class="dot"></span>Discord bot front door: request a movie or show in chat and it lands straight in Radarr or Sonarr. No admin panel needed.</p></article>
-      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async"></div><h3>Tailscale</h3><p><span class="dot"></span>WireGuard mesh VPN tying phone, laptop and server together. Secure remote access with zero public exposure.</p></article>
-      <article class="svc"><div class="svc-logo"><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="UniFi logo" loading="lazy" decoding="async"></div><h3>UniFi Wi-Fi</h3><p><span class="dot"></span>Enterprise-grade access point coverage — the home network run like a small office, because it basically is one.</p></article>
+      <article class="svc brand-plex"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async"></div><h3>Plex Media Server</h3><p><span class="dot"></span>Movies and TV libraries streamed to every screen in the house — and, over Tailscale, anywhere else.</p></article>
+      <article class="svc brand-sonarr"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async"></div><h3>Sonarr</h3><p><span class="dot"></span>TV automation: watches for new episodes, grabs them, renames and files them into the library without being asked.</p></article>
+      <article class="svc brand-radarr"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async"></div><h3>Radarr</h3><p><span class="dot"></span>The movie counterpart: monitors releases, upgrades quality when better copies land, keeps the film library complete.</p></article>
+      <article class="svc brand-prowlarr"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async"></div><h3>Prowlarr</h3><p><span class="dot"></span>Indexer manager feeding Sonarr and Radarr — one place to configure search sources, synced everywhere automatically.</p></article>
+      <article class="svc brand-requestrr"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async"></div><h3>Requestrr</h3><p><span class="dot"></span>Discord bot front door: request a movie or show in chat and it lands straight in Radarr or Sonarr. No admin panel needed.</p></article>
+      <article class="svc brand-tailscale"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async"></div><h3>Tailscale</h3><p><span class="dot"></span>WireGuard mesh VPN tying phone, laptop and server together. Secure remote access with zero public exposure.</p></article>
+      <article class="svc brand-unifi"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="UniFi logo" loading="lazy" decoding="async"></div><h3>UniFi Wi-Fi</h3><p><span class="dot"></span>Enterprise-grade access point coverage — the home network run like a small office, because it basically is one.</p></article>
     </div>
   </section>
 
@@ -123,11 +134,11 @@
     <p class="eyebrow mono">04 / AUTOMATION</p>
     <h2>THE <em>pipeline</em></h2>
     <div class="pipe">
-      <div class="pipe-step"><b>Requestrr</b><span>Ask in Discord</span></div><div class="pipe-arrow">→</div>
-      <div class="pipe-step"><b>Prowlarr</b><span>Searches indexers</span></div><div class="pipe-arrow">→</div>
-      <div class="pipe-step"><b>Sonarr / Radarr</b><span>Grab + monitor</span></div><div class="pipe-arrow">→</div>
+      <div class="pipe-step"><img class="pipe-logo" src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async"><b>Requestrr</b><span>Ask in Discord</span></div><div class="pipe-arrow">→</div>
+      <div class="pipe-step"><img class="pipe-logo" src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async"><b>Prowlarr</b><span>Searches indexers</span></div><div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-logos"><img class="pipe-logo" src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async"><img class="pipe-logo" src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async"></div><b>Sonarr / Radarr</b><span>Grab + monitor</span></div><div class="pipe-arrow">→</div>
       <div class="pipe-step"><b>Library</b><span>Renamed + filed</span></div><div class="pipe-arrow">→</div>
-      <div class="pipe-step"><b>Plex</b><span>Metadata + art</span></div><div class="pipe-arrow">→</div>
+      <div class="pipe-step"><img class="pipe-logo" src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async"><b>Plex</b><span>Metadata + art</span></div><div class="pipe-arrow">→</div>
       <div class="pipe-step"><b>Devices</b><span>Press play</span></div>
     </div>
     <p style="max-width:65ch;color:var(--muted);margin-top:2rem">The point isn't the media — it's the automation. A system that monitors, fetches, organises and serves, with alerting when something breaks. Same discipline as supporting users at work: root cause first, automate the fix, document it.</p>
