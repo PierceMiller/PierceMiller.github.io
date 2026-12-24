@@ -86,6 +86,82 @@
  .stat{padding:1rem}.stat b{font-size:2.1rem}
 }
 @media(max-width:420px){.stat-grid{grid-template-columns:1fr 1fr}.status-chip{font-size:.64rem;padding:.45rem .7rem}}
+
+/* ===== rich topology diagram (Will Grana-inspired, Pierce's actual stack) ===== */
+.lab-diagram{display:grid;grid-template-columns:248px 1fr;gap:1.1rem;background:#070B11;border:1px solid var(--line);padding:1.4rem;position:relative;overflow:hidden}
+.lab-diagram::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 8%,rgba(34,211,238,.10),transparent 42%),radial-gradient(circle at 12% 92%,rgba(52,211,153,.07),transparent 40%);pointer-events:none}
+.dg-services{position:relative;border-right:1px solid var(--line);padding-right:1.1rem}
+.dg-services h3{font-family:Anton,sans-serif;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.2rem}
+.dg-services h3 em{font-size:1.15em}
+.dg-services .dg-sub{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
+.dg-services ul{list-style:none;display:grid;gap:.85rem}
+.dg-services li{display:flex;gap:.65rem;align-items:flex-start;font-size:.82rem;line-height:1.45;color:#D7E3F0}
+.dg-services li img{width:26px;height:26px;object-fit:contain;flex:none;margin-top:.1rem;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+.dg-services li b{display:block;color:var(--ink);font-size:.86rem}
+.dg-services li span{color:var(--muted)}
+.dg-main{position:relative;display:flex;flex-direction:column;gap:0;min-width:0}
+.dg-top{display:grid;grid-template-columns:1fr auto 1fr auto 1fr 1.15fr;align-items:center;gap:.4rem}
+.dg-node{text-align:center;padding:.4rem .2rem}
+.dg-node .dg-label{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:.45rem}
+.dg-node .dg-sub2{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.dg-cloud{position:relative;display:inline-flex;align-items:center;justify-content:center;width:150px;max-width:100%;height:78px}
+.dg-cloud svg{position:absolute;inset:0;width:100%;height:100%}
+.dg-cloud b{position:relative;font-family:Anton,sans-serif;font-size:1.05rem;letter-spacing:.06em;color:#0A0E14}
+.dg-cloud.ts b{color:#fff;display:flex;align-items:center;gap:.45rem;font-size:.95rem}
+.dg-cloud.ts img{width:30px;height:30px}
+.dg-device{height:78px;display:flex;align-items:flex-end;justify-content:center}
+.dg-device svg{height:74px;width:auto}
+.dg-link-h{height:2px;min-width:26px;background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 13px);opacity:.85;animation:dgflow 1s linear infinite}
+@keyframes dgflow{to{background-position:13px 0}}
+.dg-drop{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:1rem;height:44px}
+.dg-drop i{justify-self:center;width:2px;height:100%;background:repeating-linear-gradient(180deg,var(--accent) 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
+.dg-drop i:nth-child(1){background:repeating-linear-gradient(180deg,#FBBF24 0 7px,transparent 7px 13px)}
+.dg-drop i:nth-child(3){background:repeating-linear-gradient(180deg,#A78BFA 0 7px,transparent 7px 13px)}
+@keyframes dgflow-v{to{background-position:0 13px}}
+.dg-zones{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:1rem;align-items:stretch}
+.dg-zone{border:1px solid;border-radius:14px;padding:1rem .9rem 1.1rem;position:relative}
+.dg-zone h4{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;margin-bottom:1rem}
+.dg-zone-clients{background:rgba(251,191,36,.055);border-color:rgba(251,191,36,.35)}
+.dg-zone-clients h4{color:#FCD34D}
+.dg-zone-pegasus{background:rgba(52,211,153,.06);border-color:rgba(52,211,153,.4)}
+.dg-zone-pegasus h4{color:#6EE7B7}
+.dg-zone-remote{background:rgba(167,139,250,.06);border-color:rgba(167,139,250,.4)}
+.dg-zone-remote h4{color:#C4B5FD}
+.dg-clients{display:grid;gap:1.05rem}
+.dg-client{display:flex;flex-direction:column;align-items:center;gap:.35rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#D7E3F0;text-align:center}
+.dg-client svg{width:52px;height:40px;stroke:#E5EDF7;fill:none;stroke-width:2.4}
+.dg-server{background:rgba(7,14,10,.55);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:1rem .8rem .9rem}
+.dg-server-head{display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:Anton,sans-serif;font-size:1.5rem;letter-spacing:.05em;margin-bottom:.15rem}
+.dg-server-sub{text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
+.dg-logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem .5rem}
+.dg-svc{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#D7E3F0}
+.dg-svc img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));transition:transform .2s}
+.dg-svc:hover img{transform:scale(1.12)}
+.dg-svc span{color:var(--muted);font-size:.56rem}
+.dg-remote{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+.dg-remote img{width:64px;height:64px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+.dg-remote p{font-size:.82rem;color:var(--muted);line-height:1.55}
+.dg-remote .dg-tunnel-note{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.12em;color:#6EE7B7;border:1px dashed rgba(52,211,153,.55);padding:.55rem .8rem;border-radius:8px;text-transform:uppercase}
+.dg-caption{position:relative;margin-top:1.1rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dg-link-h,.dg-drop i{animation:none}}
+@media(max-width:980px){
+ .lab-diagram{grid-template-columns:1fr;padding:1.1rem}
+ .dg-services{order:2;border-right:0;border-top:1px solid var(--line);padding:1.1rem 0 0}
+ .dg-services ul{grid-template-columns:1fr 1fr}
+ .dg-top{grid-template-columns:1fr auto 1fr auto 1fr}
+ .dg-node-ts{grid-column:1/-1;margin-top:.6rem}
+ .dg-zones{grid-template-columns:1fr}
+ .dg-drop{display:none}
+ .dg-clients{grid-template-columns:repeat(3,1fr)}
+ .dg-logo-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:520px){
+ .dg-services ul{grid-template-columns:1fr}
+ .dg-cloud{width:118px;height:64px}
+ .dg-device svg{height:56px}
+ .dg-logo-grid{grid-template-columns:repeat(2,1fr)}
+ .dg-svc img{width:46px;height:46px}
+}
 </style>
 </head>
 <body>
@@ -127,25 +203,78 @@
   <section class="section ground-navy">
     <p class="eyebrow mono">02 / TOPOLOGY</p>
     <h2>HOW IT <em>connects</em></h2>
-    <div class="topo-wrap">
-      <svg class="topo" viewBox="0 0 900 360" role="img" aria-label="Network topology: internet to router and UniFi access point, to Pegasus server and clients, with a Tailscale tunnel for remote access">
-        <path class="link" d="M150 110 H300"/><path class="link" d="M450 110 H600"/>
-        <path class="link" d="M375 150 V230"/><path class="link" d="M675 150 V230"/>
-        <path class="link tunnel" d="M150 280 C350 340 550 340 750 280"/>
-        <g><rect class="node" x="40" y="70" width="110" height="80" rx="6"/><text x="95" y="105" text-anchor="middle">INTERNET</text><text class="sub" x="95" y="125" text-anchor="middle">WAN</text></g>
-        <g><rect class="node" x="300" y="70" width="150" height="80" rx="6"/><image href="https://cdn.simpleicons.org/ubiquiti/FFFFFF" x="322" y="86" width="30" height="30"/><text x="392" y="105" text-anchor="middle">ROUTER +</text><text x="392" y="125" text-anchor="middle">UNIFI AP</text></g>
-        <g><rect class="node" x="585" y="70" width="180" height="80" rx="6"/><image href="https://cdn.simpleicons.org/plex/E5A00D" x="600" y="82" width="26" height="26"/><text x="688" y="100" text-anchor="middle">PEGASUS</text><text class="sub" x="675" y="120" text-anchor="middle">PLEX · SONARR · RADARR</text><text class="sub" x="675" y="136" text-anchor="middle">PROWLARR · REQUESTRR</text></g>
-        <g><rect class="node" x="300" y="230" width="150" height="80" rx="6"/><text x="375" y="265" text-anchor="middle">CLIENTS</text><text class="sub" x="375" y="285" text-anchor="middle">TV · PHONE · LAPTOP</text></g>
-        <g><rect class="node" x="600" y="230" width="150" height="80" rx="6"/><image href="https://cdn.simpleicons.org/tailscale/FFFFFF" x="618" y="246" width="28" height="28"/><text x="692" y="265" text-anchor="middle">TAILSCALE</text><text class="sub" x="675" y="285" text-anchor="middle">MESH VPN</text></g>
-        <text x="450" y="345" text-anchor="middle" class="sub">REMOTE ACCESS TUNNEL — NO OPEN PORTS</text>
-      </svg>
-      <ol class="topo-mobile mono" aria-label="Network topology, simplified">
-        <li><b>INTERNET</b><span>WAN in</span></li><li class="tm-arrow" aria-hidden="true">↓</li>
-        <li><b>ROUTER + UNIFI AP</b><span>Wi-Fi for the house</span></li><li class="tm-arrow" aria-hidden="true">↓</li>
-        <li><b>PEGASUS</b><span>Plex · Sonarr · Radarr · Prowlarr · Requestrr</span></li><li class="tm-arrow" aria-hidden="true">↓</li>
-        <li><b>CLIENTS</b><span>TV · Phone · Laptop</span></li>
-        <li class="tm-tunnel"><b>TAILSCALE TUNNEL</b><span>Remote access — no open ports</span></li>
-      </ol>
+    <div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point, serving clients and the Pegasus server running Plex, Sonarr, Radarr, Prowlarr and Requestrr, with Tailscale providing remote access and no open ports">
+      <!-- placeholders if Pierce supplies them: VLAN IDs, subnets, hardware models -->
+      <aside class="dg-services">
+        <h3>Home <em>Lab</em></h3>
+        <p class="dg-sub">Services running</p>
+        <ul>
+          <li><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="" loading="lazy" decoding="async"><div><b>Plex</b><span>Media server + streaming</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/sonarr" alt="" loading="lazy" decoding="async"><div><b>Sonarr</b><span>Automated TV organisation</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/radarr" alt="" loading="lazy" decoding="async"><div><b>Radarr</b><span>Automated movie organisation</span></div></li>
+          <li><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="" loading="lazy" decoding="async"><div><b>Prowlarr</b><span>Unified indexer management</span></div></li>
+          <li><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="" loading="lazy" decoding="async"><div><b>Requestrr</b><span>Discord request front door</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>Tailscale</b><span>Secure mesh VPN access</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>UniFi</b><span>Wi-Fi access point</span></div></li>
+        </ul>
+      </aside>
+      <div class="dg-main">
+        <div class="dg-top">
+          <div class="dg-node">
+            <span class="dg-cloud"><svg viewBox="0 0 150 78" aria-hidden="true"><path d="M38 68a20 20 0 1 1 4-39.6A26 26 0 0 1 92 18a22 22 0 0 1 20 50Z" fill="#F2EFE6"/></svg><b>FIBRE</b></span>
+            <p class="dg-label">Fibre ISP</p><p class="dg-sub2">WAN in</p>
+          </div>
+          <div class="dg-link-h" aria-hidden="true"></div>
+          <div class="dg-node">
+            <span class="dg-device"><svg viewBox="0 0 120 80" aria-hidden="true"><g stroke="#E5EDF7" stroke-width="4" stroke-linecap="round"><path d="M28 52V14"/><path d="M48 52V8"/><path d="M72 52V8"/><path d="M92 52V14"/></g><rect x="14" y="50" width="92" height="18" rx="5" fill="#16233A" stroke="#22D3EE" stroke-width="2"/><circle cx="28" cy="59" r="3" fill="#34D399"/><circle cx="42" cy="59" r="3" fill="#22D3EE"/><rect x="76" y="55" width="18" height="8" rx="2" fill="#0A0E14" stroke="#9AA7B8"/></svg></span>
+            <p class="dg-label">Router</p><p class="dg-sub2">Gateway</p>
+          </div>
+          <div class="dg-link-h" aria-hidden="true"></div>
+          <div class="dg-node">
+            <span class="dg-device"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="56" rx="46" ry="14" fill="#16233A" stroke="#22D3EE" stroke-width="2"/><path d="M38 34a30 30 0 0 1 44 0M46 42a18 18 0 0 1 28 0" stroke="#22D3EE" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="60" cy="50" r="3.5" fill="#34D399"/></svg></span>
+            <p class="dg-label">UniFi AP</p><p class="dg-sub2">Wi-Fi</p>
+          </div>
+          <div class="dg-node dg-node-ts">
+            <span class="dg-cloud ts"><svg viewBox="0 0 150 78" aria-hidden="true"><path d="M38 68a20 20 0 1 1 4-39.6A26 26 0 0 1 92 18a22 22 0 0 1 20 50Z" fill="#1E293B" stroke="#A78BFA" stroke-width="2"/></svg><b><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async">TAILSCALE</b></span>
+            <p class="dg-label">Mesh VPN</p><p class="dg-sub2">Remote access</p>
+          </div>
+        </div>
+        <div class="dg-drop" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="dg-zones">
+          <div class="dg-zone dg-zone-clients">
+            <h4>Clients</h4>
+            <div class="dg-clients">
+              <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="6" y="6" width="52" height="32" rx="3"/><path d="M24 44h16M32 38v6"/></svg>Smart TV</div>
+              <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="22" y="3" width="20" height="42" rx="4"/><path d="M29 39h6"/></svg>Phone</div>
+              <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="7" width="40" height="28" rx="3"/><path d="M6 42h52l-4-7H10Z"/></svg>Laptop</div>
+            </div>
+          </div>
+          <div class="dg-zone dg-zone-pegasus">
+            <h4>Server</h4>
+            <div class="dg-server">
+              <p class="dg-server-head">PEGASUS</p>
+              <p class="dg-server-sub">Media + automation stack</p>
+              <div class="dg-logo-grid">
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async">Plex<span>Streaming</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async">Sonarr<span>TV</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async">Radarr<span>Movies</span></div>
+                <div class="dg-svc"><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async">Prowlarr<span>Indexers</span></div>
+                <div class="dg-svc"><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async">Requestrr<span>Requests</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async">Tailscale<span>Mesh node</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="dg-zone dg-zone-remote">
+            <h4>Remote</h4>
+            <div class="dg-remote">
+              <img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async">
+              <p>Phone and laptop join the mesh from anywhere — straight to Pegasus, authenticated per device.</p>
+              <p class="dg-tunnel-note">Tunnel only · No open ports</p>
+            </div>
+          </div>
+        </div>
+        <p class="dg-caption">Fibre → Router → UniFi → Pegasus · Tailscale tunnel for everything remote</p>
+      </div>
     </div>
   </section>
 
