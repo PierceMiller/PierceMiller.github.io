@@ -95,3 +95,29 @@
     }
   });
 })();
+
+// Carbon Capture Tree Donation Box widget (recreated from Pierce's CodePen PoezabO)
+(function () {
+  var range = document.getElementById("ccRange");
+  if (!range) return;
+  var amount = document.getElementById("ccAmount"), trees = document.getElementById("ccTrees"),
+      co2 = document.getElementById("ccCo2"), cars = document.getElementById("ccCars"),
+      tree = document.getElementById("ccTree"), note = document.getElementById("ccNote"),
+      cta = document.getElementById("ccCta");
+  function render() {
+    var monthly = +range.value;
+    var treeCount = Math.max(1, Math.round(monthly / 5));       // ~$5 plants a tree
+    var co2Kg = Math.round(treeCount * 21);                      // ~21kg CO2/tree/year
+    amount.textContent = "$" + monthly;
+    trees.textContent = treeCount;
+    co2.textContent = co2Kg.toLocaleString() + " kg";
+    cars.textContent = (co2Kg / 4600).toFixed(2);
+    tree.style.transform = "scale(" + (0.8 + Math.min(monthly, 100) / 100 * 0.55) + ")";
+    tree.textContent = monthly >= 75 ? "🌳🌳" : monthly >= 35 ? "🌳" : "🌱";
+  }
+  range.addEventListener("input", function () { note.textContent = ""; render(); });
+  cta.addEventListener("click", function () {
+    note.textContent = "🌿 Nice — that's " + trees.textContent + " trees planted every month. (Demo widget — no payment taken.)";
+  });
+  render();
+})();
