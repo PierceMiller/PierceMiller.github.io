@@ -253,8 +253,8 @@ h2 em{margin-left:.06em}
 .thumb .tile-word{font-family:Anton,sans-serif;font-size:1.05rem;letter-spacing:.22em;color:var(--ink)}
 .thumb svg{width:54px;height:auto;transition:transform .45s ease}
 .project:hover .thumb svg,.project:hover .thumb img{transform:scale(1.07)}
-.tile-selah{background:radial-gradient(circle at 50% 0%,rgba(181,138,58,.28),transparent 60%),linear-gradient(150deg,#174d3d,#0d2f25 70%)}
-.tile-selah .serif{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;letter-spacing:.02em;text-transform:none;color:#f7f4eb}
+.tile-pvp{background:radial-gradient(circle at 50% 0%,rgba(237,28,36,.35),transparent 62%),linear-gradient(150deg,#206db3,#293990 55%,#0d1b4c)}
+.tile-pvp .pvp-icon{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:transform .45s ease}
 .tile-movies{background:radial-gradient(circle at 50% 115%,rgba(229,160,13,.35),transparent 62%),linear-gradient(150deg,#1a1a1e,#050506)}
 .tile-movies{flex-direction:row;align-items:center}
 .tile-4k{font-family:Anton,sans-serif;font-size:2.6rem;color:#e5a00d;line-height:1}
