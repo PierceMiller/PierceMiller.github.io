@@ -65,6 +65,28 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
+
+  // Quote chips pop around the hero rings, alternating (static if reduced motion)
+  var quoteChips = document.querySelectorAll(".quote-chip");
+  if (quoteChips.length > 1 && !reduced) {
+    var qi = 0, qTimer = null, heroEl = document.getElementById("hero");
+    var cycleQuotes = function () {
+      quoteChips[qi].classList.remove("show");
+      qi = (qi + 1) % quoteChips.length;
+      quoteChips[qi].classList.add("show");
+    };
+    var startQuotes = function () { if (!qTimer) qTimer = setInterval(cycleQuotes, 5200); };
+    var stopQuotes = function () { if (qTimer) { clearInterval(qTimer); qTimer = null; } };
+    if (heroEl && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries[0].isIntersecting ? startQuotes() : stopQuotes();
+      }, { threshold: 0.15 }).observe(heroEl);
+    } else { startQuotes(); }
+    document.addEventListener("visibilitychange", function () {
+      document.hidden ? stopQuotes() : startQuotes();
+    });
+  }
+
   // Pokonami easter egg: Konami code
   var seq = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   var pos = 0;

@@ -314,15 +314,6 @@ img,svg,video{max-width:100%}
   .journal-grid{grid-auto-rows:122px}
 }
 
-/* Kind words — subtle strip */
-.kind-words{padding:2.2rem clamp(1rem,6vw,5rem);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.kw-label{color:var(--muted);font-size:.68rem;letter-spacing:.22em;margin-bottom:1.1rem;opacity:.75}
-.kw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1.6rem clamp(2rem,5vw,4rem);max-width:1100px}
-.kw{border-left:2px solid rgba(34,211,238,.35);padding-left:1.1rem}
-.kw blockquote{color:#C7D5E6;font-size:.98rem;line-height:1.6;font-style:italic}
-.kw figcaption{margin-top:.65rem;color:var(--muted);font-size:.82rem}
-.kw figcaption strong{color:var(--ink);font-weight:600}
-@media(max-width:640px){.kind-words{padding:1.8rem 1rem}.kw blockquote{font-size:.94rem}}
 
 /* Abstract Jarvis hero: holographic rings + core, no portrait */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);grid-template-areas:"name core" "status core" "sub core" "ctas core" "scroll core";column-gap:clamp(1.5rem,4vw,4rem);align-items:center;text-align:left;min-height:100svh;padding:7.5rem clamp(1.2rem,6vw,6rem) 4rem;max-width:1600px;margin:0 auto}
@@ -358,3 +349,23 @@ img,svg,video{max-width:100%}
  .hero-status{justify-self:center}.hero-sub{margin-inline:auto}.hero-ctas{justify-content:center}.scroll-cue{display:none}
 }
 @media(max-width:480px){.hero-core{width:min(320px,86vw)}.hero-name{font-size:16.5vw}}
+
+/* Holographic quote chips popping around the rings */
+.quote-chip{position:absolute;z-index:3;width:min(290px,74%);margin:0;padding:.85rem 1rem .8rem;background:rgba(4,16,24,.8);border:1px solid rgba(34,211,238,.45);box-shadow:0 0 24px rgba(34,211,238,.18),inset 0 0 18px rgba(34,211,238,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:translateY(16px) scale(.9);transform-origin:center;transition:opacity .55s ease,transform .55s cubic-bezier(.2,1.4,.36,1);pointer-events:none}
+.quote-chip::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.quote-chip-a{top:3%;left:-9%}
+.quote-chip-a::before{right:-4px;bottom:22%}
+.quote-chip-b{right:-7%;bottom:15%}
+.quote-chip-b::before{left:-4px;top:22%}
+.quote-chip.show{opacity:1;transform:translateY(0) scale(1)}
+.qc-label{color:var(--accent);font-size:.6rem;letter-spacing:.22em;margin-bottom:.45rem;opacity:.85}
+.quote-chip blockquote{color:#D9E8F5;font-size:.88rem;line-height:1.55;font-style:italic}
+.quote-chip figcaption{margin-top:.55rem;color:var(--muted);font-size:.72rem}
+.quote-chip figcaption strong{color:var(--ink);font-weight:600}
+@media(max-width:900px){
+ .hero-core{margin-bottom:8.2rem}
+ .quote-chip{left:50%;right:auto;top:auto;bottom:-7.9rem;width:min(340px,92vw);transform:translateX(-50%) translateY(14px) scale(.94)}
+ .quote-chip.show{transform:translateX(-50%) translateY(0) scale(1)}
+ .quote-chip::before{left:50%;right:auto;top:-4px;bottom:auto}
+}
+@media(prefers-reduced-motion:reduce){.quote-chip{transition:none}}
