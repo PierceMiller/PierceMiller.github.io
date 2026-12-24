@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Lab — Pierce Miller's Homelab</title>
-<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server, UniFi networking, Tailscale mesh VPN and a Sonarr, Radarr, Prowlarr and Requestrr automation stack — nothing exposed publicly.">
+<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server, UniFi networking, Tailscale mesh VPN, Pi-hole DNS ad blocking and a Sonarr, Radarr, Prowlarr and Requestrr automation stack — nothing exposed publicly.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0E14'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%2322D3EE' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +44,7 @@
 .brand-requestrr .svc-logo{background:linear-gradient(140deg,#101736,#3b2f8f 55%,#7c5cff 135%)}
 .brand-tailscale .svc-logo{background:linear-gradient(140deg,#050505,#1f2937 60%,#4b5563 135%)}
 .brand-unifi .svc-logo{background:linear-gradient(140deg,#001a33,#0057b8 60%,#00a9e0 135%)}
+.brand-pihole .svc-logo{background:linear-gradient(140deg,#2b0206,#96060C 60%,#E4002B 135%)}
 .pipe-logo{height:44px;width:44px;object-fit:contain;display:block;margin:0 auto .7rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
 .pipe-logos{display:flex;gap:.45rem;justify-content:center;margin-bottom:.7rem}
 .pipe-logos .pipe-logo{margin:0;height:38px;width:38px}
@@ -71,7 +72,7 @@
 .stat small{display:block;margin-top:.45rem;color:#C7D5E6;font-size:.86rem}
 .svc{border:none;filter:drop-shadow(0 1px 0 rgba(242,239,230,.14))}
 .svc:hover{border-color:transparent;filter:drop-shadow(0 0 1px rgba(34,211,238,.85))}
-@media(min-width:1100px){.svc-grid{grid-template-columns:repeat(12,1fr)}.svc{grid-column:span 3}.svc:nth-child(n+5){grid-column:span 4}}
+@media(min-width:1100px){.svc-grid{grid-template-columns:repeat(12,1fr)}.svc{grid-column:span 3}.svc:nth-child(n+5){grid-column:span 3}}
 .pipe-step{border:none;clip-path:none;box-shadow:inset 0 0 0 1px rgba(242,239,230,.14)}
 .topo-wrap{border:none;filter:drop-shadow(0 1px 0 rgba(242,239,230,.14))}
 .sec-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.7rem;margin-top:1.8rem;max-width:860px}
@@ -149,11 +150,13 @@
 .dg-server{background:rgba(7,14,10,.55);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:1rem .8rem .9rem}
 .dg-server-head{display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:Anton,sans-serif;font-size:1.5rem;letter-spacing:.05em;margin-bottom:.15rem}
 .dg-server-sub{text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
-.dg-logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem .5rem}
+.dg-logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem .5rem}
 .dg-svc{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#D7E3F0}
 .dg-svc img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));transition:transform .2s}
 .dg-svc:hover img{transform:scale(1.12)}
 .dg-svc span{color:var(--muted);font-size:.56rem}
+.dg-dns{margin-top:1rem;display:flex;align-items:center;justify-content:center;gap:.55rem;border:1px dashed rgba(228,0,43,.55);border-radius:10px;padding:.55rem .7rem;font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:#FECDD3;text-align:center}
+.dg-dns img{width:24px;height:24px;object-fit:contain;flex:none}
 .dg-caption{position:relative;margin-top:1.1rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.dg-link-h,.dg-drop i,.dg-conn-tunnel .dg-arrow{animation:none}}
 @media(max-width:980px){
@@ -207,6 +210,7 @@
       <span class="status-chip"><span class="dot"></span>PEGASUS ONLINE</span>
       <span class="status-chip"><span class="dot"></span>TAILSCALE MESH UP</span>
       <span class="status-chip"><span class="dot"></span>UNIFI BROADCASTING</span>
+      <span class="status-chip"><span class="dot"></span>PI-HOLE FILTERING</span>
       <span class="status-chip">PUBLIC PORTS OPEN: 0</span>
     </div>
   </section>
@@ -227,7 +231,7 @@
   <section class="section ground-navy">
     <p class="eyebrow mono">02 / TOPOLOGY</p>
     <h2>HOW IT <em>connects</em></h2>
-    <div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports">
+    <div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Pi-hole filters DNS on the home network, blocking ads for every device">
       <!-- placeholders if Pierce supplies them: VLAN IDs, subnets, hardware models -->
       <aside class="dg-services">
         <h3>Home <em>Lab</em></h3>
@@ -240,6 +244,7 @@
           <li><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="" loading="lazy" decoding="async"><div><b>Requestrr</b><span>Discord request front door</span></div></li>
           <li><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>Tailscale</b><span>Mesh VPN wrapping Pegasus</span></div></li>
           <li><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>UniFi</b><span>Wi-Fi access point</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async"><div><b>Pi-hole</b><span>Network-wide ad blocking (DNS)</span></div></li>
         </ul>
       </aside>
       <div class="dg-main">
@@ -268,8 +273,9 @@
               <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="22" y="3" width="20" height="42" rx="4"/><path d="M29 39h6"/></svg>Phone</div>
               <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="7" width="40" height="28" rx="3"/><path d="M6 42h52l-4-7H10Z"/></svg>Laptop</div>
             </div>
+            <p class="dg-dns"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async">DNS → Pi-hole · Ads blocked</p>
           </div>
-          <div class="dg-conn dg-conn-lan" aria-hidden="true"><div class="dg-arrow"></div><span>LAN · UniFi</span></div>
+          <div class="dg-conn dg-conn-lan" aria-hidden="true"><div class="dg-arrow"></div><span>LAN · UniFi<br>Pi-hole DNS</span></div>
           <div class="dg-zone dg-zone-remote">
             <h4>Away</h4>
             <div class="dg-remote-devices">
@@ -290,12 +296,13 @@
                 <div class="dg-svc"><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async">Prowlarr<span>Indexers</span></div>
                 <div class="dg-svc"><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async">Requestrr<span>Requests</span></div>
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async">Tailscale<span>VPN agent</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="Pi-hole logo" loading="lazy" decoding="async">Pi-hole<span>DNS</span></div>
               </div>
             </div>
             <p class="dg-mesh-note">Remote access only via Tailscale · No open ports</p>
           </div>
         </div>
-        <p class="dg-caption">At home: LAN via UniFi · Away: into Pegasus only through the Tailscale mesh</p>
+        <p class="dg-caption">At home: LAN via UniFi, ads filtered by Pi-hole DNS · Away: into Pegasus only through the Tailscale mesh</p>
       </div>
     </div>
   </section>
@@ -311,6 +318,7 @@
       <article class="svc brand-requestrr"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async"></div><h3>Requestrr</h3><p><span class="dot"></span>Discord bot front door: request a movie or show in chat and it lands straight in Radarr or Sonarr. No admin panel needed.</p></article>
       <article class="svc brand-tailscale"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async"></div><h3>Tailscale</h3><p><span class="dot"></span>WireGuard mesh VPN tying phone, laptop and server together. Secure remote access with zero public exposure.</p></article>
       <article class="svc brand-unifi"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="UniFi logo" loading="lazy" decoding="async"></div><h3>UniFi Wi-Fi</h3><p><span class="dot"></span>Enterprise-grade access point coverage — the home network run like a small office, because it basically is one.</p></article>
+      <article class="svc brand-pihole"><div class="svc-logo"><span class="svc-status"><span class="dot"></span>RUNNING</span><img src="https://cdn.simpleicons.org/pihole/FFFFFF" alt="Pi-hole logo" loading="lazy" decoding="async"></div><h3>Pi-hole</h3><p><span class="dot"></span>Network-wide ad blocking at the DNS level — every device on the LAN gets a cleaner, faster internet, no browser extensions required.</p></article>
     </div>
   </section>
 
