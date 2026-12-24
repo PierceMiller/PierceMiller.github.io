@@ -37,26 +37,6 @@
     });
   });
 
-  // Cursor-reveal terminal overlay on hero photo (+ idle sweep on touch)
-  var photo = document.getElementById("heroPhoto");
-  if (photo) {
-    if (finePointer && !reduced) {
-      photo.addEventListener("pointermove", function (e) {
-        var r = photo.getBoundingClientRect();
-        photo.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
-        photo.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
-      });
-    } else if (!reduced) {
-      var t = 0;
-      setInterval(function () {
-        t += 0.35;
-        photo.style.setProperty("--mx", (50 + Math.sin(t) * 32) + "%");
-        photo.style.setProperty("--my", (50 + Math.cos(t * 0.8) * 30) + "%");
-        photo.classList.toggle("reveal-term", Math.sin(t * 0.5) > 0.2);
-      }, 900);
-    }
-  }
-
   // Magnetic CTAs (fine pointer only)
   if (finePointer && !reduced) {
     document.querySelectorAll(".magnetic").forEach(function (el) {

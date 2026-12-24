@@ -38,20 +38,51 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero" id="hero">
-    <img class="hero-bg" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=75&w=1280&auto=format&fit=crop" alt="" aria-hidden="true" fetchpriority="low" decoding="async" srcset="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=75&w=480&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=75&w=840&auto=format&fit=crop 840w, https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=75&w=1280&auto=format&fit=crop 1280w" sizes="(max-width:640px) 92vw, (max-width:1100px) 50vw, 640px">
     <p class="corner corner-tl mono">PM—01 / PORTFOLIO</p>
     <p class="corner corner-tr mono">SENIOR SUPPORT — EST. AKL</p>
     <h1 class="hero-name" aria-label="Pierce Miller">
       <span class="hero-line hero-line-back">PIERCE</span>
       <span class="hero-line hero-line-front">MILLER</span>
     </h1>
-    <figure class="hero-photo" id="heroPhoto">
-      <img src="https://www.rothbury.co.nz/brokerphoto/_brokerGenericDisplay/Pierce-Miller.jpg?v=1747278268" alt="Pierce Miller">
-      <div class="hero-terminal mono" aria-hidden="true">
-        <p>&gt; whoami</p><p>pierce.miller — senior support</p>
-        <p>&gt; status</p><p class="ok">all systems normal ●</p>
-        <p>&gt; motto</p><p>root cause first. prevention always.</p>
-      </div>
+    <figure class="hero-core" id="heroPhoto" aria-hidden="true">
+      <svg class="core-svg" viewBox="0 0 600 600" role="presentation" focusable="false">
+        <defs>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#A5F3FC"/><stop offset="28%" stop-color="#22D3EE"/>
+            <stop offset="62%" stop-color="rgba(34,211,238,.28)"/><stop offset="100%" stop-color="rgba(34,211,238,0)"/>
+          </radialGradient>
+          <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#22D3EE"/><stop offset="100%" stop-color="#0EA5C6"/>
+          </linearGradient>
+        </defs>
+        <g class="core-grid" stroke="rgba(34,211,238,.14)" stroke-width="1">
+          <line x1="300" y1="24" x2="300" y2="576"/><line x1="24" y1="300" x2="576" y2="300"/>
+          <circle cx="300" cy="300" r="272" fill="none" stroke-dasharray="2 10"/>
+        </g>
+        <g class="ring ring-outer" fill="none">
+          <circle cx="300" cy="300" r="252" stroke="rgba(34,211,238,.35)" stroke-width="1.5" stroke-dasharray="3 14"/>
+          <path d="M300 48 A252 252 0 0 1 518 174" stroke="url(#arcGrad)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="518" cy="174" r="6" fill="#22D3EE"/><circle cx="82" cy="426" r="4" fill="#22D3EE"/>
+        </g>
+        <g class="ring ring-mid" fill="none">
+          <circle cx="300" cy="300" r="205" stroke="rgba(165,243,252,.5)" stroke-width="2" stroke-dasharray="64 22 10 22"/>
+          <path d="M128 414 A205 205 0 0 0 300 505" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="128" cy="414" r="5" fill="#A5F3FC"/>
+        </g>
+        <g class="ring ring-inner" fill="none">
+          <circle cx="300" cy="300" r="158" stroke="rgba(34,211,238,.65)" stroke-width="1.5" stroke-dasharray="2 7"/>
+          <path d="M300 142 A158 158 0 0 1 437 221" stroke="#A5F3FC" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="437" cy="221" r="4.5" fill="#22D3EE"/><circle cx="163" cy="379" r="4.5" fill="#22D3EE"/>
+        </g>
+        <g class="ring ring-ticks" stroke="rgba(165,243,252,.75)" stroke-width="3" stroke-linecap="round">
+          <line x1="300" y1="176" x2="300" y2="196"/><line x1="300" y1="404" x2="300" y2="424"/>
+          <line x1="176" y1="300" x2="196" y2="300"/><line x1="404" y1="300" x2="424" y2="300"/>
+        </g>
+        <circle class="core-halo" cx="300" cy="300" r="128" fill="url(#coreGlow)"/>
+        <circle cx="300" cy="300" r="72" fill="none" stroke="rgba(165,243,252,.8)" stroke-width="1.5"/>
+        <circle class="core-centre" cx="300" cy="300" r="46" fill="url(#coreGlow)" stroke="#A5F3FC" stroke-width="1.5"/>
+      </svg>
+      <p class="core-readout mono">&gt; whoami — pierce.miller<br>&gt; status — <span class="ok">all systems normal ●</span></p>
     </figure>
     <div class="hero-status mono">
       <p><span class="status-dot"></span>SENIOR IT SUPPORT ANALYST</p>
