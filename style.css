@@ -488,3 +488,12 @@ img,svg,video{max-width:100%}
 .j-item:hover::after,.j-item:focus-within::after{opacity:0}
 .j-item:hover img{filter:grayscale(0) contrast(1.02) brightness(1)}
 @media(hover:none){.j-item img{filter:grayscale(.25) contrast(1.04) brightness(.96)}.j-item::after{opacity:.45}}
+
+/* off duty: face-first framing, no panoramic crops */
+.journal-grid{grid-auto-rows:190px}
+.j-big{grid-column:span 2;grid-row:span 2}
+.j-item video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.35) contrast(1.05) brightness(.94);transition:filter .45s ease,transform .65s ease}
+.j-item:hover video{filter:grayscale(0) contrast(1.02) brightness(1);transform:scale(1.04)}
+@media(hover:none){.j-item video{filter:grayscale(.15) contrast(1.04) brightness(.98)}}
+@media(max-width:820px){.journal-grid{grid-auto-rows:150px}.j-big{grid-column:span 2;grid-row:span 2}}
+@media(max-width:480px){.journal-grid{grid-auto-rows:138px}}
