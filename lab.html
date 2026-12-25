@@ -93,6 +93,7 @@
 .dg-mesh{grid-column:3;grid-row:1/3;position:relative;border:2px dashed rgba(167,139,250,.75);border-radius:18px;background:rgba(167,139,250,.045);padding:1.7rem 1rem 1.1rem}
 .dg-mesh-label{position:absolute;top:0;left:1.4rem;transform:translateY(-50%);display:flex;align-items:center;gap:.55rem;background:#0B0F1A;border:1px solid rgba(167,139,250,.75);border-radius:999px;padding:.45rem 1rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#DDD6FE;white-space:nowrap}
 .dg-mesh-label img{width:20px;height:20px}
+.dg-pipeline{font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,1vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:clamp(.6rem,1.6vh,1rem)}
 .dg-mesh-note{margin-top:.9rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#C4B5FD}
 .dg-server{background:rgba(7,14,10,.55);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:1rem .8rem .9rem}
 .dg-server-head{display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:Anton,sans-serif;font-size:1.5rem;letter-spacing:.05em;margin-bottom:.15rem}
@@ -146,7 +147,7 @@ main#lab-main{flex:1;display:flex;flex-direction:column}
 .lab-diagram{flex:1 0 auto;overflow:visible;border:none;padding:clamp(.9rem,2vh,2.2rem) clamp(1rem,2.2vw,2.2rem);grid-template-columns:minmax(250px,320px) 1fr;gap:clamp(1.1rem,2.4vw,2.4rem)}
 .dg-services{padding-right:clamp(1.1rem,2.4vw,2.4rem);display:flex;flex-direction:column;justify-content:center}
 .dg-services h3{font-size:clamp(1.6rem,2.4vw,2.2rem)}
-.dg-services ul{gap:clamp(.55rem,1.5vh,1.35rem)}
+.dg-services ul{gap:clamp(.45rem,1.2vh,1.05rem)}
 .dg-services li{font-size:clamp(.88rem,1.1vw,1rem)}
 .dg-services li img{width:34px;height:34px}
 .dg-services li b{font-size:1rem}
@@ -172,6 +173,7 @@ main#lab-main{flex:1;display:flex;flex-direction:column}
 .dg-svc{font-size:.74rem}
 .dg-svc img{width:clamp(44px,min(5.5vw,8.5vh),84px);height:clamp(44px,min(5.5vw,8.5vh),84px)}
 .dg-svc span{font-size:.64rem}
+.dg-pipeline{font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,1vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:clamp(.6rem,1.6vh,1rem)}
 .dg-mesh-note{font-size:.7rem}
 .dg-dns{font-size:.68rem;padding:.7rem}
 .dg-caption{font-size:.74rem;margin-top:clamp(.7rem,1.8vh,1.3rem)}
@@ -221,6 +223,7 @@ main#lab-main{height:100dvh;display:flex}
           <li><img src="https://cdn.simpleicons.org/radarr" alt="" loading="lazy" decoding="async"><div><b>Radarr</b><span>Automated movie organisation</span></div></li>
           <li><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="" loading="lazy" decoding="async"><div><b>Prowlarr</b><span>Unified indexer management</span></div></li>
           <li><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="" loading="lazy" decoding="async"><div><b>Requestrr</b><span>Discord request front door</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/qbittorrent" alt="" loading="lazy" decoding="async"><div><b>qBittorrent</b><span>Download client</span></div></li>
           <li><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>Tailscale</b><span>Mesh VPN wrapping Pegasus</span></div></li>
           <li><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>UniFi</b><span>Wi-Fi access point</span></div></li>
           <li><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async"><div><b>Pi-hole</b><span>Network-wide ad blocking (DNS)</span></div></li>
@@ -275,8 +278,10 @@ main#lab-main{height:100dvh;display:flex}
                 <div class="dg-svc"><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async">Prowlarr<span>Indexers</span></div>
                 <div class="dg-svc"><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async">Requestrr<span>Requests</span></div>
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async">Tailscale<span>VPN agent</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/qbittorrent" alt="qBittorrent logo" loading="lazy" decoding="async">qBittorrent<span>Downloads</span></div>
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="Pi-hole logo" loading="lazy" decoding="async">Pi-hole<span>DNS</span></div>
               </div>
+              <p class="dg-pipeline">Requestrr → Prowlarr → Sonarr / Radarr → qBittorrent → Library → Plex</p>
             </div>
             <p class="dg-mesh-note">Remote access only via Tailscale · No open ports</p>
           </div>
