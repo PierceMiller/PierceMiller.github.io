@@ -583,3 +583,8 @@ img,svg,video{max-width:100%}
  .journal-grid--scattered .j-s-batman,.journal-grid--scattered .j-s-crew,.journal-grid--scattered .j-s-video{grid-column:span 2;grid-row:span 1;height:100%}
  .journal-grid--scattered .j-s-game{grid-column:1}.journal-grid--scattered .j-s-date{grid-column:2}
 }
+
+/* Off Duty: Batman whole panel, speech bubbles uncropped */
+.journal-grid--scattered .j-s-batman{background:#0A0E14}
+.journal-grid--scattered .j-s-batman img{object-fit:contain!important;object-position:center!important;transform:none!important}
+.journal-grid--scattered .j-s-batman:hover img{transform:none!important}
