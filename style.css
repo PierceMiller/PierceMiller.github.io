@@ -560,3 +560,7 @@ img,svg,video{max-width:100%}
  .journal-grid--scattered .j-s-game,.journal-grid--scattered .j-s-date,.journal-grid--scattered .j-s-cleaned{grid-column:span 1;grid-row:span 2;margin:0;transform:none}
  .journal-grid--scattered .j-s-batman,.journal-grid--scattered .j-s-crew{grid-column:span 2;grid-row:span 2}
 }
+/* video back, wide tile */
+.journal-grid--scattered .j-s-video{grid-column:2/span 9;grid-row:8/span 3}
+.journal-grid--scattered .j-s-video video{object-position:center 40%}
+@media(max-width:820px){.journal-grid--scattered .j-s-video{grid-column:span 2;grid-row:span 2}}
