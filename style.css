@@ -504,3 +504,10 @@ img,svg,video{max-width:100%}
 .j-note::after{display:none}
 .j-note .j-note-text{position:static;background:none;font-size:1.6rem;line-height:1.15;letter-spacing:.08em;color:#E6F2FB;padding:1rem 1.4rem}
 @media(max-width:820px){.journal-grid{grid-auto-rows:150px}.j-hero{grid-column:span 2;grid-row:span 2}.j-note{grid-column:span 2}.j-note .j-note-text{font-size:1.15rem}}
+
+/* Kangaroo in About (Pierce: elite selfie is the About image); Off Duty back to even mosaic, no hero tile */
+.about-photo--roo img{filter:grayscale(.35) contrast(1.06) brightness(.95)}
+.about-photo--roo:hover img{filter:grayscale(0) contrast(1.02) brightness(1)}
+@media(hover:none){.about-photo--roo img{filter:grayscale(.15) contrast(1.04) brightness(.98)}}
+.j-note{grid-column:span 2;grid-row:span 2}
+@media(max-width:820px){.j-note{grid-column:span 2;grid-row:span 1}}
