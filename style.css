@@ -480,3 +480,11 @@ img,svg,video{max-width:100%}
   .nav-links.open{animation:none}
   .nav-links a::before,.nav-links a::after{transition:none}
 }
+
+/* Off Duty — real photos, duotone grade, colour on hover */
+.journal-grid{grid-auto-flow:dense}
+.j-item img{filter:grayscale(.55) contrast(1.06) brightness(.9)}
+.j-item::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(34,211,238,.22),rgba(10,14,20,.12) 55%,rgba(10,14,20,.45));mix-blend-mode:overlay;pointer-events:none;transition:opacity .45s ease}
+.j-item:hover::after,.j-item:focus-within::after{opacity:0}
+.j-item:hover img{filter:grayscale(0) contrast(1.02) brightness(1)}
+@media(hover:none){.j-item img{filter:grayscale(.25) contrast(1.04) brightness(.96)}.j-item::after{opacity:.45}}
