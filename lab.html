@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!--
+  EMBED SNIPPET — paste into any page (once merged to prod):
+  <iframe src="https://piercemiller.github.io/lab.html" title="Pierce Miller's homelab" style="width:100%;aspect-ratio:16/9;border:0;display:block;background:#070B11" loading="lazy"></iframe>
+  This page is diagram-only for embedding: no header, footer or chat widget.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Lab — Pierce Miller's Homelab</title>
+<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server, UniFi networking, Tailscale mesh VPN, Pi-hole DNS ad blocking and a Sonarr, Radarr, Prowlarr and Requestrr automation stack — nothing exposed publicly.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0E14'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%2322D3EE' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<style>/* ===== rich topology diagram (Will Grana-inspired, Pierce's actual stack) ===== */
+.lab-diagram{display:grid;grid-template-columns:248px 1fr;gap:1.1rem;background:#070B11;border:1px solid var(--line);padding:1.4rem;position:relative;overflow:hidden}
+.lab-diagram::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 8%,rgba(34,211,238,.10),transparent 42%),radial-gradient(circle at 12% 92%,rgba(52,211,153,.07),transparent 40%);pointer-events:none}
+.dg-services{position:relative;border-right:1px solid var(--line);padding-right:1.1rem}
+.dg-services h3{font-family:Anton,sans-serif;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.2rem}
+.dg-services h3 em{font-size:1.15em}
+.dg-services .dg-sub{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
+.dg-services ul{list-style:none;display:grid;gap:.85rem}
+.dg-services li{display:flex;gap:.65rem;align-items:flex-start;font-size:.82rem;line-height:1.45;color:#D7E3F0}
+.dg-services li img{width:26px;height:26px;object-fit:contain;flex:none;margin-top:.1rem;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+.dg-services li b{display:block;color:var(--ink);font-size:.86rem}
+.dg-services li span{color:var(--muted)}
+.dg-main{position:relative;display:flex;flex-direction:column;gap:0;min-width:0}
+.dg-main{--dg-a:clamp(230px,24vw,300px);--dg-device-h:78px}
+.dg-top{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:start;gap:0}
+.dg-node{text-align:center;padding:0 .2rem}
+.dg-top .dg-node:first-child,.dg-top .dg-node:last-child{width:min(210px,22vw)}
+.dg-top .dg-cloud{width:100%}
+.dg-node .dg-label{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:.45rem}
+.dg-node .dg-sub2{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.dg-cloud{position:relative;display:inline-flex;align-items:center;justify-content:center;width:150px;max-width:100%;height:var(--dg-device-h)}
+.dg-cloud svg{position:absolute;inset:0;width:100%;height:100%}
+.dg-cloud b{position:relative;font-family:Anton,sans-serif;font-size:1.05rem;letter-spacing:.06em;color:#0A0E14}
+.dg-cloud.ts b{color:#fff;display:flex;align-items:center;gap:.45rem;font-size:.95rem}
+.dg-cloud.ts img{width:30px;height:30px}
+.dg-device{height:var(--dg-device-h);display:flex;align-items:flex-end;justify-content:center}
+.dg-device svg{height:74px;width:auto}
+.dg-link-h{height:2px;min-width:20px;margin-top:calc(var(--dg-device-h)/2);background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 13px);opacity:.85;animation:dgflow 1s linear infinite}
+/* router→UniFi: UniFi node is wider than its centred icon, so extend the
+   dashed segment across that dead space to the icon edge (fibre-side gap) */
+.dg-top .dg-link-h:nth-child(4){width:calc(100% + max(0px,(min(210px,22vw) - 111px)/2))}
+@keyframes dgflow{to{background-position:13px 0}}
+.dg-drop{position:relative;height:44px;--dg-home-x:calc(var(--dg-a)/2);--dg-mesh-x:calc(var(--dg-a) + 92px + (100% - var(--dg-a) - 92px)*.78)}
+.dg-drop i{position:absolute;display:block}
+.dg-bus-stem{left:50%;top:0;width:2px;height:50%;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
+/* bus splits at the centre junction: left half flows LEFT toward At Home,
+   right half flows RIGHT toward the mesh (Pierce: "half of the lines going
+   right, the other half going left") */
+.dg-bus-bar{top:50%;height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow 1s linear infinite}
+.dg-bus-bar-left{left:var(--dg-home-x);right:50%;animation-direction:reverse}
+.dg-bus-bar-right{left:50%;right:calc(100% - var(--dg-mesh-x))}
+.dg-bus-home,.dg-bus-mesh{top:50%;width:2px;height:50%;transform:translateX(-50%)}
+.dg-bus-home{left:var(--dg-home-x);background:repeating-linear-gradient(180deg,#FBBF24 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
+.dg-bus-mesh{left:var(--dg-mesh-x);background:repeating-linear-gradient(180deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
+.dg-bus-home::after,.dg-bus-mesh::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent}
+.dg-bus-home::after{border-top:9px solid #FBBF24}
+.dg-bus-mesh::after{border-top:9px solid #22D3EE}
+.dg-bus-dot{left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#22D3EE;transform:translate(-50%,-50%)}
+@keyframes dgflow-v{to{background-position:0 13px}}
+.dg-stage{display:grid;grid-template-columns:var(--dg-a) 92px 1fr;grid-template-rows:auto auto;gap:1rem 0;align-items:stretch}
+.dg-zone{border:1px solid;border-radius:14px;padding:1rem .9rem 1.1rem;position:relative}
+.dg-zone h4{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;margin-bottom:1rem}
+.dg-zone-clients{grid-column:1;grid-row:1;background:rgba(251,191,36,.055);border-color:rgba(251,191,36,.35)}
+.dg-zone-clients h4{color:#FCD34D}
+.dg-zone-remote{grid-column:1;grid-row:2;background:rgba(167,139,250,.055);border-color:rgba(167,139,250,.35)}
+.dg-zone-remote h4{color:#C4B5FD}
+.dg-clients{display:grid;gap:1.05rem}
+.dg-client{display:flex;flex-direction:column;align-items:center;gap:.35rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#D7E3F0;text-align:center}
+.dg-client svg{width:52px;height:40px;stroke:#E5EDF7;fill:none;stroke-width:2.4}
+.dg-remote-devices{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.dg-conn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;padding:0 .2rem}
+.dg-conn-lan{grid-column:2;grid-row:1}
+.dg-conn-tunnel{grid-column:2;grid-row:2}
+.dg-conn .dg-arrow{width:100%;height:2px;position:relative}
+.dg-conn .dg-arrow::before{content:"";position:absolute;left:-1px;top:50%;width:7px;height:7px;border-radius:50%;background:inherit;transform:translateY(-50%)}
+.dg-conn-tunnel .dg-arrow::before{background:#A78BFA}
+.dg-conn .dg-arrow::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:9px solid;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.dg-conn-lan .dg-arrow{background:#FBBF24}
+.dg-conn-lan .dg-arrow::after{border-left-color:#FBBF24}
+.dg-conn-tunnel .dg-arrow{background:repeating-linear-gradient(90deg,#A78BFA 0 7px,transparent 7px 13px);animation:dgflow 1s linear infinite}
+.dg-conn-tunnel .dg-arrow::after{border-left-color:#A78BFA}
+.dg-conn span{font-family:"JetBrains Mono",monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.5}
+.dg-conn-lan span{color:#FCD34D}
+.dg-conn-tunnel span{color:#C4B5FD}
+/* Tailscale mesh envelope wrapping Pegasus — the VPN layer FOR the server */
+.dg-mesh{grid-column:3;grid-row:1/3;position:relative;border:2px dashed rgba(167,139,250,.75);border-radius:18px;background:rgba(167,139,250,.045);padding:1.7rem 1rem 1.1rem}
+.dg-mesh-label{position:absolute;top:0;left:1.4rem;transform:translateY(-50%);display:flex;align-items:center;gap:.55rem;background:#0B0F1A;border:1px solid rgba(167,139,250,.75);border-radius:999px;padding:.45rem 1rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#DDD6FE;white-space:nowrap}
+.dg-mesh-label img{width:20px;height:20px}
+.dg-pipeline{font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,1vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:clamp(.6rem,1.6vh,1rem)}
+.dg-mesh-note{margin-top:.9rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#C4B5FD}
+.dg-server{background:rgba(7,14,10,.55);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:1rem .8rem .9rem}
+.dg-server-head{display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:Anton,sans-serif;font-size:1.5rem;letter-spacing:.05em;margin-bottom:.15rem}
+.dg-server-sub{text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
+.dg-logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem .5rem}
+.dg-svc{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#D7E3F0}
+.dg-svc img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));transition:transform .2s}
+.dg-svc:hover img{transform:scale(1.12)}
+.dg-svc span{color:var(--muted);font-size:.56rem}
+.dg-dns{margin-top:1rem;display:flex;align-items:center;justify-content:center;gap:.55rem;border:1px dashed rgba(228,0,43,.55);border-radius:10px;padding:.55rem .7rem;font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:#FECDD3;text-align:center}
+.dg-dns img{width:24px;height:24px;object-fit:contain;flex:none}
+.dg-caption{position:relative;margin-top:1.1rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dg-link-h,.dg-drop i,.dg-conn-tunnel .dg-arrow{animation:none}}
+@media(max-width:980px){
+ .lab-diagram{grid-template-columns:1fr;padding:1.1rem}
+ .dg-services{order:2;border-right:0;border-top:1px solid var(--line);padding:1.1rem 0 0}
+ .dg-services ul{grid-template-columns:1fr 1fr}
+ .dg-main{--dg-device-h:64px}
+ .dg-cloud{width:118px}
+ .dg-stage{grid-template-columns:1fr;grid-template-rows:none;gap:.6rem}
+ .dg-zone-clients{grid-column:1;grid-row:auto;order:1}
+ .dg-conn-lan{grid-column:1;grid-row:auto;order:2}
+ .dg-zone-remote{grid-column:1;grid-row:auto;order:3}
+ .dg-conn-tunnel{grid-column:1;grid-row:auto;order:4}
+ .dg-mesh{grid-column:1;grid-row:auto;order:5;margin-top:.9rem}
+ .dg-conn{flex-direction:row;gap:.7rem;padding:.15rem 0}
+ .dg-conn .dg-arrow{width:2px;height:34px;flex:none}
+ .dg-conn-lan .dg-arrow{background:#FBBF24}
+ .dg-conn-tunnel .dg-arrow{background:repeating-linear-gradient(180deg,#A78BFA 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
+ .dg-conn .dg-arrow::before{left:50%;top:-1px;transform:translateX(-50%)}
+ .dg-conn .dg-arrow::after{right:auto;left:50%;top:auto;bottom:-1px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}
+ .dg-conn-lan .dg-arrow::after{border-top:9px solid #FBBF24}
+ .dg-conn-tunnel .dg-arrow::after{border-top:9px solid #A78BFA}
+ .dg-mesh-label{font-size:.56rem;padding:.4rem .7rem;max-width:94%;left:50%;transform:translate(-50%,-50%)}
+ .dg-drop{display:none}
+ .dg-clients{grid-template-columns:repeat(3,1fr)}
+ .dg-logo-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:520px){
+ .dg-services ul{grid-template-columns:1fr}
+ .dg-cloud{width:118px;height:64px}
+ .dg-device svg{height:56px}
+ .dg-logo-grid{grid-template-columns:repeat(2,1fr)}
+ .dg-svc img{width:46px;height:46px}
+}
+
+/* ===== full-screen homelab (Pierce: "just the homelab") ===== */
+body{display:flex;flex-direction:column;min-height:100svh}
+main#lab-main{flex:1;display:flex;flex-direction:column}
+.lab-stage{flex:1;display:flex;flex-direction:column;padding:clamp(.5rem,1.4vh,1.4rem) clamp(.6rem,1.6vw,1.4rem)}
+.lab-diagram{flex:1 0 auto;overflow:visible;border:none;padding:clamp(.9rem,2vh,2.2rem) clamp(1rem,2.2vw,2.2rem);grid-template-columns:minmax(250px,320px) 1fr;gap:clamp(1.1rem,2.4vw,2.4rem)}
+.dg-services{padding-right:clamp(1.1rem,2.4vw,2.4rem);display:flex;flex-direction:column;justify-content:center}
+.dg-services h3{font-size:clamp(1.6rem,2.4vw,2.2rem)}
+.dg-services ul{gap:clamp(.45rem,1.2vh,1.05rem)}
+.dg-services li{font-size:clamp(.88rem,1.1vw,1rem)}
+.dg-services li img{width:34px;height:34px}
+.dg-services li b{font-size:1rem}
+.dg-main{justify-content:center}
+.dg-main{--dg-device-h:clamp(62px,11vh,104px)}
+.dg-cloud{width:min(210px,22vw)}
+.dg-cloud b{font-size:1.4rem}
+.dg-device svg{height:calc(var(--dg-device-h) - 6px)}
+.dg-node .dg-label{font-size:.82rem}
+.dg-node .dg-sub2{font-size:.68rem}
+.dg-drop{height:clamp(34px,6vh,56px)}
+.dg-zone{padding:clamp(.8rem,1.8vh,1.3rem) 1.1rem}
+.dg-zone h4{font-size:.78rem}
+.dg-client{font-size:.74rem}
+.dg-client svg{width:clamp(48px,7vh,66px);height:clamp(36px,5.5vh,50px)}
+.dg-conn span{font-size:.64rem}
+.dg-mesh{padding:clamp(1.4rem,3vh,2rem) 1.3rem clamp(.9rem,2vh,1.3rem);display:flex;flex-direction:column;justify-content:center}
+.dg-mesh-label{font-size:.76rem;padding:.55rem 1.2rem}
+.dg-server{padding:clamp(.9rem,2vh,1.4rem) 1rem clamp(.8rem,1.8vh,1.2rem)}
+.dg-server-head{font-size:clamp(1.6rem,min(3vw,5vh),2.6rem)}
+.dg-server-sub{font-size:.7rem;margin-bottom:1.3rem}
+.dg-logo-grid{gap:clamp(.7rem,1.8vh,1.3rem) .7rem}
+.dg-svc{font-size:.74rem}
+.dg-svc img{width:clamp(44px,min(5.5vw,8.5vh),84px);height:clamp(44px,min(5.5vw,8.5vh),84px)}
+.dg-svc span{font-size:.64rem}
+.dg-pipeline{font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,1vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:clamp(.6rem,1.6vh,1rem)}
+.dg-mesh-note{font-size:.7rem}
+.dg-dns{font-size:.68rem;padding:.7rem}
+.dg-caption{font-size:.74rem;margin-top:clamp(.7rem,1.8vh,1.3rem)}
+.dg-clients{gap:clamp(.6rem,1.6vh,1.05rem)}
+.dg-dns{margin-top:clamp(.6rem,1.6vh,1rem)}
+@media(max-width:980px){
+ .lab-diagram{grid-template-columns:1fr}
+ .dg-services{order:2;padding:1.1rem 0 0}
+ .dg-stage{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .dg-top .dg-node:first-child,.dg-top .dg-node:last-child{width:min(118px,30vw)}
+ .dg-main{--dg-device-h:64px}.dg-device svg{height:56px}
+ .dg-svc img{width:52px;height:52px}
+}
+
+/* ===== pure embed: diagram only, fills iframe ===== */
+html,body{height:100%;margin:0;background:#070B11}
+body{display:block;min-height:0;overflow:hidden}
+main#lab-main{height:100dvh;display:flex}
+.lab-stage{flex:1;min-height:0;padding:0}
+.lab-diagram{flex:1;min-height:0;height:100%;border:none}
+@media(max-width:980px){
+ body{overflow-y:auto;scrollbar-width:none}
+ body::-webkit-scrollbar{display:none}
+ main#lab-main{height:auto;min-height:100dvh}
+ .lab-diagram{height:auto;min-height:100dvh}
+}
+@media(max-height:560px) and (min-width:981px){
+ .dg-caption{display:none}
+ .dg-services ul{gap:.45rem}
+ .dg-drop{height:18px}
+}
+</style>
+</head>
+<body>
+<main id="lab-main">
+  <section class="lab-stage" aria-label="Homelab diagram">
+<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Pi-hole filters DNS on the home network, blocking ads for every device">
+      <!-- placeholders if Pierce supplies them: VLAN IDs, subnets, hardware models -->
+      <aside class="dg-services">
+        <h3>Home <em>Lab</em></h3>
+        <p class="dg-sub">Services running</p>
+        <ul>
+          <li><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="" loading="lazy" decoding="async"><div><b>Plex</b><span>Media server + streaming</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/sonarr" alt="" loading="lazy" decoding="async"><div><b>Sonarr</b><span>Automated TV organisation</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/radarr" alt="" loading="lazy" decoding="async"><div><b>Radarr</b><span>Automated movie organisation</span></div></li>
+          <li><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="" loading="lazy" decoding="async"><div><b>Prowlarr</b><span>Unified indexer management</span></div></li>
+          <li><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="" loading="lazy" decoding="async"><div><b>Requestrr</b><span>Discord request front door</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/qbittorrent" alt="" loading="lazy" decoding="async"><div><b>qBittorrent</b><span>Download client</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>Tailscale</b><span>Mesh VPN wrapping Pegasus</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>UniFi</b><span>Wi-Fi access point</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async"><div><b>Pi-hole</b><span>Network-wide ad blocking (DNS)</span></div></li>
+        </ul>
+      </aside>
+      <div class="dg-main">
+        <div class="dg-top">
+          <div class="dg-node">
+            <span class="dg-cloud"><svg viewBox="0 0 150 78" aria-hidden="true"><path d="M38 68a20 20 0 1 1 4-39.6A26 26 0 0 1 92 18a22 22 0 0 1 20 50Z" fill="#F2EFE6"/></svg><b>FIBRE</b></span>
+            <p class="dg-label">Fibre ISP</p><p class="dg-sub2">WAN in</p>
+          </div>
+          <div class="dg-link-h" aria-hidden="true"></div>
+          <div class="dg-node">
+            <span class="dg-device"><svg viewBox="0 0 120 80" aria-hidden="true"><g stroke="#E5EDF7" stroke-width="4" stroke-linecap="round"><path d="M28 52V14"/><path d="M48 52V8"/><path d="M72 52V8"/><path d="M92 52V14"/></g><rect x="14" y="50" width="92" height="18" rx="5" fill="#16233A" stroke="#22D3EE" stroke-width="2"/><circle cx="28" cy="59" r="3" fill="#34D399"/><circle cx="42" cy="59" r="3" fill="#22D3EE"/><rect x="76" y="55" width="18" height="8" rx="2" fill="#0A0E14" stroke="#9AA7B8"/></svg></span>
+            <p class="dg-label">Router</p><p class="dg-sub2">Gateway</p>
+          </div>
+          <div class="dg-link-h" aria-hidden="true"></div>
+          <div class="dg-node">
+            <span class="dg-device"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="56" rx="46" ry="14" fill="#16233A" stroke="#22D3EE" stroke-width="2"/><path d="M38 34a30 30 0 0 1 44 0M46 42a18 18 0 0 1 28 0" stroke="#22D3EE" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="60" cy="50" r="3.5" fill="#34D399"/></svg></span>
+            <p class="dg-label">UniFi AP</p><p class="dg-sub2">Wi-Fi</p>
+          </div>
+        </div>
+        <div class="dg-drop" aria-hidden="true"><i class="dg-bus-stem"></i><i class="dg-bus-bar dg-bus-bar-left"></i><i class="dg-bus-bar dg-bus-bar-right"></i><i class="dg-bus-home"></i><i class="dg-bus-mesh"></i><i class="dg-bus-dot"></i></div>
+        <div class="dg-stage">
+          <div class="dg-zone dg-zone-clients">
+            <h4>At Home</h4>
+            <div class="dg-clients">
+              <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="6" y="6" width="52" height="32" rx="3"/><path d="M24 44h16M32 38v6"/></svg>Smart TV</div>
+              <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="22" y="3" width="20" height="42" rx="4"/><path d="M29 39h6"/></svg>Phone</div>
+              <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="7" width="40" height="28" rx="3"/><path d="M6 42h52l-4-7H10Z"/></svg>Laptop</div>
+            </div>
+            <p class="dg-dns"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async">DNS → Pi-hole · Ads blocked</p>
+          </div>
+          <div class="dg-conn dg-conn-lan" aria-hidden="true"><div class="dg-arrow"></div><span>LAN · UniFi<br>Pi-hole DNS</span></div>
+          <div class="dg-zone dg-zone-remote">
+            <h4>Away</h4>
+            <div class="dg-remote-devices">
+              <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="22" y="3" width="20" height="42" rx="4"/><path d="M29 39h6"/></svg>Phone</div>
+              <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="7" width="40" height="28" rx="3"/><path d="M6 42h52l-4-7H10Z"/></svg>Laptop</div>
+            </div>
+          </div>
+          <div class="dg-conn dg-conn-tunnel" aria-hidden="true"><div class="dg-arrow"></div><span>Tailscale tunnel</span></div>
+          <div class="dg-mesh">
+            <p class="dg-mesh-label"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async">Tailscale Mesh — Encrypted VPN</p>
+            <div class="dg-server">
+              <p class="dg-server-head">PEGASUS</p>
+              <p class="dg-server-sub">Media + automation stack</p>
+              <div class="dg-logo-grid">
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async">Plex<span>Streaming</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async">Sonarr<span>TV</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async">Radarr<span>Movies</span></div>
+                <div class="dg-svc"><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async">Prowlarr<span>Indexers</span></div>
+                <div class="dg-svc"><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async">Requestrr<span>Requests</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async">Tailscale<span>VPN agent</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/qbittorrent" alt="qBittorrent logo" loading="lazy" decoding="async">qBittorrent<span>Downloads</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="Pi-hole logo" loading="lazy" decoding="async">Pi-hole<span>DNS</span></div>
+              </div>
+              <p class="dg-pipeline">Requestrr → Prowlarr → Sonarr / Radarr → qBittorrent → Library → Plex</p>
+            </div>
+            <p class="dg-mesh-note">Remote access only via Tailscale · No open ports</p>
+          </div>
+        </div>
+        <p class="dg-caption">At home: LAN via UniFi, ads filtered by Pi-hole DNS · Away: into Pegasus only through the Tailscale mesh</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
