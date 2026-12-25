@@ -567,3 +567,19 @@ img,svg,video{max-width:100%}
 /* retro whole-image guarantee: no crop, back-row faces in frame */
 .journal-grid--scattered .j-s-crew img{object-fit:contain!important;object-position:center center!important;transform:none!important}
 .journal-grid--scattered .j-s-crew:hover img{transform:none!important}
+
+/* Off Duty: exactly two mosaic rows (Pierce), scattered feel within */
+.journal-grid--scattered{grid-template-columns:repeat(12,1fr);grid-template-rows:248px 248px;grid-auto-rows:248px;gap:.65rem}
+.journal-grid--scattered .j-s-game{grid-column:1/span 3;grid-row:1;height:94%;align-self:start;transform:rotate(-.6deg)}
+.journal-grid--scattered .j-s-batman{grid-column:4/span 6;grid-row:1;height:100%}
+.journal-grid--scattered .j-s-date{grid-column:10/span 3;grid-row:1;height:94%;align-self:end;transform:rotate(.6deg)}
+.journal-grid--scattered .j-s-cleaned{grid-column:1/span 3;grid-row:2;height:92%;align-self:end;margin:0 0 0 .8rem}
+.journal-grid--scattered .j-s-crew{grid-column:4/span 4;grid-row:2;height:100%}
+.journal-grid--scattered .j-s-video{grid-column:8/span 5;grid-row:2;height:94%;align-self:start}
+.journal-grid--scattered .j-s-video video{object-position:center 68%;transform-origin:center 68%}
+@media(max-width:820px){
+ .journal-grid--scattered{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:150px}
+ .journal-grid--scattered .j-s-game,.journal-grid--scattered .j-s-date,.journal-grid--scattered .j-s-cleaned{grid-column:span 1;grid-row:span 1;height:100%;margin:0;transform:none}
+ .journal-grid--scattered .j-s-batman,.journal-grid--scattered .j-s-crew,.journal-grid--scattered .j-s-video{grid-column:span 2;grid-row:span 1;height:100%}
+ .journal-grid--scattered .j-s-game{grid-column:1}.journal-grid--scattered .j-s-date{grid-column:2}
+}
