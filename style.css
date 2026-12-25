@@ -524,3 +524,9 @@ img,svg,video{max-width:100%}
  .journal-grid--mosaic .j-m-wide,.journal-grid--mosaic .j-note{grid-column:span 2;grid-row:span 1}
 }
 @media(max-width:480px){.journal-grid--mosaic{grid-auto-rows:138px}}
+
+/* Off Duty: batman + eighties big tiles, lighter grade so comic/retro colour pops */
+.journal-grid--mosaic .j-m-big{grid-column:span 2;grid-row:span 2}
+.journal-grid--mosaic .j-pop img{filter:grayscale(.12) contrast(1.03) brightness(.98)}
+.journal-grid--mosaic .j-pop:hover img{filter:grayscale(0) contrast(1.02) brightness(1)}
+@media (max-width:760px){.journal-grid--mosaic .j-m-big{grid-column:span 2;grid-row:span 2}}
