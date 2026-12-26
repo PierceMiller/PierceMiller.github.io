@@ -221,6 +221,13 @@ main#lab-main{height:100dvh;display:flex}
 @media(max-width:1400px) and (min-width:1181px){
  .lab-diagram{grid-template-columns:210px minmax(0,1fr);gap:1.1rem;padding:1.2rem}
  .dg-services{padding-right:1.1rem}
+ .dg-services h3{font-size:1.6rem}
+ .dg-services .dg-sub{margin-bottom:.6rem}
+ .dg-services ul{gap:.45rem}
+ .dg-services li{font-size:.78rem;line-height:1.3;gap:.5rem}
+ .dg-services li img{width:22px;height:22px}
+ .dg-services li b{font-size:.84rem;line-height:1.2}
+ .dg-services li div{min-width:0}
  .dg-main{--dg-a:190px}
  .dg-stage{grid-template-columns:var(--dg-a) 64px minmax(0,1fr)}
  .dg-svc img{width:48px;height:48px}
@@ -241,6 +248,13 @@ main#lab-main{height:100dvh;display:flex}
  .dg-drop{display:none}
  .dg-clients{grid-template-columns:repeat(3,1fr)}
  .dg-logo-grid{grid-template-columns:repeat(3,1fr)}
+}
+/* phone widths: must follow the 1180px block so it wins the cascade */
+@media(max-width:520px){
+ .dg-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dg-services ul{grid-template-columns:minmax(0,1fr)}
+ .dg-svc{min-width:0;overflow-wrap:anywhere}
+ .dg-services li div{min-width:0}
 }
 </style>
 </head>
