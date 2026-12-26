@@ -64,9 +64,9 @@ textarea:focus{outline:none;border-bottom:2px solid var(--gold-text)}
 .mfoot{display:none}
 .toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;background:var(--green-deep);color:#f7f2e6;font-size:14px;font-weight:500;border-radius:999px;padding:13px 24px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 40px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.modalBack{position:fixed;inset:0;z-index:50;background:rgba(38,35,28,.38);display:flex;align-items:center;justify-content:center;padding:20px}
+.modalBack{position:fixed;inset:0;z-index:50;background:rgba(38,35,28,.38);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
 .modalBack[hidden]{display:none}
-.modal{background:var(--cream);border-radius:20px;padding:34px 34px 26px;width:min(400px,100%);box-shadow:0 24px 60px rgba(34,57,47,.25)}
+.modal{background:var(--cream);border-radius:20px;padding:34px 34px 26px;width:min(400px,100%);box-shadow:0 24px 60px rgba(34,57,47,.25);margin:auto;max-height:calc(100dvh - 40px);overflow:auto}
 .modal h2{font-family:var(--serif);font-weight:300;font-size:30px;margin-bottom:6px}
 .modal h2 em{font-style:italic;color:var(--green)}
 .modal .sub{font-size:14px;color:var(--soft);line-height:1.55;margin-bottom:20px}
@@ -162,7 +162,17 @@ textarea:focus{outline:none;border-bottom:2px solid var(--gold-text)}
       <p class="err" id="authErr" role="alert"></p>
       <button class="primary" id="authSubmit" type="submit">Sign in</button>
     </form>
-    <div class="row">
+    <form id="recoveryForm" hidden>
+      <label for="newPassword">New password</label>
+      <input id="newPassword" type="password" autocomplete="new-password" required minlength="6">
+      <p class="err" id="recoveryErr" role="alert"></p>
+      <button class="primary" id="recoverySubmit" type="submit">Save new password</button>
+    </form>
+    <div id="authSuccess" hidden>
+      <p class="sub">Your password has been updated and you are signed in. Your mornings will sync.</p>
+      <button class="primary" id="authDone" type="button">Done</button>
+    </div>
+    <div class="row" id="authRow">
       <button class="link" id="authToggle" type="button">Create an account</button>
       <button class="link" id="authReset" type="button">Forgot password?</button>
     </div>
@@ -277,33 +287,78 @@ function ensureSupabase(){
   return sb;
 }
 function renderAccount(){
-  var html=currentUser
-    ?'<span class="who" title="'+currentUser.email+'">'+currentUser.email+'</span><button data-signout>Sign out</button>'
-    :'<button data-signin>Sign in</button>';
-  $('accountBox').innerHTML=html;$('accountBoxM').innerHTML=html;
-  document.querySelectorAll('[data-signin]').forEach(function(b){b.onclick=openAuth});
-  document.querySelectorAll('[data-signout]').forEach(function(b){b.onclick=signOut});
+  [$('accountBox'),$('accountBoxM')].forEach(function(box){
+    box.textContent='';
+    if(currentUser){
+      var who=document.createElement('span');who.className='who';
+      who.title=currentUser.email||'';who.textContent=currentUser.email||'';
+      var out=document.createElement('button');out.textContent='Sign out';out.onclick=signOut;
+      box.appendChild(who);box.appendChild(out);
+    }else{
+      var inn=document.createElement('button');inn.textContent='Sign in';
+      inn.onclick=function(){openAuth()};box.appendChild(inn);
+    }
+  });
 }
-function openAuth(){
-  $('authBack').hidden=false;$('authErr').textContent='';
-  setTimeout(function(){$('authEmail').focus()},50);
+var lastFocus=null,authLoadFailed=false;
+function setAuthMode(mode){
+  authMode=mode;
+  $('authForm').hidden=mode==='recovery';
+  $('recoveryForm').hidden=mode!=='recovery';
+  $('authSuccess').hidden=true;
+  $('authRow').hidden=mode==='recovery';
+  $('authErr').textContent='';$('recoveryErr').textContent='';
+  if(mode==='recovery'){
+    $('authTitle').innerHTML='Set a new <em>password.</em>';
+    $('authSub').textContent='Choose a new password for your Selah account.';
+  }else if(mode==='signup'){
+    $('authTitle').innerHTML='Begin <em>tomorrow.</em>';
+    $('authSub').textContent='Create an account to keep your mornings in sync across devices. Selah works without an account, too.';
+    $('authSubmit').textContent='Create account';
+    $('authToggle').textContent='I already have an account';
+    $('authPassword').setAttribute('autocomplete','new-password');
+  }else{
+    $('authTitle').innerHTML='Welcome <em>back.</em>';
+    $('authSub').textContent='Sign in to keep your mornings in sync across devices. Selah works without an account, too.';
+    $('authSubmit').textContent='Sign in';
+    $('authToggle').textContent='Create an account';
+    $('authPassword').setAttribute('autocomplete','current-password');
+  }
 }
-function closeAuth(){$('authBack').hidden=true}
+function openAuth(mode){
+  if($('authBack').hidden)lastFocus=document.activeElement;
+  setAuthMode(mode||(authMode==='recovery'?'signin':authMode));
+  $('authBack').hidden=false;
+  setTimeout(function(){$(authMode==='recovery'?'newPassword':'authEmail').focus()},50);
+}
+function closeAuth(){
+  $('authBack').hidden=true;
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
+  lastFocus=null;
+}
 $('authClose').onclick=closeAuth;
+$('authDone').onclick=closeAuth;
 $('authBack').addEventListener('click',function(e){if(e.target===$('authBack'))closeAuth()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('authBack').hidden)closeAuth()});
+document.addEventListener('keydown',function(e){
+  if($('authBack').hidden)return;
+  if(e.key==='Escape'){closeAuth();return}
+  if(e.key!=='Tab')return;
+  var f=Array.prototype.filter.call(
+    document.querySelectorAll('#authBack button,#authBack input'),
+    function(el){return !el.disabled&&el.offsetParent!==null});
+  if(!f.length)return;
+  var first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
 $('authToggle').onclick=function(){
-  authMode=authMode==='signin'?'signup':'signin';
-  $('authTitle').innerHTML=authMode==='signup'?'Begin <em>tomorrow.</em>':'Welcome <em>back.</em>';
-  $('authSubmit').textContent=authMode==='signup'?'Create account':'Sign in';
-  $('authToggle').textContent=authMode==='signup'?'I already have an account':'Create an account';
-  $('authPassword').setAttribute('autocomplete',authMode==='signup'?'new-password':'current-password');
-  $('authErr').textContent='';
+  setAuthMode(authMode==='signin'?'signup':'signin');
+  $('authEmail').focus();
 };
 $('authForm').addEventListener('submit',async function(e){
   e.preventDefault();
   var client=ensureSupabase();
-  if(!client){$('authErr').textContent='Account service is still loading — try again in a moment.';return}
+  if(!client){$('authErr').textContent=authLoadFailed?'Account service couldn’t load — check your connection and reload the page.':'Account service is still loading — try again in a moment.';return}
   var email=$('authEmail').value.trim(),password=$('authPassword').value;
   $('authSubmit').disabled=true;
   var r=authMode==='signup'
@@ -315,13 +370,32 @@ $('authForm').addEventListener('submit',async function(e){
   toast(authMode==='signup'?(r.data.session?'Account created — mornings will sync':'Check your email to confirm your account'):'Signed in');
 });
 $('authReset').onclick=async function(){
-  var client=ensureSupabase();if(!client)return;
+  var client=ensureSupabase();
+  if(!client){$('authErr').textContent=authLoadFailed?'Account service couldn’t load — check your connection and reload the page.':'Account service is still loading — try again in a moment.';return}
   var email=$('authEmail').value.trim();
   if(!email){$('authErr').textContent='Enter your email first, then tap Forgot password.';return}
   var r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});
   if(r.error)$('authErr').textContent=r.error.message;
   else{closeAuth();toast('Password reset email sent')}
 };
+$('recoveryForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var client=ensureSupabase();
+  if(!client){$('recoveryErr').textContent=authLoadFailed?'Account service couldn’t load — check your connection and reload the page.':'Account service is still loading — try again in a moment.';return}
+  var pw=$('newPassword').value;
+  if(pw.length<6){$('recoveryErr').textContent='Use at least 6 characters.';return}
+  $('recoverySubmit').disabled=true;
+  var r=await client.auth.updateUser({password:pw});
+  $('recoverySubmit').disabled=false;
+  if(r.error){$('recoveryErr').textContent=r.error.message;return}
+  if(r.data&&r.data.user)currentUser=r.data.user;
+  renderAccount();syncFromCloud();
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}
+  $('recoveryForm').hidden=true;$('authSuccess').hidden=false;
+  $('authTitle').innerHTML='Password <em>updated.</em>';
+  $('authSub').textContent='';
+  setTimeout(function(){$('authDone').focus()},50);
+});
 async function signOut(){
   if(sb)await sb.auth.signOut();
   currentUser=null;renderAccount();toast('Signed out — mornings stay on this device');
@@ -363,16 +437,28 @@ async function syncFromCloud(){
     if(up.error){toast('Couldn’t sync — saved on this device');return}
   }
 }
+var initTries=0;
+var pendingRecovery=/type=recovery/.test(location.hash);
+if(pendingRecovery)openAuth('recovery');
 function initAuth(){
   var client=ensureSupabase();
-  if(!client){setTimeout(initAuth,400);return}
+  if(!client){
+    if(++initTries>25){
+      authLoadFailed=true;
+      if(pendingRecovery)$('recoveryErr').textContent='Account service couldn’t load — check your connection and reload the page.';
+      return;
+    }
+    setTimeout(initAuth,400);return;
+  }
   client.auth.getSession().then(function(r){
     currentUser=r.data.session?r.data.session.user:null;
     renderAccount();
+    if(pendingRecovery&&currentUser)openAuth('recovery');
     if(currentUser)syncFromCloud();
   });
-  client.auth.onAuthStateChange(function(_e,s){
+  client.auth.onAuthStateChange(function(event,s){
     var was=currentUser;currentUser=s?s.user:null;renderAccount();
+    if(event==='PASSWORD_RECOVERY')openAuth('recovery');
     if(currentUser&&(!was||was.id!==currentUser.id))syncFromCloud();
   });
 }
