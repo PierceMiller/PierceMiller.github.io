@@ -349,6 +349,94 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
   .ev-date b{font-size:23px}
 }
 
+
+/* events = its own page (hash route #events) */
+body:not(.page-events) #events{display:none}
+body.page-events .hero,body.page-events .marquee,body.page-events #dex,body.page-events .tray{display:none!important}
+.ev-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.events-wrap{padding-top:26px;padding-bottom:26px}
+.ev{text-align:left;font:inherit;width:100%}
+button.ev{min-height:0}
+
+/* month calendar */
+.cal-card{margin-top:20px;background:linear-gradient(170deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  border:1px solid var(--line);border-radius:26px;padding:20px 20px 14px}
+.cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cal-title{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(22px,3.4vw,34px);line-height:1.05}
+.cal-sub{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;color:var(--faint);margin-top:6px}
+.cal-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cal-jump{height:40px;border-radius:999px;font-size:13px;padding:0 12px}
+.cal-today{height:40px}
+.cal-nav .arrowbtn:disabled{opacity:.3;cursor:default}
+.cal-nav .arrowbtn:disabled:hover{border-color:var(--line);color:inherit}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cal-week{margin-bottom:7px}
+.cal-week span{text-align:center;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.24em;color:var(--faint);padding:2px 0}
+.cal-grid{animation:calIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes calIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cal-day{min-width:0;min-height:122px;border:1px solid var(--line);border-radius:15px;padding:8px;
+  background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:5px;cursor:pointer;transition:border-color .2s,background .2s}
+.cal-day:hover{border-color:rgba(255,203,5,.55);background:rgba(255,203,5,.04)}
+.cal-day.out{opacity:.36}
+.cal-day.today{border-color:rgba(255,203,5,.8);background:rgba(255,203,5,.06);box-shadow:0 0 0 1px rgba(255,203,5,.35),0 10px 26px -14px rgba(255,170,0,.55)}
+.cal-dnum{align-self:flex-start;background:none;border:0;padding:1px 5px;min-height:24px;border-radius:8px;
+  font-weight:800;font-size:14.5px;line-height:1.25;color:var(--ink)}
+.cal-day.today .cal-dnum{background:linear-gradient(92deg,#ffcb05,#ff8a00);color:#1a1200}
+.cal-day.weekend .cal-dnum{color:var(--muted)}
+.cal-day.today.weekend .cal-dnum{color:#1a1200}
+.cal-pill{display:flex;align-items:center;gap:6px;min-height:27px;max-width:100%;padding:4px 8px;border-radius:8px;
+  border:1px solid color-mix(in srgb,var(--ec) 42%,transparent);
+  background:color-mix(in srgb,var(--ec) 17%,rgba(10,13,22,.6));
+  color:var(--ink);font-size:11px;font-weight:650;line-height:1.25;text-align:left;transition:.18s}
+.cal-pill:hover{border-color:var(--ec);transform:translateY(-1px);background:color-mix(in srgb,var(--ec) 30%,rgba(10,13,22,.6))}
+.cal-pill i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--ec);box-shadow:0 0 8px var(--ec)}
+.cal-pill .cal-pt{flex:none;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--accent)}
+.cal-pill .cal-pn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cal-pill.live i{background:#2ecc71;box-shadow:0 0 9px #2ecc71;animation:evpulse 1.8s ease-in-out infinite}
+.cal-more{align-self:flex-start;background:none;border:0;min-height:22px;padding:1px 5px;border-radius:7px;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--muted);transition:.18s}
+.cal-more:hover{color:var(--accent)}
+.cal-hint{color:var(--faint);font-size:12.5px;line-height:1.65;margin:13px 2px 2px}
+.cal-hint b{color:var(--muted)}
+
+/* event / day pop-out sheet (same sheet as the cards) */
+.ev-sheet .d-name{font-size:clamp(27px,4.4vw,46px)}
+.ev-sheet .d-flavor::before{content:"✦ "}
+.ev-visual{position:relative;display:grid;place-items:center;min-height:440px;padding:10px 0}
+.ev-visual .rings{width:min(400px,84vw)}
+.ev-datecard{position:relative;width:min(296px,76vw);border-radius:26px;padding:30px 24px 26px;text-align:center;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--c) 42%,#141a2c) 0%,#10141f 72%);
+  border:1px solid color-mix(in srgb,var(--c) 65%,transparent);
+  box-shadow:0 40px 56px -16px rgba(0,0,0,.74),0 0 70px -20px var(--c);transform:rotate(-2deg)}
+.ev-datecard .wd{font-family:"JetBrains Mono",monospace;letter-spacing:.34em;font-size:12px;color:#dbe2f5}
+.ev-datecard .dn{font-family:Unbounded,sans-serif;font-weight:900;font-size:96px;line-height:1.04;color:#fff;
+  text-shadow:0 12px 36px rgba(0,0,0,.45)}
+.ev-datecard .my{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em}
+.ev-datecard .ev-type{display:inline-block;margin-top:16px;font-size:10.5px;padding:5px 12px}
+.ev-datecard .st{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;color:var(--accent)}
+.ev-datecard .st.live{color:#2ecc71;font-weight:700}
+.ev-sheet .d-actions a{text-decoration:none;display:inline-flex;align-items:center}
+.ev-daylist{display:grid;gap:11px;margin-top:6px}
+.ev-dayhead{padding:52px 0 4px;position:relative}
+.ev-dayhead::before{content:"";position:absolute;inset:-30px -30vw auto;height:340px;pointer-events:none;
+  background:radial-gradient(620px 380px at 22% 30%,rgba(255,170,0,.16),transparent 66%)}
+.ev-dayhead .d-name{font-size:clamp(30px,5vw,52px)}
+@media (max-width:860px){
+  .cal-card{padding:14px 10px 10px;border-radius:20px}
+  .cal-week,.cal-grid{gap:4px}
+  .cal-week span{font-size:9.5px;letter-spacing:.1em}
+  .cal-day{min-height:86px;padding:5px;border-radius:11px;gap:4px}
+  .cal-dnum{font-size:12.5px;min-height:21px;padding:1px 4px}
+  .cal-pill{min-height:23px;font-size:8.5px;letter-spacing:-.02em;padding:3px 4px;gap:0;border-radius:6px}
+  .cal-pill i{display:none}
+  .cal-pill .cal-pt{display:none}
+  .cal-more{font-size:9.5px;min-height:19px;padding:0 3px}
+  .ev-visual{min-height:0;padding:6px 0 2px}
+  .ev-datecard{width:min(252px,72vw);padding:22px 18px 20px}
+  .ev-datecard .dn{font-size:74px}
+  .ev-topbar{margin-bottom:22px}
+}
+
 footer{border-top:1px solid var(--line);padding:34px 22px 54px;text-align:center;color:var(--faint);font-size:13px;line-height:1.8}
 footer b{color:var(--muted)}
 
@@ -419,6 +507,7 @@ footer b{color:var(--muted)}
 </head>
 <body>
 <div class="bgfx"></div>
+<script>if(location.hash==="#events")document.body.classList.add("page-events");</script>
 
 <header class="hero">
   <div class="topbar">
@@ -474,17 +563,38 @@ footer b{color:var(--muted)}
 
 
 <section class="events-wrap" id="events" aria-label="Pokémon GO events calendar">
+  <div class="ev-topbar">
+    <button class="pillbtn" id="evBack">← Pokédex</button>
+    <div class="brand"><span class="ball"></span> GO&nbsp;EVENTS&nbsp;//&nbsp;CALENDAR</div>
+  </div>
   <div class="events-head">
     <div>
       <p class="kicker">POKÉMON GO · WHAT'S ON</p>
       <h2>Events <span class="num">calendar</span></h2>
       <p class="events-sub">Community Days, raid rotations, Spotlight Hours, research and Battle League cups —
-      in your local time. Tap any event for the full breakdown on
-      <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck.com</a>.</p>
+      in your local time. Tap a day to see everything on, or tap an event and its details pop out.</p>
     </div>
     <div class="events-livecount"><b id="evLiveCount">—</b>LIVE NOW · <span id="evUpcomingCount">—</span> COMING UP</div>
   </div>
   <div class="ev-filters" id="evFilters" role="group" aria-label="Filter events"></div>
+  <div class="cal-card">
+    <div class="cal-toolbar">
+      <div>
+        <div class="cal-title" id="calTitle">—</div>
+        <div class="cal-sub" id="calSub"></div>
+      </div>
+      <div class="cal-nav">
+        <button class="arrowbtn" id="calPrev" aria-label="Previous month">‹</button>
+        <select class="cal-jump" id="calJump" aria-label="Jump to month"></select>
+        <button class="pillbtn cal-today" id="calToday">Today</button>
+        <button class="arrowbtn" id="calNext" aria-label="Next month">›</button>
+      </div>
+    </div>
+    <div class="cal-week" aria-hidden="true"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <p class="cal-hint"><b>Tap a day</b> for everything running that day · <b>tap an event</b> for its details.
+    Multi-day events show on every day they run — busiest days tuck the rest behind “+ more”.</p>
+  </div>
   <div id="evList"></div>
   <button class="btn-ghost ev-more" id="evMore" hidden>Show all events ↓</button>
   <p class="ev-credit">Event data: <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck.com</a>
@@ -788,10 +898,11 @@ searchEl.addEventListener("input",()=>{clearTimeout(searchDeb);searchDeb=setTime
 document.getElementById("sort").onchange=e=>{state.sort=e.target.value;render();};
 document.getElementById("holoToggle").onclick=()=>setHolo(!state.holo);
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.jump==="events"){location.hash="events";return;}
   if(b.dataset.jump==="legendary")setSpecial("legendary");
   else if(b.dataset.jump==="art")setSpecial("art");
   else if(b.dataset.jump==="dex")setSpecial(null);
-  document.getElementById(b.dataset.jump==="events"?"events":"dex").scrollIntoView({behavior:"smooth"});
+  document.getElementById("dex").scrollIntoView({behavior:"smooth"});
 });
 function randomMon(){openDetail(1+Math.floor(Math.random()*151));}
 document.getElementById("randomBtn").onclick=randomMon;
@@ -1040,7 +1151,7 @@ function stepDetail(d){
 }
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&overlay.classList.contains("open"))closeOverlay();
-  else if(e.key==="/"&&document.activeElement!==searchEl){e.preventDefault();searchEl.focus();searchEl.scrollIntoView({behavior:"smooth",block:"center"});}
+  else if(e.key==="/"&&!document.body.classList.contains("page-events")&&document.activeElement!==searchEl){e.preventDefault();searchEl.focus();searchEl.scrollIntoView({behavior:"smooth",block:"center"});}
   else if(overlay.classList.contains("open")&&state.current){
     if(e.key==="ArrowLeft")stepDetail(-1);
     if(e.key==="ArrowRight")stepDetail(1);
@@ -1270,7 +1381,7 @@ function parse(s){
   return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]);
 }
 var now=new Date();
-var all=EVENTS.map(function(e){return{name:e[0],heading:e[1],type:e[2],start:parse(e[3]),end:parse(e[4]),slug:e[5],note:e[6]};})
+var all=EVENTS.map(function(e,i){return{idx:i,name:e[0],heading:e[1],type:e[2],start:parse(e[3]),end:parse(e[4]),slug:e[5],note:e[6],rawStart:e[3],rawEnd:e[4]};})
   .filter(function(e){return e.end>now;});
 var live=all.filter(function(e){return e.start<=now;}).sort(function(a,b){return a.end-b.end;});
 var upcoming=all.filter(function(e){return e.start>now;}).sort(function(a,b){return a.start-b.start;});
@@ -1296,13 +1407,13 @@ function rel(ms,prefix){
 }
 function card(e,isLive){
   var d=isLive?e.end:e.start;
-  return '<a class="ev" style="--ec:'+(TYPE_COLOR[e.type]||"#9aa3bf")+'" href="https://leekduck.com/events/'+esc(e.slug)+'/" target="_blank" rel="noopener">'
+  return '<button type="button" class="ev" data-ev="'+e.idx+'" style="--ec:'+(TYPE_COLOR[e.type]||"#9aa3bf")+'" aria-label="Open details: '+esc(e.name)+'">'
     +'<span class="ev-date"><b>'+d.getDate()+'</b><span>'+fmtMonShort.format(d)+(isLive?" · ends":"")+'</span></span>'
     +'<span class="ev-body"><span class="ev-top"><span class="ev-type">'+esc(e.heading)+'</span>'
     +'<span class="ev-when'+(isLive?" live":"")+'">'+(isLive?"● LIVE · "+rel(e.end-now,"Ends"):rel(e.start-now,"Starts"))+'</span></span>'
     +'<h3>'+esc(e.name)+'</h3><span class="ev-range">'+range(e)+'</span>'
     +(e.note?'<span class="ev-note" style="display:block">'+esc(e.note)+'</span>':"")
-    +'</span><span class="ev-arrow" aria-hidden="true">↗</span></a>';
+    +'</span><span class="ev-arrow" aria-hidden="true">›</span></button>';
 }
 var state={cat:"all",expanded:false};
 var listEl=document.getElementById("evList"),moreBtn=document.getElementById("evMore");
@@ -1316,6 +1427,226 @@ filtersEl.querySelectorAll(".chip").forEach(function(ch){
     render();};
 });
 moreBtn.onclick=function(){state.expanded=true;render();};
+
+/* ---------- own page routing (#events) ---------- */
+var baseTitle=document.title;
+function applyRoute(){
+  var on=location.hash==="#events";
+  document.body.classList.toggle("page-events",on);
+  document.title=on?"GO Events Calendar — 151 Pokédex":baseTitle;
+  if(on)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",applyRoute);
+document.getElementById("evBack").onclick=function(){
+  location.hash="";
+  window.scrollTo(0,0);
+};
+
+/* ---------- pop-out sheet (same overlay as the cards) ---------- */
+var overlay=document.getElementById("overlay"),detailEl=document.getElementById("detail");
+function showSheet(html){
+  detailEl.innerHTML=html;
+  document.getElementById("navBtns").style.display="none";
+  overlay.classList.add("open");
+  document.body.style.overflow="hidden";
+  document.getElementById("sheetScroll").scrollTop=0;
+}
+function byIdx(idx){for(var i=0;i<all.length;i++)if(all[i].idx===idx)return all[i];return null;}
+function wireSheet(backDay){
+  detailEl.querySelectorAll("[data-ev-open]").forEach(function(b){
+    b.onclick=function(){var e=byIdx(+b.dataset.evOpen);if(e)openEvent(e,backDay);};
+  });
+  var back=detailEl.querySelector("[data-back-day]");
+  if(back)back.onclick=function(){openDay(backDay);};
+}
+var fmtFull=new Intl.DateTimeFormat(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+var fmtWeekday=new Intl.DateTimeFormat(undefined,{weekday:"long"});
+function statusOf(e){
+  if(e.end<=now)return{label:"ENDED",live:false};
+  if(e.start<=now)return{label:"● LIVE · "+rel(e.end-now,"Ends"),live:true};
+  return{label:rel(e.start-now,"Starts"),live:false};
+}
+function durationOf(e){
+  var mins=Math.round((e.end-e.start)/60000);
+  if(mins<60)return mins+" min";
+  var hrs=Math.floor(mins/60);
+  if(hrs<48)return hrs+"h"+(mins%60?" "+(mins%60)+"m":"");
+  var days=Math.floor(hrs/24);
+  return days+" day"+(days>1?"s":"")+(hrs%24?" "+(hrs%24)+"h":"");
+}
+function dayStart(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function eventsOn(day,list){
+  var s0=dayStart(day),s1=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+1);
+  return (list||all).filter(function(e){return e.start<s1&&e.end>s0;}).sort(function(a,b){
+    var aStarts=sameDay(a.start,day)?0:1,bStarts=sameDay(b.start,day)?0:1;
+    if(aStarts!==bStarts)return aStarts-bStarts;
+    if(aStarts===0)return a.start-b.start;
+    return a.end-b.end;
+  });
+}
+function icsStamp(d,utc){
+  var p=function(n){return (n<10?"0":"")+n;};
+  if(utc)return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+"T"+p(d.getUTCHours())+p(d.getUTCMinutes())+"00Z";
+  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+p(d.getHours())+p(d.getMinutes())+"00";
+}
+function downloadIcs(e){
+  var escI=function(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");};
+  var url="https://leekduck.com/events/"+e.slug+"/";
+  var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//151 Pokedex//GO Events//EN","BEGIN:VEVENT",
+    "UID:"+e.slug+"@151-pokedex","DTSTAMP:"+icsStamp(new Date(),true),
+    "DTSTART:"+icsStamp(e.start,/Z$/.test(e.rawStart)),
+    "DTEND:"+icsStamp(e.end,/Z$/.test(e.rawEnd)),
+    "SUMMARY:"+escI(e.name),
+    "DESCRIPTION:"+escI((e.note?e.note+" · ":"")+"Full breakdown: "+url),
+    "URL:"+url,"END:VEVENT","END:VCALENDAR"];
+  var blob=new Blob([lines.join("\r\n")],{type:"text/calendar"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=e.slug+".ics";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function openEvent(e,backDay){
+  var color=TYPE_COLOR[e.type]||"#9aa3bf",st=statusOf(e);
+  var refDay=e.start<=now&&e.end>now?now:e.start;
+  var others=eventsOn(refDay).filter(function(x){return x.idx!==e.idx;});
+  var html='<div class="ev-sheet" style="--c:'+color+'">'
+    +'<div class="d-hero">'
+    +'<div class="ev-visual"><div class="rings"><i></i><i></i><i></i></div>'
+    +'<div class="ev-datecard"><div class="wd">'+esc(fmtWeekday.format(e.start).toUpperCase())+'</div>'
+    +'<div class="dn">'+e.start.getDate()+'</div>'
+    +'<div class="my">'+esc(fmtMonth.format(e.start))+'</div>'
+    +'<span class="ev-type" style="background:'+color+'">'+esc(e.heading)+'</span>'
+    +'<div class="st'+(st.live?" live":"")+'">'+esc(st.label)+'</div></div></div>'
+    +'<div><div class="d-dex">POKÉMON GO · '+esc(e.heading.toUpperCase())+'</div>'
+    +'<h2 class="d-name">'+esc(e.name)+'</h2>'
+    +'<p class="d-genus">'+esc(range(e))+'</p>'
+    +(e.note?'<p class="d-flavor">'+esc(e.note)+'</p>':"")
+    +'<div class="facts">'
+    +'<div class="fact"><b>'+esc(fmtTime.format(e.start))+'</b><span>Starts · '+esc(fmtDay.format(e.start))+'</span></div>'
+    +'<div class="fact"><b>'+esc(fmtTime.format(e.end))+'</b><span>Ends · '+esc(fmtDay.format(e.end))+'</span></div>'
+    +'<div class="fact"><b>'+esc(durationOf(e))+'</b><span>Duration</span></div>'
+    +'<div class="fact"><b>'+(st.live?"Live now":(e.start>now?"Upcoming":"Ended"))+'</b><span>Status</span></div>'
+    +'</div>'
+    +'<div class="d-actions">'
+    +'<a class="btn-primary" href="https://leekduck.com/events/'+esc(e.slug)+'/" target="_blank" rel="noopener">Full breakdown on LeekDuck ↗</a>'
+    +'<button class="btn-ghost" id="evIcs">📅 Add to calendar (.ics)</button>'
+    +(backDay?'<button class="btn-ghost" data-back-day="1">‹ Back to '+esc(fmtDay.format(backDay))+'</button>':"")
+    +'</div></div></div>'
+    +(others.length?'<div class="d-cols"><div class="panel wide"><h4>Also on '+esc(fmtDay.format(refDay))+'</h4>'
+      +'<p class="sub">'+others.length+' more event'+(others.length>1?"s":"")+' running that day — tap one to pop it open.</p>'
+      +'<div class="ev-daylist">'+others.slice(0,6).map(function(x){return card(x,x.start<=now&&x.end>now);}).join("")+'</div>'
+      +(others.length>6?'<button class="btn-ghost ev-more" data-back-day="1">See all '+(others.length+1)+' events that day ↓</button>':"")
+      +'</div></div>':"")
+    +'</div>';
+  showSheet(html);
+  document.getElementById("evIcs").onclick=function(){downloadIcs(e);};
+  /* agenda-style cards inside the sheet open their own pop-out */
+  detailEl.querySelectorAll("[data-ev]").forEach(function(b){
+    b.onclick=function(){var x=byIdx(+b.dataset.ev);if(x)openEvent(x,refDay);};
+  });
+  wireSheet(backDay||refDay);
+}
+function openDay(day){
+  var list=eventsOn(day);
+  var isToday=sameDay(day,now);
+  var html='<div class="ev-sheet" style="--c:#ffcb05">'
+    +'<div class="ev-dayhead"><div class="d-dex">POKÉMON GO · '+(isToday?"TODAY":"ON THE CALENDAR")+'</div>'
+    +'<h2 class="d-name">'+esc(fmtWeekday.format(day))+' '+day.getDate()+' '+esc(fmtMonShort.format(day))+'</h2>'
+    +'<p class="d-genus">'+(list.length?list.length+" event"+(list.length>1?"s":"")+" running — tap one for its details.":"Nothing running this day.")+'</p></div>'
+    +(list.length?'<div class="ev-daylist" style="margin-top:22px">'
+      +list.map(function(e){return card(e,e.start<=now&&e.end>now);}).join("")+'</div>'
+      :'<div class="ev-empty" style="margin-top:22px">A quiet day in GO. Check <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck.com</a> for anything newly announced.</div>')
+    +'</div>';
+  showSheet(html);
+  detailEl.querySelectorAll("[data-ev]").forEach(function(b){
+    b.onclick=function(){var e=byIdx(+b.dataset.ev);if(e)openEvent(e,day);};
+  });
+}
+
+/* ---------- month calendar ---------- */
+function monthKey(d){return d.getFullYear()*12+d.getMonth();}
+function monthDate(k){return new Date(Math.floor(k/12),k%12,1);}
+var minMonth=monthKey(now),maxMonth=minMonth;
+all.forEach(function(e){maxMonth=Math.max(maxMonth,monthKey(e.end));});
+if(maxMonth<minMonth){minMonth=maxMonth;}
+var viewMonth=minMonth;
+var calGrid=document.getElementById("calGrid"),calTitle=document.getElementById("calTitle"),
+    calSub=document.getElementById("calSub"),calJump=document.getElementById("calJump");
+(function(){
+  var opts="";
+  for(var k=minMonth;k<=maxMonth;k++)opts+='<option value="'+k+'">'+esc(fmtMonth.format(monthDate(k)))+'</option>';
+  calJump.innerHTML=opts;
+})();
+function shortName(e){
+  if(e.type==="go-battle-league")return "Battle League";
+  return e.name
+    .replace(/^Pokémon GO and /,"").replace(/^adidas × Pokémon /,"adidas × ")
+    .replace(/ in (Shadow|Mega) Raids$/,"").replace(/ in 5-star Raid Battles$/,"")
+    .replace(/ during Max Monday$/,"").replace(/^Dynamax /,"Dyna ").replace(/^Gigantamax /,"G-Max ")
+    .replace(/ Spotlight Hour$/," Spotlight").replace(/ Community Day Classic$/," CD Classic")
+    .replace(/ Community Day$/," CD").replace(/ Raid Hour$/," Raid Hr")
+    .replace(/ Timed Research$/," Research").replace(/^GO Pass: /,"GO Pass ")
+    .replace(/^Choose Your Path:.*$/,"Choose Your Path")
+    .replace(/^Pokémon GO Tour: /,"GO Tour: ").replace(/^Ultra Night at Pokémon GO Tour: /,"Ultra Night: ")
+    .replace(/ Max Battle Day$/," Max Day").replace(/ Super Mega Raid Day$/," Mega Raid Day");
+}
+function filtered(){
+  var cat=CATS.filter(function(c){return c.key===state.cat;})[0];
+  return all.filter(function(e){return !cat.types||cat.types.indexOf(e.type)>-1;});
+}
+function renderCalendar(){
+  var first=monthDate(viewMonth);
+  calTitle.textContent=fmtMonth.format(first);
+  calJump.value=String(viewMonth);
+  document.getElementById("calPrev").disabled=viewMonth<=minMonth;
+  document.getElementById("calNext").disabled=viewMonth>=maxMonth;
+  var list=filtered();
+  var inMonth=list.filter(function(e){
+    return e.start<new Date(first.getFullYear(),first.getMonth()+1,1)&&e.end>first;
+  });
+  calSub.textContent=inMonth.length+" EVENT"+(inMonth.length===1?"":"S")+" THIS MONTH";
+  var lead=(first.getDay()+6)%7; /* Monday-first */
+  var startCell=new Date(first.getFullYear(),first.getMonth(),1-lead);
+  var maxPills=window.innerWidth<=860?2:3;
+  var html="";
+  for(var i=0;i<42;i++){
+    var day=new Date(startCell.getFullYear(),startCell.getMonth(),startCell.getDate()+i);
+    var dayEvents=eventsOn(day,list);
+    var cls="cal-day"+(day.getMonth()!==first.getMonth()?" out":"")+(sameDay(day,now)?" today":"")
+      +((day.getDay()===0||day.getDay()===6)?" weekend":"");
+    html+='<div class="'+cls+'" data-day="'+day.getFullYear()+"-"+day.getMonth()+"-"+day.getDate()+'">'
+      +'<button type="button" class="cal-dnum" aria-label="See events on '+esc(fmtFull.format(day))+'">'+day.getDate()+'</button>'
+      +dayEvents.slice(0,maxPills).map(function(e){
+          var isLive=e.start<=now&&e.end>now;
+          var startsToday=sameDay(e.start,day);
+          return '<button type="button" class="cal-pill'+(isLive?" live":"")+'" data-ev="'+e.idx+'" '
+            +'style="--ec:'+(TYPE_COLOR[e.type]||"#9aa3bf")+'" title="'+esc(e.name)+'">'
+            +'<i></i>'+(startsToday&&e.end-e.start<48*3600*1000?'<span class="cal-pt">'+esc(fmtTime.format(e.start))+'</span>':"")
+            +'<span class="cal-pn">'+esc(shortName(e))+'</span></button>';
+        }).join("")
+      +(dayEvents.length>maxPills?'<button type="button" class="cal-more">+ '+(dayEvents.length-maxPills)+' more</button>':"")
+      +'</div>';
+  }
+  calGrid.innerHTML=html;
+  calGrid.style.animation="none";void calGrid.offsetWidth;calGrid.style.animation="";
+  calGrid.querySelectorAll(".cal-day").forEach(function(cell){
+    var parts=cell.dataset.day.split("-");
+    var day=new Date(+parts[0],+parts[1],+parts[2]);
+    cell.onclick=function(){openDay(day);};
+    cell.querySelectorAll("[data-ev]").forEach(function(b){
+      b.onclick=function(ev){ev.stopPropagation();var e=byIdx(+b.dataset.ev);if(e)openEvent(e,day);};
+    });
+  });
+}
+document.getElementById("calPrev").onclick=function(){if(viewMonth>minMonth){viewMonth--;renderCalendar();}};
+document.getElementById("calNext").onclick=function(){if(viewMonth<maxMonth){viewMonth++;renderCalendar();}};
+document.getElementById("calToday").onclick=function(){viewMonth=Math.min(Math.max(monthKey(now),minMonth),maxMonth);renderCalendar();};
+calJump.onchange=function(){viewMonth=+calJump.value;renderCalendar();};
+var resizeT=null;
+window.addEventListener("resize",function(){
+  clearTimeout(resizeT);resizeT=setTimeout(renderCalendar,180);
+});
+
 function render(){
   var cat=CATS.filter(function(c){return c.key===state.cat;})[0];
   var keep=function(e){return !cat.types||cat.types.indexOf(e.type)>-1;};
@@ -1338,11 +1669,16 @@ function render(){
   if(!lv.length&&!up.length)
     html='<div class="ev-empty">Nothing on the calendar right now — check <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck.com</a> for the latest.</div>';
   listEl.innerHTML=html;
+  listEl.querySelectorAll("[data-ev]").forEach(function(b){
+    b.onclick=function(){var e=byIdx(+b.dataset.ev);if(e)openEvent(e,null);};
+  });
+  renderCalendar();
   var total=lv.length+up.length;
   moreBtn.hidden=state.expanded||total<=14;
   if(!moreBtn.hidden)moreBtn.textContent="Show all "+total+" events ↓";
 }
 render();
+applyRoute();
 })();
 </script>
 <script>
