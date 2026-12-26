@@ -303,6 +303,52 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .stringbtn.copied{border-color:#2ecc71}
 .stringbtn.copied code{color:#2ecc71}
 
+
+/* ---------- GO events calendar ---------- */
+.events-wrap{max-width:1280px;margin:0 auto;padding:44px 22px 6px}
+.events-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.events-head .kicker{margin-bottom:8px}
+.events-head h2{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.02;margin:0}
+.events-head h2 .num{background:linear-gradient(92deg,#ffcb05,#ff8a00 55%,#ee1515);-webkit-background-clip:text;background-clip:text;color:transparent}
+.events-sub{color:var(--muted);line-height:1.65;margin:12px 0 0;max-width:62ch;font-size:15px}
+.events-sub a{font-weight:700;text-decoration:none}
+.events-sub a:hover{text-decoration:underline}
+.events-livecount{text-align:right;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--faint);line-height:1.9}
+.events-livecount b{font-family:Unbounded,sans-serif;font-size:30px;color:var(--accent);display:block;letter-spacing:0}
+.ev-filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.ev-group{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.28em;color:var(--faint);margin:26px 2px 12px;display:flex;align-items:center;gap:12px}
+.ev-group::after{content:"";flex:1;height:1px;background:var(--line)}
+.ev-group .livedot{width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 12px #2ecc71;animation:evpulse 1.8s ease-in-out infinite}
+@keyframes evpulse{0%,100%{opacity:1}50%{opacity:.35}}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev{display:flex;gap:15px;align-items:stretch;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:15px 17px 15px 15px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--ec) 13%,var(--panel)) 0%,var(--panel) 60%);transition:transform .22s,border-color .22s,box-shadow .22s}
+.ev:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ec) 75%,transparent);box-shadow:0 18px 36px -16px color-mix(in srgb,var(--ec) 60%,transparent)}
+.ev-date{flex:0 0 58px;text-align:center;border-right:1px solid var(--line);padding-right:14px;display:flex;flex-direction:column;justify-content:center}
+.ev-date b{font-family:Unbounded,sans-serif;font-size:27px;line-height:1;color:var(--ec)}
+.ev-date span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.2em;color:var(--muted);margin-top:5px;text-transform:uppercase}
+.ev-body{min-width:0;flex:1}
+.ev-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev-type{font-size:9.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#0b0e17;background:var(--ec);padding:3.5px 9px;border-radius:999px}
+.ev-when{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent);letter-spacing:.05em}
+.ev-when.live{color:#2ecc71;font-weight:700}
+.ev h3{margin:8px 0 4px;font-size:16.5px;line-height:1.35;font-weight:800}
+.ev-range{color:var(--muted);font-size:13px;line-height:1.55}
+.ev-note{color:var(--faint);font-size:12.5px;margin-top:3px}
+.ev-arrow{align-self:center;color:var(--faint);font-size:17px;flex:none;transition:.2s}
+.ev:hover .ev-arrow{color:var(--accent);transform:translate(2px,-2px)}
+.ev-more{display:block;margin:22px auto 4px}
+.ev-empty{border:1px dashed var(--line);border-radius:18px;padding:34px 22px;text-align:center;color:var(--muted);line-height:1.7}
+.ev-credit{margin:20px 2px 0;color:var(--faint);font-size:12.5px;line-height:1.7}
+.ev-credit a{color:var(--muted);font-weight:700;text-decoration:none}
+.ev-credit a:hover{color:var(--accent);text-decoration:underline}
+@media (max-width:860px){
+  .ev-grid{grid-template-columns:1fr}
+  .events-livecount{text-align:left}
+  .ev-date{flex-basis:50px;padding-right:11px}
+  .ev-date b{font-size:23px}
+}
+
 footer{border-top:1px solid var(--line);padding:34px 22px 54px;text-align:center;color:var(--faint);font-size:13px;line-height:1.8}
 footer b{color:var(--muted)}
 
@@ -382,6 +428,7 @@ footer b{color:var(--muted)}
       <button class="pillbtn" data-jump="art">✦ Art rares</button>
       <button class="pillbtn" id="randomBtn">🎲 Random</button>
       <button class="pillbtn" data-jump="legendary">Legendaries</button>
+      <button class="pillbtn" data-jump="events">📅 GO events</button>
     </nav>
   </div>
 
@@ -425,6 +472,26 @@ footer b{color:var(--muted)}
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
+
+<section class="events-wrap" id="events" aria-label="Pokémon GO events calendar">
+  <div class="events-head">
+    <div>
+      <p class="kicker">POKÉMON GO · WHAT'S ON</p>
+      <h2>Events <span class="num">calendar</span></h2>
+      <p class="events-sub">Community Days, raid rotations, Spotlight Hours, research and Battle League cups —
+      in your local time. Tap any event for the full breakdown on
+      <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck.com</a>.</p>
+    </div>
+    <div class="events-livecount"><b id="evLiveCount">—</b>LIVE NOW · <span id="evUpcomingCount">—</span> COMING UP</div>
+  </div>
+  <div class="ev-filters" id="evFilters" role="group" aria-label="Filter events"></div>
+  <div id="evList"></div>
+  <button class="btn-ghost ev-more" id="evMore" hidden>Show all events ↓</button>
+  <p class="ev-credit">Event data: <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck.com</a>
+  via <a href="https://github.com/bigfoott/ScrapedDuck" target="_blank" rel="noopener">ScrapedDuck</a> — free, no ads, credit given as required.
+  Snapshot taken 26 Dec 2026, 9:16pm NZDT; ask Jarvis to update the page for newly announced events.</p>
+</section>
+
 <main class="wrap" id="dex">
   <div class="controls">
     <div class="searchrow">
@@ -459,7 +526,7 @@ footer b{color:var(--muted)}
 
 <footer>
   <b>151 Pokédex</b> — built for the hunt.<br>
-  Card images: Scarlet &amp; Violet—151 (MEW) via TCGdex, including all 23 Illustration &amp; Special Illustration Rares (166–181, 198–204) · Data: PokéAPI + Pokémon GO game master (via pokemon-go-api) · Max CP shown for 100% IVs · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. Fan project, not affiliated.
+  Card images: Scarlet &amp; Violet—151 (MEW) via TCGdex, including all 23 Illustration &amp; Special Illustration Rares (166–181, 198–204) · Data: PokéAPI + Pokémon GO game master (via pokemon-go-api) · Max CP shown for 100% IVs · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. GO event data: LeekDuck.com via ScrapedDuck. Fan project, not affiliated.
 </footer>
 
 <div class="tray" id="tray"></div>
@@ -724,7 +791,7 @@ document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{
   if(b.dataset.jump==="legendary")setSpecial("legendary");
   else if(b.dataset.jump==="art")setSpecial("art");
   else if(b.dataset.jump==="dex")setSpecial(null);
-  document.getElementById("dex").scrollIntoView({behavior:"smooth"});
+  document.getElementById(b.dataset.jump==="events"?"events":"dex").scrollIntoView({behavior:"smooth"});
 });
 function randomMon(){openDetail(1+Math.floor(Math.random()*151));}
 document.getElementById("randomBtn").onclick=randomMon;
@@ -1176,6 +1243,105 @@ function openDetail(id,cardNo){
   });
 }
 
+render();
+})();
+</script>
+<script>
+/* Pokémon GO events — baked snapshot from ScrapedDuck (LeekDuck mirror),
+   fetched 2026-12-26T08:16Z. [name, heading, type, start, end, leekduck slug, note]
+   Naive timestamps are local-clock times (how most GO events run);
+   Z timestamps are global and converted to the viewer's local time. */
+(function(){
+"use strict";
+var EVENTS=[["adidas × Pokémon Timed Research","Research","research","2026-09-25T10:00:00.000","2027-01-15T20:00:00.000","pokemon-x-adidas-2026",""],["Pokémon GO and Duolingo Timed Research","Timed Research","timed-research","2026-11-17T01:00:00.000Z","2026-12-31T23:59:00.000","duolingo-timed-research-2026",""],["GO Pass: December","GO Pass","go-pass","2026-12-01T10:00:00.000","2027-01-05T10:00:00.000","go-pass-december-2026",""],["Daydream Destinations","Season","season","2026-12-01T10:00:00.000","2027-03-01T10:00:00.000","season-25-daydream-destinations",""],["Shadow Dialga in Shadow Raids","Raid Battles","raid-battles","2026-12-02T06:00:00.000","2027-01-05T22:00:00.000","shadow-dialga-in-shadow-raids-december-2026",""],["Earn XP Every Day","Timed Research","timed-research","2026-12-15T10:00:00.000","2027-01-03T10:00:00.000","earn-xp-every-day",""],["Winter Holiday 2026","Event","event","2026-12-22T10:00:00.000","2026-12-28T20:00:00.000","winter-holiday-2026",""],["Master League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations","GO Battle League","go-battle-league","2026-12-22T21:00:00.000Z","2026-12-29T21:00:00.000Z","gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition",""],["Lugia in 5-star Raid Battles","Raid Battles","raid-battles","2026-12-23T06:00:00.000","2026-12-29T22:00:00.000","lugia-in-5-star-raid-battles-december-2026",""],["Mega Glalie in Mega Raids","Raid Battles","raid-battles","2026-12-23T06:00:00.000","2026-12-29T22:00:00.000","mega-glalie-in-mega-raids-december-2026",""],["Holiday Gift Timed Research","Timed Research","timed-research","2026-12-25T00:00:00.000","2026-12-28T20:00:00.000","holiday-gift-timed-research",""],["Chingling Hatch Day","Event","event","2026-12-26T11:00:00.000","2026-12-26T17:00:00.000","chingling-hatch-day-2026",""],["Dynamax Magikarp during Max Monday","Max Mondays","max-mondays","2026-12-28T06:00:00.000","2026-12-28T21:00:00.000","max-mondays-2026-12-28",""],["New Year's 2027","Event","event","2026-12-29T10:00:00.000","2027-01-04T20:00:00.000","new-years-2027",""],["Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations","GO Battle League","go-battle-league","2026-12-29T21:00:00.000Z","2027-01-05T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2",""],["Mega Falinks in Mega Raids","Raid Battles","raid-battles","2026-12-30T06:00:00.000","2027-01-05T22:00:00.000","mega-falinks-in-mega-raids-december-2026",""],["Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles","Raid Battles","raid-battles","2026-12-30T06:00:00.000","2027-01-05T22:00:00.000","tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026",""],["Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour","Raid Hour","raid-hour","2026-12-30T18:00:00.000","2026-12-30T19:00:00.000","raidhour20261230",""],["Plusle and Minun Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2026-12-31T18:00:00.000","2026-12-31T19:00:00.000","pokemonspotlighthour2026-12-31","2× Catch Candy · shiny possible"],["Treecko Community Day Classic","Community Day","community-day","2027-01-02T14:00:00.000","2027-01-02T17:00:00.000","january-communitydayclassic2027",""],["Dynamax Roggenrola during Max Monday","Max Mondays","max-mondays","2027-01-04T06:00:00.000","2027-01-04T21:00:00.000","max-mondays-2027-01-04",""],["Winter Marathon: Warming Up","Event","event","2027-01-05T10:00:00.000","2027-01-11T20:00:00.000","winter-marathon-warming-up-2027",""],["GO Pass: January","GO Pass","go-pass","2027-01-05T10:00:00.000","2027-02-02T10:00:00.000","go-pass-january-2027",""],["Great League: Mega Edition and Fighting Cup: Great League Edition | Daydream Destinations","GO Battle League","go-battle-league","2027-01-05T21:00:00.000Z","2027-01-12T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition",""],["Mega Latios in Mega Raids","Raid Battles","raid-battles","2027-01-06T06:00:00.000","2027-01-12T22:00:00.000","mega-latios-in-mega-raids-january-2027",""],["Shadow Palkia in Shadow Raids","Raid Battles","raid-battles","2027-01-06T06:00:00.000","2027-02-02T22:00:00.000","shadow-palkia-in-shadow-raids-january-2027",""],["Mega Latios Raid Hour","Raid Hour","raid-hour","2027-01-06T18:00:00.000","2027-01-06T19:00:00.000","raidhour20270106",""],["Machop Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2027-01-07T18:00:00.000","2027-01-07T19:00:00.000","pokemonspotlighthour2027-01-07","2× Transfer Candy · shiny possible"],["Froslass Super Mega Raid Day","Raid Day","raid-day","2027-01-09T14:00:00.000","2027-01-09T17:00:00.000","froslass-super-mega-raid-day-2027",""],["Dynamax Slowpoke during Max Monday","Max Mondays","max-mondays","2027-01-11T06:00:00.000","2027-01-11T21:00:00.000","max-mondays-2027-01-11",""],["Choose Your Path: Daydream Destinations (January 12, 2027)","Choose Your Path","choose-your-path","2027-01-12T10:00:00.000","2027-01-18T20:00:00.000","choose-your-path-daydream-destinations-2027-01-12",""],["Ultra League: Mega Edition and Jungle Cup: Great League Edition | Daydream Destinations","GO Battle League","go-battle-league","2027-01-12T21:00:00.000Z","2027-01-19T21:00:00.000Z","gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition",""],["Mega Latias in Mega Raids","Raid Battles","raid-battles","2027-01-13T06:00:00.000","2027-01-19T22:00:00.000","mega-latias-in-mega-raids-january-2027",""],["Mega Latias Raid Hour","Raid Hour","raid-hour","2027-01-13T18:00:00.000","2027-01-13T19:00:00.000","raidhour20270113",""],["Shroomish Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2027-01-14T18:00:00.000","2027-01-14T19:00:00.000","pokemonspotlighthour2027-01-14","2× Catch Stardust · shiny possible"],["Charcadet Community Day","Community Day","community-day","2027-01-16T14:00:00.000","2027-01-16T17:00:00.000","january-communityday2027",""],["[Makeup] Gigantamax Inteleon Max Battle Day","Max Battles","max-battles","2027-01-17T14:00:00.000","2027-01-17T17:00:00.000","gigantamax-inteleon-max-battle-day-makeup",""],["Dynamax Mareanie during Max Monday","Max Mondays","max-mondays","2027-01-18T06:00:00.000","2027-01-18T21:00:00.000","max-mondays-2027-01-18",""],["Gone Fishing","Event","event","2027-01-19T10:00:00.000","2027-01-25T20:00:00.000","gone-fishing-2027",""],["Master League: Mega Edition and Master League | Daydream Destinations","GO Battle League","go-battle-league","2027-01-19T21:00:00.000Z","2027-01-26T21:00:00.000Z","gbl-daydream-destinations_master-league-mega-edition_master-league",""],["Mega Mawile in Mega Raids","Raid Battles","raid-battles","2027-01-20T06:00:00.000","2027-01-26T22:00:00.000","mega-mawile-in-mega-raids-january-2027",""],["Raikou, Entei, and Suicune in 5-star Raid Battles","Raid Battles","raid-battles","2027-01-20T06:00:00.000","2027-01-26T22:00:00.000","raikou-entei-suicune-in-5-star-raid-battles-january-2027",""],["Raikou, Entei, and Suicune Raid Hour","Raid Hour","raid-hour","2027-01-20T18:00:00.000","2027-01-20T19:00:00.000","raidhour20270120",""],["Goldeen, Remoraid, and Finneon Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2027-01-21T18:00:00.000","2027-01-21T19:00:00.000","pokemonspotlighthour2027-01-21","2× Evolution XP · shiny possible"],["Gigantamax Toxtricity Max Battle Day","Max Battles","max-battles","2027-01-23T14:00:00.000","2027-01-23T17:00:00.000","gigantamax-toxtricity-max-battle-day-2027",""],["Dynamax Trapinch during Max Monday","Max Mondays","max-mondays","2027-01-25T06:00:00.000","2027-01-25T21:00:00.000","max-mondays-2027-01-25",""],["Choose Your Path: Daydream Destinations (January 26, 2027)","Choose Your Path","choose-your-path","2027-01-26T10:00:00.000","2027-02-01T20:00:00.000","choose-your-path-daydream-destinations-2027-01-26",""],["Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations","GO Battle League","go-battle-league","2027-01-26T21:00:00.000Z","2027-02-02T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3",""],["Mega Steelix in Mega Raids","Raid Battles","raid-battles","2027-01-27T06:00:00.000","2027-02-02T22:00:00.000","mega-steelix-in-mega-raids-january-2027",""],["Reshiram in 5-star Raid Battles","Raid Battles","raid-battles","2027-01-27T06:00:00.000","2027-02-02T22:00:00.000","reshiram-in-5-star-raid-battles-january-2027",""],["Reshiram Raid Hour","Raid Hour","raid-hour","2027-01-27T18:00:00.000","2027-01-27T19:00:00.000","raidhour20270127",""],["Stunky Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2027-01-28T18:00:00.000","2027-01-28T19:00:00.000","pokemonspotlighthour2027-01-28","2× Catch XP · shiny possible"],["Super Mega Raid Day","Raid Day","raid-day","2027-01-30T14:00:00.000","2027-01-30T17:00:00.000","super-mega-raid-day-january-30-2027",""],["Great League: Mega Edition and Master League | Daydream Destinations","GO Battle League","go-battle-league","2027-02-02T21:00:00.000Z","2027-02-09T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_master-league",""],["February Community Day","Community Day","community-day","2027-02-06T14:00:00.000","2027-02-06T17:00:00.000","february-communityday2027",""],["Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations","GO Battle League","go-battle-league","2027-02-09T21:00:00.000Z","2027-02-16T21:00:00.000Z","gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup",""],["Raid Day","Raid Day","raid-day","2027-02-13T14:00:00.000","2027-02-13T17:00:00.000","raid-day-february-2027",""],["Choose Your Path: Daydream Destinations (February 16, 2027)","Choose Your Path","choose-your-path","2027-02-16T10:00:00.000","2027-02-21T20:00:00.000","choose-your-path-daydream-destinations-2027-02-16",""],["Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations","GO Battle League","go-battle-league","2027-02-16T21:00:00.000Z","2027-02-23T21:00:00.000Z","gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup",""],["Pokémon GO Tour: Alola - Kaohsiung 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-19T01:00:00.000Z","2027-02-21T09:00:00.000Z","pokemon-go-tour-alola-kaohsiung-2027",""],["Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-19T09:00:00.000Z","2027-02-21T11:00:00.000Z","ultra-night-pokemon-go-tour-alola-kaohsiung-2027",""],["Pokémon GO Tour: Alola - Los Angeles 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-19T17:00:00.000Z","2027-02-22T01:00:00.000Z","pokemon-go-tour-alola-los-angeles-2027",""],["Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-20T02:00:00.000Z","2027-02-22T04:00:00.000Z","ultra-night-pokemon-go-tour-alola-los-angeles-2027",""],["Great League: Mega Edition, Ultra League: Mega Edition, Master League: Mega Edition, and Mega Catch Cup: Great League Edition | Daydream Destinations","GO Battle League","go-battle-league","2027-02-23T21:00:00.000Z","2027-03-02T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition",""],["Pokémon GO Tour: Alola - Global 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-27T10:00:00.000","2027-02-28T18:00:00.000","pokemon-go-tour-alola-global-2027",""],["Minior Showers: Eta Aquariids 2027","Event","event","2027-05-03T17:00:00.000","2027-05-08T23:59:00.000","minior-showers-eta-aquariids-2027",""],["Minior Showers: Southern Delta Aquariids 2027","Event","event","2027-07-28T17:00:00.000","2027-08-02T23:59:00.000","minior-showers-southern-delta-aquariids-2027",""],["Minior Showers: Perseids 2027","Event","event","2027-08-10T17:00:00.000","2027-08-15T23:59:00.000","minior-showers-perseids-2027",""]];
+var CATS=[
+ {key:"all",label:"All events",color:"#ffcb05",types:null},
+ {key:"event",label:"Events",color:"#2ecc71",types:["event","season","go-pass","choose-your-path","pokemon-go-tour"]},
+ {key:"raids",label:"Raids & Max",color:"#ee1515",types:["raid-battles","raid-hour","raid-day","max-battles","max-mondays"]},
+ {key:"community",label:"Community & Spotlight",color:"#f7d02c",types:["community-day","pokemon-spotlight-hour"]},
+ {key:"research",label:"Research",color:"#6390f0",types:["research","timed-research"]},
+ {key:"battle",label:"Battle League",color:"#a33ea1",types:["go-battle-league"]}];
+var TYPE_COLOR={};
+CATS.forEach(function(c){(c.types||[]).forEach(function(t){TYPE_COLOR[t]=c.color;});});
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+function parse(s){
+  if(/Z$/.test(s))return new Date(s);
+  var m=s.match(/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);
+  return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]);
+}
+var now=new Date();
+var all=EVENTS.map(function(e){return{name:e[0],heading:e[1],type:e[2],start:parse(e[3]),end:parse(e[4]),slug:e[5],note:e[6]};})
+  .filter(function(e){return e.end>now;});
+var live=all.filter(function(e){return e.start<=now;}).sort(function(a,b){return a.end-b.end;});
+var upcoming=all.filter(function(e){return e.start>now;}).sort(function(a,b){return a.start-b.start;});
+document.getElementById("evLiveCount").textContent=live.length;
+document.getElementById("evUpcomingCount").textContent=upcoming.length;
+
+var fmtDay=new Intl.DateTimeFormat(undefined,{weekday:"short",day:"numeric",month:"short"});
+var fmtTime=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"});
+var fmtMonth=new Intl.DateTimeFormat(undefined,{month:"long",year:"numeric"});
+var fmtMonShort=new Intl.DateTimeFormat(undefined,{month:"short"});
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+function range(e){
+  if(sameDay(e.start,e.end))return fmtDay.format(e.start)+" · "+fmtTime.format(e.start)+" – "+fmtTime.format(e.end);
+  return fmtDay.format(e.start)+", "+fmtTime.format(e.start)+" → "+fmtDay.format(e.end)+", "+fmtTime.format(e.end);
+}
+function rel(ms,prefix){
+  var mins=Math.round(ms/60000);
+  if(mins<60)return prefix+" in "+Math.max(mins,1)+"m";
+  var hrs=Math.floor(mins/60);
+  if(hrs<48)return prefix+" in "+hrs+"h"+(mins%60?" "+(mins%60)+"m":"");
+  var days=Math.floor(hrs/24);
+  return prefix+" in "+days+"d"+(hrs%24?" "+(hrs%24)+"h":"");
+}
+function card(e,isLive){
+  var d=isLive?e.end:e.start;
+  return '<a class="ev" style="--ec:'+(TYPE_COLOR[e.type]||"#9aa3bf")+'" href="https://leekduck.com/events/'+esc(e.slug)+'/" target="_blank" rel="noopener">'
+    +'<span class="ev-date"><b>'+d.getDate()+'</b><span>'+fmtMonShort.format(d)+(isLive?" · ends":"")+'</span></span>'
+    +'<span class="ev-body"><span class="ev-top"><span class="ev-type">'+esc(e.heading)+'</span>'
+    +'<span class="ev-when'+(isLive?" live":"")+'">'+(isLive?"● LIVE · "+rel(e.end-now,"Ends"):rel(e.start-now,"Starts"))+'</span></span>'
+    +'<h3>'+esc(e.name)+'</h3><span class="ev-range">'+range(e)+'</span>'
+    +(e.note?'<span class="ev-note" style="display:block">'+esc(e.note)+'</span>':"")
+    +'</span><span class="ev-arrow" aria-hidden="true">↗</span></a>';
+}
+var state={cat:"all",expanded:false};
+var listEl=document.getElementById("evList"),moreBtn=document.getElementById("evMore");
+var filtersEl=document.getElementById("evFilters");
+filtersEl.innerHTML=CATS.map(function(c){
+  return '<button class="chip'+(c.key==="all"?" on":"")+'" style="--c:'+c.color+'" data-cat="'+c.key+'"><i></i>'+c.label+'</button>';
+}).join("");
+filtersEl.querySelectorAll(".chip").forEach(function(ch){
+  ch.onclick=function(){state.cat=ch.dataset.cat;state.expanded=false;
+    filtersEl.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x===ch);});
+    render();};
+});
+moreBtn.onclick=function(){state.expanded=true;render();};
+function render(){
+  var cat=CATS.filter(function(c){return c.key===state.cat;})[0];
+  var keep=function(e){return !cat.types||cat.types.indexOf(e.type)>-1;};
+  var lv=live.filter(keep),up=upcoming.filter(keep);
+  var budget=state.expanded?Infinity:14,used=0,html="";
+  if(lv.length){
+    var show=lv.slice(0,budget);used+=show.length;
+    html+='<div class="ev-group"><span class="livedot"></span>HAPPENING NOW</div><div class="ev-grid">'
+      +show.map(function(e){return card(e,true);}).join("")+'</div>';
+  }
+  var month="";
+  up.forEach(function(e){
+    if(used>=budget)return;
+    var m=fmtMonth.format(e.start);
+    if(m!==month){if(month)html+='</div>';month=m;
+      html+='<div class="ev-group">'+esc(m.toUpperCase())+'</div><div class="ev-grid">';}
+    html+=card(e,false);used++;
+  });
+  if(month)html+='</div>';
+  if(!lv.length&&!up.length)
+    html='<div class="ev-empty">Nothing on the calendar right now — check <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck.com</a> for the latest.</div>';
+  listEl.innerHTML=html;
+  var total=lv.length+up.length;
+  moreBtn.hidden=state.expanded||total<=14;
+  if(!moreBtn.hidden)moreBtn.textContent="Show all "+total+" events ↓";
+}
 render();
 })();
 </script>
