@@ -115,5 +115,22 @@
       }
     }
   });
-})();
 
+  // Lab stats: single source of truth in lab-stats.json, refreshed by the
+  // Plex upkeep sync (tools/update-lab-stats.py). HTML values are the
+  // no-JS / fetch-failed fallback and are kept in sync by the same script.
+  var labChips = document.querySelectorAll("[data-lab-stat]");
+  if (labChips.length && window.fetch) {
+    fetch("lab-stats.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (stats) {
+        if (!stats) return;
+        var labels = { movies: "MOVIES", shows: "SHOWS", services: "SERVICES", openPorts: "OPEN PORTS" };
+        labChips.forEach(function (el) {
+          var key = el.getAttribute("data-lab-stat");
+          if (typeof stats[key] === "number") el.textContent = stats[key] + " " + labels[key];
+        });
+      })
+      .catch(function () { /* keep fallback values */ });
+  }
+})();
