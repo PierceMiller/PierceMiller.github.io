@@ -216,6 +216,32 @@ main#lab-main{height:100dvh;display:flex}
  .dg-services ul{gap:.45rem}
  .dg-drop{height:18px}
 }
+/* fit-width: never clip right edge in embed at mid viewports */
+.lab-diagram,.dg-main,.dg-stage,.dg-mesh,.dg-server{min-width:0}
+@media(max-width:1400px) and (min-width:1181px){
+ .lab-diagram{grid-template-columns:210px minmax(0,1fr);gap:1.1rem;padding:1.2rem}
+ .dg-services{padding-right:1.1rem}
+ .dg-main{--dg-a:190px}
+ .dg-stage{grid-template-columns:var(--dg-a) 64px minmax(0,1fr)}
+ .dg-svc img{width:48px;height:48px}
+}
+@media(max-width:1180px){
+ body{overflow-y:auto;scrollbar-width:none}
+ body::-webkit-scrollbar{display:none}
+ main#lab-main{height:auto;min-height:100dvh}
+ .lab-diagram{grid-template-columns:minmax(0,1fr);height:auto;min-height:100dvh;padding:1.1rem}
+ .dg-services{order:2;border-right:0;border-top:1px solid var(--line);padding:1.1rem 0 0}
+ .dg-services ul{grid-template-columns:1fr 1fr}
+ .dg-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:.6rem}
+ .dg-zone-clients,.dg-conn-lan,.dg-zone-remote,.dg-conn-tunnel,.dg-mesh{grid-column:1;grid-row:auto}
+ .dg-zone-clients{order:1}.dg-conn-lan{order:2}.dg-zone-remote{order:3}.dg-conn-tunnel{order:4}
+ .dg-mesh{order:5;margin-top:.9rem}
+ .dg-conn{flex-direction:row;gap:.7rem;padding:.15rem 0}
+ .dg-conn .dg-arrow{width:2px;height:34px;flex:none}
+ .dg-drop{display:none}
+ .dg-clients{grid-template-columns:repeat(3,1fr)}
+ .dg-logo-grid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
@@ -294,7 +320,7 @@ main#lab-main{height:100dvh;display:flex}
             </div>
             <div class="dg-jarvis">
               <svg viewBox="0 0 64 64" aria-hidden="true"><g class="dg-rings" fill="none" stroke="#22D3EE"><circle cx="32" cy="32" r="27" stroke-width="2" stroke-dasharray="10 6" opacity=".55"/><circle cx="32" cy="32" r="19" stroke-width="2.5" stroke-dasharray="22 8" opacity=".8"/><circle cx="32" cy="32" r="11" stroke-width="2" opacity=".95"/></g><circle cx="32" cy="32" r="4.5" fill="#A5F3FC"/></svg>
-              <div><b>JARVIS</b><span>AI assistant — watches Plex, files collections, morning briefings · in via the mesh</span></div>
+              <div><b>JARVIS</b><span>AI assistant — watches Plex, files collections · in via the mesh</span></div>
             </div>
             <p class="dg-mesh-note">Remote access only via Tailscale · No open ports</p>
           </div>
