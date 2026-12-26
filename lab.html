@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Lab — Pierce Miller's Homelab</title>
-<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server, UniFi networking, Tailscale mesh VPN, Pi-hole DNS ad blocking and a Sonarr, Radarr, Prowlarr and Requestrr automation stack — nothing exposed publicly.">
+<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server and Immich photo library, UniFi networking, Tailscale mesh VPN, Pi-hole DNS ad blocking and a Sonarr, Radarr, Prowlarr and Requestrr automation stack — nothing exposed publicly.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0E14'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%2322D3EE' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,7 +107,7 @@
 .dg-server{background:rgba(7,14,10,.55);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:1rem .8rem .9rem}
 .dg-server-head{display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:Anton,sans-serif;font-size:1.5rem;letter-spacing:.05em;margin-bottom:.15rem}
 .dg-server-sub{text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
-.dg-logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem .5rem}
+.dg-logo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem .5rem}
 .dg-svc{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#D7E3F0}
 .dg-svc img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));transition:transform .2s}
 .dg-svc:hover img{transform:scale(1.12)}
@@ -156,9 +156,9 @@ main#lab-main{flex:1;display:flex;flex-direction:column}
 .lab-diagram{flex:1 0 auto;overflow:visible;border:none;padding:clamp(.9rem,2vh,2.2rem) clamp(1rem,2.2vw,2.2rem);grid-template-columns:minmax(250px,320px) 1fr;gap:clamp(1.1rem,2.4vw,2.4rem)}
 .dg-services{padding-right:clamp(1.1rem,2.4vw,2.4rem);display:flex;flex-direction:column;justify-content:center}
 .dg-services h3{font-size:clamp(1.6rem,2.4vw,2.2rem)}
-.dg-services ul{gap:clamp(.45rem,1.2vh,1.05rem)}
+.dg-services ul{gap:clamp(.35rem,1vh,.85rem)}
 .dg-services li{font-size:clamp(.88rem,1.1vw,1rem)}
-.dg-services li img{width:34px;height:34px}
+.dg-services li img{width:30px;height:30px}
 .dg-services li b{font-size:1rem}
 .dg-main{justify-content:center}
 .dg-main{--dg-device-h:clamp(62px,11vh,104px)}
@@ -180,7 +180,7 @@ main#lab-main{flex:1;display:flex;flex-direction:column}
 .dg-server-sub{font-size:.7rem;margin-bottom:1.3rem}
 .dg-logo-grid{gap:clamp(.7rem,1.8vh,1.3rem) .7rem}
 .dg-svc{font-size:.74rem}
-.dg-svc img{width:clamp(44px,min(5.5vw,8.5vh),84px);height:clamp(44px,min(5.5vw,8.5vh),84px)}
+.dg-svc img{width:clamp(40px,min(4.4vw,7.5vh),68px);height:clamp(40px,min(4.4vw,7.5vh),68px)}
 .dg-svc span{font-size:.64rem}
 .dg-pipeline{font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,1vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:clamp(.6rem,1.6vh,1rem)}
 .dg-mesh-note{font-size:.7rem}
@@ -247,13 +247,14 @@ main#lab-main{height:100dvh;display:flex}
 <body>
 <main id="lab-main">
   <section class="lab-stage" aria-label="Homelab diagram">
-<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to watch Plex, file collections and deliver morning briefings. Pi-hole filters DNS on the home network, blocking ads for every device">
+<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to watch Plex, file collections and deliver morning briefings. Pi-hole filters DNS on the home network, blocking ads for every device. Immich runs on Pegasus as a self-hosted photo library">
       <!-- placeholders if Pierce supplies them: VLAN IDs, subnets, hardware models -->
       <aside class="dg-services">
         <h3>Home <em>Lab</em></h3>
         <p class="dg-sub">Services running</p>
         <ul>
           <li><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="" loading="lazy" decoding="async"><div><b>Plex</b><span>Media server + streaming</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/immich" alt="" loading="lazy" decoding="async"><div><b>Immich</b><span>Self-hosted photo library</span></div></li>
           <li><img src="https://cdn.simpleicons.org/sonarr" alt="" loading="lazy" decoding="async"><div><b>Sonarr</b><span>Automated TV organisation</span></div></li>
           <li><img src="https://cdn.simpleicons.org/radarr" alt="" loading="lazy" decoding="async"><div><b>Radarr</b><span>Automated movie organisation</span></div></li>
           <li><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="" loading="lazy" decoding="async"><div><b>Prowlarr</b><span>Unified indexer management</span></div></li>
@@ -305,9 +306,10 @@ main#lab-main{height:100dvh;display:flex}
             <p class="dg-mesh-label"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async">Tailscale Mesh — Encrypted VPN</p>
             <div class="dg-server">
               <p class="dg-server-head">PEGASUS</p>
-              <p class="dg-server-sub">Media + automation stack</p>
+              <p class="dg-server-sub">Media, photos + automation stack</p>
               <div class="dg-logo-grid">
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async">Plex<span>Streaming</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/immich" alt="Immich logo" loading="lazy" decoding="async">Immich<span>Photos</span></div>
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async">Sonarr<span>TV</span></div>
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async">Radarr<span>Movies</span></div>
                 <div class="dg-svc"><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async">Prowlarr<span>Indexers</span></div>
