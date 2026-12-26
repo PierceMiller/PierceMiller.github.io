@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://assets.tcgdex.net">
+<link rel="preload" as="image" href="https://assets.tcgdex.net/en/sv/sv03.5/199/high.webp">
 <title>151 Pokédex — The Originals</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,12 +63,12 @@ h1 .thin{display:block;font-size:.42em;font-weight:700;letter-spacing:.14em;colo
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(255,170,0,.42)}
 .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:14px 24px;font-weight:700;font-size:15px;transition:.2s}
 .btn-ghost:hover{border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
-.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:36px}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:36px}
 .hstat b{font-family:Unbounded,sans-serif;font-size:24px;display:block}
 .hstat span{font-size:11px;letter-spacing:.18em;color:var(--faint);font-family:"JetBrains Mono",monospace}
 
 /* featured stage */
-.stage{position:relative;min-height:520px;display:grid;place-items:center;padding-bottom:78px}
+.stage{position:relative;min-height:624px;display:grid;place-items:center;padding-bottom:172px}
 .rings{position:absolute;width:min(560px,88vw);aspect-ratio:1;border-radius:50%;pointer-events:none}
 .rings i{position:absolute;inset:0;border-radius:50%;border:1px dashed color-mix(in srgb,var(--glow) 55%,transparent);animation:spin 46s linear infinite}
 .rings i:nth-child(2){inset:9%;border-style:solid;border-color:rgba(255,255,255,.08);animation:spinr 60s linear infinite}
@@ -75,9 +77,22 @@ h1 .thin{display:block;font-size:.42em;font-weight:700;letter-spacing:.14em;colo
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
 .stage-glow{position:absolute;width:68%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--glow) 52%,transparent),transparent 66%);filter:blur(28px);transition:background .8s}
-.stage img{position:relative;width:min(460px,84vw);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55));
-  animation:floaty 5.2s ease-in-out infinite;transition:opacity .35s,transform .35s}
-.stage img.swap{opacity:0;transform:translateY(16px) scale(.96)}
+.stage-float{position:relative;animation:floaty 5.2s ease-in-out infinite;transition:opacity .35s,transform .35s}
+.stage-float.swap{opacity:0;transform:translateY(16px) scale(.96)}
+.foil{position:relative;border-radius:4.6%/3.4%;isolation:isolate}
+.foil img{display:block;width:100%;height:auto;border-radius:inherit}
+.foil::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  mix-blend-mode:color-dodge;
+  background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.40),rgba(255,255,255,0) 46%),
+    linear-gradient(115deg,transparent 0%,rgba(255,0,128,.20) 22%,rgba(255,203,5,.20) 38%,rgba(0,229,255,.22) 54%,rgba(124,77,255,.20) 70%,transparent 88%);
+  background-size:100% 100%,220% 220%;background-position:0 0,var(--mx,50%) 0}
+.foil:hover::after{opacity:.45}
+body.holo .foil::after{opacity:.85}
+body.holo .foil img{filter:saturate(1.14) contrast(1.04)}
+body.holo .stage-foil::after,body.holo .d-foil::after{animation:foilshift 3.4s ease-in-out infinite alternate}
+@keyframes foilshift{from{background-position:0 0,0% 0}to{background-position:0 0,100% 0}}
+.stage-foil{width:min(312px,76vw);cursor:pointer;box-shadow:0 38px 54px -12px rgba(0,0,0,.72),0 0 64px -18px var(--glow);
+  transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-2.5deg);transition:transform .22s ease-out}
 @keyframes floaty{0%,100%{transform:translateY(-8px)}50%{transform:translateY(10px)}}
 .stage-card{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);text-align:center;width:max-content;max-width:94%}
 .stage-dex{font-family:"JetBrains Mono",monospace;letter-spacing:.3em;font-size:12px;color:#c6cde6;text-shadow:0 2px 12px #000,0 0 22px #000}
@@ -131,13 +146,14 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 70%,transparent);
   box-shadow:0 22px 44px -14px color-mix(in srgb,var(--c) 55%,transparent)}
 .card .watermark{position:absolute;top:2px;right:8px;font-family:Unbounded,sans-serif;font-weight:900;font-size:54px;color:rgba(255,255,255,.055);line-height:1;pointer-events:none}
-.card .dexno{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--muted)}
-.card .artwrap{position:relative;display:grid;place-items:center;padding:8px 0 2px}
+.card .dexno{display:flex;align-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--muted);padding-right:42px;min-height:20px;white-space:nowrap}
+.card .cardno{margin-left:auto;color:var(--faint);letter-spacing:.14em;font-size:11px}
+.card .artwrap{position:relative;display:grid;place-items:center;padding:10px 0 4px}
 .card .artwrap::before{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,color-mix(in srgb,var(--c) 44%,transparent),transparent 68%);filter:blur(16px);opacity:.75;transition:.3s}
 .card:hover .artwrap::before{opacity:1;transform:scale(1.14)}
-.card img{position:relative;width:148px;height:148px;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45));transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
-.card:hover img{transform:scale(1.09) rotate(-2deg)}
+.grid-foil{width:min(100%,196px);box-shadow:0 20px 32px -12px rgba(0,0,0,.68);transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
+.card:hover .grid-foil{transform:translateY(-4px) rotate(-1.4deg) scale(1.03)}
 .card h3{margin:8px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.01em}
 .card .genus{color:var(--faint);font-size:12.5px;margin:0 0 11px}
 .types{display:flex;gap:6px;flex-wrap:wrap}
@@ -148,9 +164,26 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .cp span{font-size:9.5px;letter-spacing:.18em;color:var(--faint);font-family:"JetBrains Mono",monospace}
 .go-mini{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);text-align:right;line-height:1.55}
 .go-mini b{color:var(--ink)}
-.badge{position:absolute;top:14px;left:14px;z-index:2;font-size:9.5px;font-weight:800;letter-spacing:.16em;padding:4px 9px;border-radius:999px;
+.badge{display:inline-block;margin-left:7px;vertical-align:2px;font-size:9.5px;font-weight:800;letter-spacing:.16em;padding:4px 9px;border-radius:999px;
   background:linear-gradient(92deg,#ffcb05,#ff8a00);color:#1a1200}
 .badge.myth{background:linear-gradient(92deg,#f0a6ff,#8b5cf6);color:#fff}
+.badge.art{background:linear-gradient(92deg,#f6d365,#fda085 55%,#c084fc);color:#2a1200}
+.card.artcard{border-color:color-mix(in srgb,var(--c) 55%,rgba(255,203,5,.35));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,var(--panel)) 0%,var(--panel) 62%)}
+.card.artcard .dexno{color:var(--accent)}
+.d-cardmeta{position:relative;margin-top:16px;text-align:center;font-family:"JetBrains Mono",monospace;
+  font-size:11.5px;letter-spacing:.16em;color:var(--muted);line-height:1.8;max-width:92%}
+.d-cardmeta b{color:var(--accent);font-weight:700}
+#dImg{transition:opacity .22s ease}
+#dImg.fading{opacity:0}
+.variant-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.variant-row .vlabel{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--faint);width:100%}
+.variantbtn{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;
+  padding:9px 16px;font-weight:700;font-size:13px;transition:.2s}
+.variantbtn:hover{border-color:rgba(255,203,5,.65);transform:translateY(-1px)}
+.variantbtn.on{background:linear-gradient(92deg,#ffcb05,#ff8a00);color:#1a1200;border-color:transparent}
+.variantbtn.art{border-color:rgba(192,132,252,.55)}
+.variantbtn.art.on{background:linear-gradient(92deg,#f6d365,#fda085 55%,#c084fc);color:#2a1200}
 .vsbtn{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
   background:rgba(8,10,16,.55);backdrop-filter:blur(6px);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--muted);transition:.2s}
 .vsbtn:hover{color:var(--accent);border-color:var(--accent)}
@@ -164,7 +197,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
   border-radius:999px;padding:9px 10px 9px 18px;box-shadow:0 24px 50px rgba(0,0,0,.55);transition:transform .4s cubic-bezier(.2,.9,.3,1.3),visibility .4s;max-width:calc(100vw - 20px);visibility:hidden}
 .tray.show{transform:translate(-50%,0);visibility:visible}
 .tray .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap}
-.tray img{width:38px;height:38px;object-fit:contain}
+.tray img{width:31px;height:43px;object-fit:contain;border-radius:4px}
 .tray .tname-m{display:none}
 .tray .vs{font-family:Unbounded,sans-serif;color:var(--accent);font-size:13px}
 
@@ -182,9 +215,11 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .d-hero{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:44px 0 6px}
 .d-hero::before{content:"";position:absolute;inset:-40px -30vw auto;height:560px;pointer-events:none;
   background:radial-gradient(640px 420px at 26% 40%,color-mix(in srgb,var(--c) 34%,transparent),transparent 66%)}
-.d-art{position:relative;display:grid;place-items:center;min-height:380px}
+.d-art{position:relative;display:grid;place-items:center;min-height:500px}
 .d-art .rings{width:min(430px,86vw)}
-.d-art img{position:relative;width:min(400px,80vw);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 36px 42px rgba(0,0,0,.55));animation:floaty 5.2s ease-in-out infinite}
+.d-float{position:relative;animation:floaty 5.2s ease-in-out infinite}
+.d-foil{width:min(350px,78vw);box-shadow:0 40px 56px -14px rgba(0,0,0,.74),0 0 70px -20px var(--c);
+  transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(1.5deg);transition:transform .22s ease-out}
 .d-dex{font-family:"JetBrains Mono",monospace;letter-spacing:.32em;color:var(--muted);font-size:13px}
 .d-name{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(38px,6vw,66px);line-height:1.02;margin:10px 0 4px}
 .d-genus{color:var(--muted);font-size:16px;margin:0 0 16px}
@@ -247,7 +282,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .evo{flex:1 1 130px;max-width:210px;text-align:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:16px 10px 13px;transition:.22s;color:var(--ink)}
 .evo:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 75%,transparent);box-shadow:0 16px 32px -12px color-mix(in srgb,var(--c) 60%,transparent)}
 .evo.current{border-color:var(--accent);background:rgba(255,203,5,.07)}
-.evo img{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+.evo-foil{width:96px;margin:0 auto 7px;box-shadow:0 14px 22px -8px rgba(0,0,0,.65)}
 .evo b{display:block;font-size:15px;margin-top:4px}
 .evo span{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint)}
 .evo-arrow{display:grid;place-items:center;color:var(--faint);font-size:19px;flex:0 0 auto;align-self:center}
@@ -268,13 +303,210 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .stringbtn.copied{border-color:#2ecc71}
 .stringbtn.copied code{color:#2ecc71}
 
+
+/* ---------- GO events calendar ---------- */
+.events-wrap{max-width:1280px;margin:0 auto;padding:44px 22px 6px}
+.events-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.events-head .kicker{margin-bottom:8px}
+.events-head h2{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.02;margin:0}
+.events-head h2 .num{background:linear-gradient(92deg,#ffcb05,#ff8a00 55%,#ee1515);-webkit-background-clip:text;background-clip:text;color:transparent}
+.events-sub{color:var(--muted);line-height:1.65;margin:12px 0 0;max-width:62ch;font-size:15px}
+.events-sub a{font-weight:700;text-decoration:none}
+.events-sub a:hover{text-decoration:underline}
+.events-livecount{text-align:right;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--faint);line-height:1.9}
+.events-livecount b{font-family:Unbounded,sans-serif;font-size:30px;color:var(--accent);display:block;letter-spacing:0}
+.ev-filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.ev-group{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.28em;color:var(--faint);margin:26px 2px 12px;display:flex;align-items:center;gap:12px}
+.ev-group::after{content:"";flex:1;height:1px;background:var(--line)}
+.ev-group .livedot{width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 12px #2ecc71;animation:evpulse 1.8s ease-in-out infinite}
+@keyframes evpulse{0%,100%{opacity:1}50%{opacity:.35}}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev{display:flex;gap:15px;align-items:stretch;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:15px 17px 15px 15px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--ec) 13%,var(--panel)) 0%,var(--panel) 60%);transition:transform .22s,border-color .22s,box-shadow .22s}
+.ev:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ec) 75%,transparent);box-shadow:0 18px 36px -16px color-mix(in srgb,var(--ec) 60%,transparent)}
+.ev-date{flex:0 0 58px;text-align:center;border-right:1px solid var(--line);padding-right:14px;display:flex;flex-direction:column;justify-content:center}
+.ev-date b{font-family:Unbounded,sans-serif;font-size:27px;line-height:1;color:var(--ec)}
+.ev-date span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.2em;color:var(--muted);margin-top:5px;text-transform:uppercase}
+.ev-body{min-width:0;flex:1}
+.ev-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev-type{font-size:9.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#0b0e17;background:var(--ec);padding:3.5px 9px;border-radius:999px}
+.ev-when{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent);letter-spacing:.05em}
+.ev-when.live{color:#2ecc71;font-weight:700}
+.ev h3{margin:8px 0 4px;font-size:16.5px;line-height:1.35;font-weight:800}
+.ev-range{color:var(--muted);font-size:13px;line-height:1.55}
+.ev-note{color:var(--faint);font-size:12.5px;margin-top:3px}
+.ev-arrow{align-self:center;color:var(--faint);font-size:17px;flex:none;transition:.2s}
+.ev:hover .ev-arrow{color:var(--accent);transform:translate(2px,-2px)}
+.ev-more{display:block;margin:22px auto 4px}
+.ev-empty{border:1px dashed var(--line);border-radius:18px;padding:34px 22px;text-align:center;color:var(--muted);line-height:1.7}
+.ev-credit{margin:20px 2px 0;color:var(--faint);font-size:12.5px;line-height:1.7}
+.ev-credit a{color:var(--muted);font-weight:700;text-decoration:none}
+.ev-credit a:hover{color:var(--accent);text-decoration:underline}
+@media (max-width:860px){
+  .ev-grid{grid-template-columns:1fr}
+  .events-livecount{text-align:left}
+  .ev-date{flex-basis:50px;padding-right:11px}
+  .ev-date b{font-size:23px}
+}
+
+
+/* events = its own page (hash route #events) */
+body:not(.page-events) #events{display:none}
+body.page-events .hero,body.page-events .marquee,body.page-events #dex,body.page-events .tray{display:none!important}
+.ev-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.events-wrap{padding-top:26px;padding-bottom:26px}
+.ev{text-align:left;font:inherit;width:100%}
+button.ev{min-height:0}
+
+/* month calendar */
+.cal-card{margin-top:20px;background:linear-gradient(170deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  border:1px solid var(--line);border-radius:26px;padding:20px 20px 14px}
+.cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cal-title{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(22px,3.4vw,34px);line-height:1.05}
+.cal-sub{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;color:var(--faint);margin-top:6px}
+.cal-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cal-jump{height:40px;border-radius:999px;font-size:13px;padding:0 12px}
+.cal-today{height:40px}
+.cal-nav .arrowbtn:disabled{opacity:.3;cursor:default}
+.cal-nav .arrowbtn:disabled:hover{border-color:var(--line);color:inherit}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cal-week{margin-bottom:7px}
+.cal-week span{text-align:center;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.24em;color:var(--faint);padding:2px 0}
+.cal-grid{animation:calIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes calIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cal-day{min-width:0;min-height:122px;border:1px solid var(--line);border-radius:15px;padding:8px;
+  background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:5px;cursor:pointer;transition:border-color .2s,background .2s}
+.cal-day:hover{border-color:rgba(255,203,5,.55);background:rgba(255,203,5,.04)}
+.cal-day.out{opacity:.36}
+.cal-day.today{border-color:rgba(255,203,5,.8);background:rgba(255,203,5,.06);box-shadow:0 0 0 1px rgba(255,203,5,.35),0 10px 26px -14px rgba(255,170,0,.55)}
+.cal-dnum{align-self:flex-start;background:none;border:0;padding:1px 5px;min-height:24px;border-radius:8px;
+  font-weight:800;font-size:14.5px;line-height:1.25;color:var(--ink)}
+.cal-day.today .cal-dnum{background:linear-gradient(92deg,#ffcb05,#ff8a00);color:#1a1200}
+.cal-day.weekend .cal-dnum{color:var(--muted)}
+.cal-day.today.weekend .cal-dnum{color:#1a1200}
+.cal-pill{display:flex;align-items:center;gap:6px;min-height:27px;max-width:100%;padding:4px 8px;border-radius:8px;
+  border:1px solid color-mix(in srgb,var(--ec) 42%,transparent);
+  background:color-mix(in srgb,var(--ec) 17%,rgba(10,13,22,.6));
+  color:var(--ink);font-size:11px;font-weight:650;line-height:1.25;text-align:left;transition:.18s}
+.cal-pill:hover{border-color:var(--ec);transform:translateY(-1px);background:color-mix(in srgb,var(--ec) 30%,rgba(10,13,22,.6))}
+.cal-pill i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--ec);box-shadow:0 0 8px var(--ec)}
+.cal-pill .cal-pt{flex:none;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--accent)}
+.cal-pill .cal-pn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cal-pill.live i{background:#2ecc71;box-shadow:0 0 9px #2ecc71;animation:evpulse 1.8s ease-in-out infinite}
+.cal-more{align-self:flex-start;background:none;border:0;min-height:22px;padding:1px 5px;border-radius:7px;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--muted);transition:.18s}
+.cal-more:hover{color:var(--accent)}
+.cal-hint{color:var(--faint);font-size:12.5px;line-height:1.65;margin:13px 2px 2px}
+.cal-hint b{color:var(--muted)}
+
+/* event / day pop-out sheet (same sheet as the cards) */
+.ev-sheet .d-name{font-size:clamp(27px,4.4vw,46px)}
+.ev-sheet .d-flavor::before{content:"✦ "}
+.ev-visual{position:relative;display:grid;place-items:center;min-height:440px;padding:10px 0}
+.ev-visual .rings{width:min(400px,84vw)}
+.ev-datecard{position:relative;width:min(296px,76vw);border-radius:26px;padding:30px 24px 26px;text-align:center;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--c) 42%,#141a2c) 0%,#10141f 72%);
+  border:1px solid color-mix(in srgb,var(--c) 65%,transparent);
+  box-shadow:0 40px 56px -16px rgba(0,0,0,.74),0 0 70px -20px var(--c);transform:rotate(-2deg)}
+.ev-datecard .wd{font-family:"JetBrains Mono",monospace;letter-spacing:.34em;font-size:12px;color:#dbe2f5}
+.ev-datecard .dn{font-family:Unbounded,sans-serif;font-weight:900;font-size:96px;line-height:1.04;color:#fff;
+  text-shadow:0 12px 36px rgba(0,0,0,.45)}
+.ev-datecard .my{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em}
+.ev-datecard .ev-type{display:inline-block;margin-top:16px;font-size:10.5px;padding:5px 12px}
+.ev-datecard .st{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;color:var(--accent)}
+.ev-datecard .st.live{color:#2ecc71;font-weight:700}
+.ev-sheet .d-actions a{text-decoration:none;display:inline-flex;align-items:center}
+.ev-daylist{display:grid;gap:11px;margin-top:6px}
+.ev-dayhead{padding:52px 0 4px;position:relative}
+.ev-dayhead::before{content:"";position:absolute;inset:-30px -30vw auto;height:340px;pointer-events:none;
+  background:radial-gradient(620px 380px at 22% 30%,rgba(255,170,0,.16),transparent 66%)}
+.ev-dayhead .d-name{font-size:clamp(30px,5vw,52px)}
+@media (max-width:860px){
+  .cal-card{padding:14px 10px 10px;border-radius:20px}
+  .cal-week,.cal-grid{gap:4px}
+  .cal-week span{font-size:9.5px;letter-spacing:.1em}
+  .cal-day{min-height:86px;padding:5px;border-radius:11px;gap:4px}
+  .cal-dnum{font-size:12.5px;min-height:21px;padding:1px 4px}
+  .cal-pill{min-height:23px;font-size:8.5px;letter-spacing:-.02em;padding:3px 4px;gap:0;border-radius:6px}
+  .cal-pill i{display:none}
+  .cal-pill .cal-pt{display:none}
+  .cal-more{font-size:9.5px;min-height:19px;padding:0 3px}
+  .ev-visual{min-height:0;padding:6px 0 2px}
+  .ev-datecard{width:min(252px,72vw);padding:22px 18px 20px}
+  .ev-datecard .dn{font-size:74px}
+  .ev-topbar{margin-bottom:22px}
+}
+
+/* ---------- events: image-first, easy to scan ---------- */
+.events-sub{font-size:17px;margin-top:10px}
+.events-livecount{font-family:Sora,sans-serif;font-size:15px;letter-spacing:0;color:var(--muted);line-height:1.4}
+.events-livecount b{font-family:Unbounded,sans-serif;font-size:34px;display:inline;color:#2ecc71}
+.ev-filters .chip{padding:10px 17px;font-size:14px}
+.ev-group{font-family:Sora,sans-serif;font-size:17px;font-weight:800;letter-spacing:.01em;color:var(--ink);margin:34px 2px 14px;text-transform:none}
+.ev-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+.ev{flex-direction:column;gap:0;padding:0;overflow:hidden;border-radius:20px}
+.ev-imgwrap{position:relative;display:block;aspect-ratio:16/8.4;overflow:hidden;background:#141a2c;flex:none}
+.ev-imgwrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ev:hover .ev-imgwrap img{transform:scale(1.045)}
+.ev-imgwrap::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(180deg,transparent,rgba(5,7,12,.55));pointer-events:none}
+.ev-status{position:absolute;z-index:2;left:11px;bottom:11px;font-size:11.5px;font-weight:800;letter-spacing:.05em;
+  color:#fff;background:rgba(8,10,16,.72);backdrop-filter:blur(6px);padding:5px 11px;border-radius:999px}
+.ev-status.live{color:#0b2013;background:#2ecc71}
+.ev-body{padding:14px 16px 16px}
+.ev h3{font-size:18px;line-height:1.3;margin:9px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev-whenline{display:block;color:var(--muted);font-size:14.5px;font-weight:600}
+.ev-note{display:block;color:var(--accent);font-size:13.5px;font-weight:700;margin-top:5px}
+.ev-daylist{grid-template-columns:1fr 1fr;gap:14px}
+.ev-daylist .ev{flex-direction:row}
+.ev-daylist .ev-imgwrap{flex:0 0 40%;aspect-ratio:auto;min-height:118px}
+.ev-daylist .ev-status{display:none}
+.ev-daylist .ev h3{font-size:16.5px}
+.cal-day{min-height:138px}
+.cal-dnum{font-size:16px}
+.cal-pill{min-height:36px;font-size:12.5px;padding:3px 8px 3px 3px;gap:7px;border-radius:9px}
+.cal-pill img{flex:none;width:38px;height:27px;object-fit:cover;border-radius:6px;display:block}
+.cal-pill i{display:none}
+.cal-more{font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap}
+.ev-pop{padding-top:34px}
+.ev-hero{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.ev-hero img{width:100%;aspect-ratio:16/7.6;object-fit:cover;display:block}
+.ev-hero .ev-status{left:14px;bottom:14px;font-size:13px;padding:7px 14px}
+.ev-pop .d-name{margin-top:22px}
+.ev-pop .facts{grid-template-columns:repeat(3,1fr);max-width:640px}
+.ev-pop .fact b{font-size:20px}
+.ev-pop .fact span{font-size:11px}
+@media (max-width:1080px){.ev-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .ev-daylist{grid-template-columns:1fr}
+  .cal-day{min-height:98px}
+  .cal-pill{min-height:27px;padding:0;border-radius:7px}
+  .cal-pill img{width:100%;height:27px;border-radius:6px}
+  .cal-pill .cal-pn{display:none}
+  .ev-pop{padding-top:52px}
+  .ev-hero img{aspect-ratio:16/9.5}
+  .ev-pop .facts{grid-template-columns:repeat(3,1fr);gap:8px}
+  .ev-pop .fact{padding:12px 11px}
+  .ev-pop .fact b{font-size:15.5px}
+  .ev-pop .fact span{font-size:10px;letter-spacing:.06em;line-height:1.55;display:block;margin-top:3px}
+  .cal-more{font-size:10.5px}
+}
+@media (max-width:640px){
+  .ev-grid{grid-template-columns:1fr}
+  .ev-grid .ev{flex-direction:row}
+  .ev-grid .ev-imgwrap{flex:0 0 38%;aspect-ratio:auto;min-height:124px}
+  .ev-grid .ev-status{left:8px;bottom:8px;font-size:10.5px;padding:4px 8px}
+  .ev-grid .ev-body{padding:12px 14px 13px}
+  .ev-grid .ev h3{font-size:16.5px}
+  .ev-daylist .ev-imgwrap{flex-basis:36%;min-height:108px}
+}
+
 footer{border-top:1px solid var(--line);padding:34px 22px 54px;text-align:center;color:var(--faint);font-size:13px;line-height:1.8}
 footer b{color:var(--muted)}
 
 /* compare sheet */
 .vs-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;padding-top:56px}
 .vs-side{text-align:center}
-.vs-side img{width:min(240px,38vw);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5))}
+.vs-foil{width:min(238px,38vw);margin:0 auto;box-shadow:0 28px 40px -12px rgba(0,0,0,.7)}
 .vs-side h3{font-family:Unbounded,sans-serif;font-size:clamp(19px,3.4vw,30px);margin:8px 0 10px}
 .vs-mid{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(24px,4vw,42px);color:var(--accent);padding-top:110px;text-shadow:0 0 34px rgba(255,170,0,.5)}
 .vs-rows{margin-top:30px}
@@ -292,16 +524,18 @@ footer b{color:var(--muted)}
   .pillbtn{padding:7px 13px;font-size:12.5px;white-space:nowrap}
   .hero{min-height:0;padding-top:18px}
   .hero-grid{grid-template-columns:1fr;padding-top:14px}
-  .stage{min-height:430px;order:-1;margin-top:2px;padding-bottom:84px}
-  .stage img{width:min(330px,78vw)}
+  .stage{min-height:516px;order:-1;margin-top:2px;padding-bottom:150px}
+  .stage-foil{width:min(250px,72vw)}
   .d-hero{grid-template-columns:1fr;padding-top:66px}
-  .d-art{min-height:300px}
-  .d-art img{width:min(300px,76vw)}
+  .d-art{min-height:0;padding:8px 0 4px}
+  .d-foil{width:min(288px,76vw)}
   .d-cols{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
   .card{padding:14px 14px 13px}
-  .card img{width:112px;height:112px}
+  .grid-foil{width:min(100%,152px)}
   .card h3{font-size:17px}
+  .card .dexno{font-size:10.5px;letter-spacing:.12em;padding-right:40px}
+  .card .cardno{font-size:10px;letter-spacing:.08em}
   .go-mini{display:none}
   .vs-mid{padding-top:64px}
   .vs-row{grid-template-columns:1fr 84px 1fr;gap:8px}
@@ -315,34 +549,55 @@ footer b{color:var(--muted)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- on-theme cursor: Poké Ball → Great Ball → Master Ball ---------- */
+@media (hover:hover) and (pointer:fine){
+  :root{
+    --cursor-ball:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><defs><clipPath id='c'><circle cx='17' cy='17' r='13'/></clipPath></defs><g clip-path='url(%23c)'><rect x='3' y='3' width='28' height='14' fill='%23ee1515'/><rect x='3' y='17' width='28' height='14' fill='%23f8fafc'/><rect x='3' y='15.7' width='28' height='2.6' fill='%23111827'/><ellipse cx='11' cy='9.5' rx='5' ry='2.6' fill='white' opacity='.5' transform='rotate(-28 11 9.5)'/></g><circle cx='17' cy='17' r='13.9' fill='none' stroke='white' stroke-opacity='.32' stroke-width='1'/><circle cx='17' cy='17' r='13' fill='none' stroke='%23111827' stroke-width='2'/><circle cx='17' cy='17' r='4.6' fill='white' stroke='%23111827' stroke-width='2'/><circle cx='17' cy='17' r='1.9' fill='%23e5e7eb' stroke='%239ca3af' stroke-width='.7'/></svg>") 17 17,auto;
+    --cursor-ball-hover:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'><defs><clipPath id='c'><circle cx='19' cy='19' r='13'/></clipPath></defs><circle cx='19' cy='19' r='16.6' fill='none' stroke='%23ffcb05' stroke-width='1.7' stroke-dasharray='3.5 4.5' opacity='.95'/><g clip-path='url(%23c)'><rect x='5' y='5' width='28' height='14' fill='%232563eb'/><path d='M6.5 16 L12.5 6 L15.5 16 Z' fill='%23ee1515'/><path d='M31.5 16 L25.5 6 L22.5 16 Z' fill='%23ee1515'/><rect x='5' y='19' width='28' height='14' fill='%23f8fafc'/><rect x='5' y='17.7' width='28' height='2.6' fill='%23111827'/><ellipse cx='13' cy='11.5' rx='4.6' ry='2.4' fill='white' opacity='.45' transform='rotate(-28 13 11.5)'/></g><circle cx='19' cy='19' r='13.9' fill='none' stroke='white' stroke-opacity='.32' stroke-width='1'/><circle cx='19' cy='19' r='13' fill='none' stroke='%23111827' stroke-width='2'/><circle cx='19' cy='19' r='4.6' fill='%23ffcb05' stroke='%23111827' stroke-width='2'/><circle cx='19' cy='19' r='1.9' fill='white'/><path d='M33 0 L34 3 L37 4 L34 5 L33 8 L32 5 L29 4 L32 3 Z' fill='%23ffcb05'/></svg>") 19 19,pointer;
+    --cursor-ball-active:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'><defs><clipPath id='c'><circle cx='19' cy='19' r='13'/></clipPath></defs><circle cx='19' cy='19' r='16.6' fill='none' stroke='%23f0a6ff' stroke-width='2' opacity='.9'/><g clip-path='url(%23c)'><rect x='5' y='5' width='28' height='14' fill='%236d28d9'/><circle cx='10.5' cy='10.5' r='3.4' fill='%23ec4899'/><circle cx='27.5' cy='10.5' r='3.4' fill='%23ec4899'/><path d='M14 15 L16.2 9.8 L19 13.4 L21.8 9.8 L24 15' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/><rect x='5' y='19' width='28' height='14' fill='%23f8fafc'/><rect x='5' y='17.7' width='28' height='2.6' fill='%23111827'/></g><circle cx='19' cy='19' r='13.9' fill='none' stroke='white' stroke-opacity='.32' stroke-width='1'/><circle cx='19' cy='19' r='13' fill='none' stroke='%23111827' stroke-width='2'/><circle cx='19' cy='19' r='5.4' fill='white' stroke='%23111827' stroke-width='2'/><circle cx='19' cy='19' r='2.6' fill='%23ffcb05'/></svg>") 19 19,pointer;
+  }
+  body{cursor:var(--cursor-ball)}
+  a,button,select,label,.card,.stage-foil,[role="button"]{cursor:var(--cursor-ball-hover)}
+  input[type="search"],input[type="text"],textarea{cursor:text}
+  body:active,body:active *:not(input):not(textarea):not(select){cursor:var(--cursor-ball-active)}
+}
+.cursor-spark{position:fixed;z-index:200;pointer-events:none;display:block;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.cursor-ring{position:fixed;z-index:200;pointer-events:none;width:36px;height:36px;margin:-18px 0 0 -18px;
+  border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 18px rgba(255,203,5,.65),inset 0 0 12px rgba(255,203,5,.35)}
 </style>
 </head>
 <body>
 <div class="bgfx"></div>
+<script>if(location.hash==="#events")document.body.classList.add("page-events");</script>
 
 <header class="hero">
   <div class="topbar">
     <div class="brand"><span class="ball"></span> KANTO&nbsp;DEX&nbsp;//&nbsp;GEN&nbsp;I</div>
     <nav class="top-links">
       <button class="pillbtn" data-jump="dex">Browse all 151</button>
+      <button class="pillbtn" data-jump="art">✦ Art rares</button>
       <button class="pillbtn" id="randomBtn">🎲 Random</button>
       <button class="pillbtn" data-jump="legendary">Legendaries</button>
+      <button class="pillbtn" data-jump="events">📅 GO events</button>
     </nav>
   </div>
 
   <div class="hero-grid">
     <div>
-      <p class="kicker">POKÉMON GO FIELD GUIDE</p>
+      <p class="kicker">POKÉMON GO FIELD GUIDE · SCARLET &amp; VIOLET—151 TCG</p>
       <h1><span class="num">151</span><span class="thin">THE ORIGINALS</span></h1>
-      <p class="hero-sub">Every Kanto Pokémon, dressed for battle. Max CP, GO stats, movesets,
-      weaknesses, evolution candy and <b>copy-ready search strings</b> — the whole first
-      generation in one fast, beautiful dex.</p>
+      <p class="hero-sub">Every Kanto Pokémon as its <b>Scarlet &amp; Violet—151 trading card</b> — plus all
+      <b>23 Illustration &amp; Special Illustration Rares</b>. Max CP, GO stats, movesets, weaknesses,
+      evolution candy and <b>copy-ready search strings</b> underneath.</p>
       <div class="hero-cta">
         <button class="btn-primary" data-jump="dex">Open the Pokédex ↓</button>
         <button class="btn-ghost" id="heroFeaturedBtn">View featured</button>
       </div>
       <div class="hero-stats">
         <div class="hstat"><b>151</b><span>POKÉMON</span></div>
+        <div class="hstat"><b id="statArt">23</b><span>ART RARES</span></div>
         <div class="hstat"><b id="statTypes">—</b><span>TYPES</span></div>
         <div class="hstat"><b id="statCp">—</b><span>TOP CP · LV50</span></div>
         <div class="hstat"><b id="statMega">—</b><span>MEGA FORMS</span></div>
@@ -352,11 +607,11 @@ footer b{color:var(--muted)}
     <div class="stage" id="stage">
       <div class="stage-glow"></div>
       <div class="rings"><i></i><i></i><i></i></div>
-      <img id="stageImg" alt="">
+      <div class="stage-float" id="stageFloat"><div class="foil stage-foil" id="stageFoil"><img id="stageImg" src="https://assets.tcgdex.net/en/sv/sv03.5/199/high.webp" srcset="https://assets.tcgdex.net/en/sv/sv03.5/199/low.webp 245w, https://assets.tcgdex.net/en/sv/sv03.5/199/high.webp 600w" sizes="(max-width:860px) 72vw, 312px" alt="Charizard ex — Scarlet &amp; Violet 151 Special illustration rare TCG card 199/165" width="600" height="825" fetchpriority="high"></div></div>
       <div class="stage-card">
-        <div class="stage-dex" id="stageDex"></div>
-        <div class="stage-name" id="stageName"></div>
-        <div class="stage-types" id="stageTypes"></div>
+        <div class="stage-dex" id="stageDex">✦ MEW 199/165 · SPECIAL ILLUSTRATION RARE</div>
+        <div class="stage-name" id="stageName">Charizard</div>
+        <div class="stage-types" id="stageTypes"><span class="type" style="--tc:#EE8130">fire</span><span class="type" style="--tc:#A98FF3">flying</span></div>
         <div class="stage-nav">
           <button class="arrowbtn" id="stagePrev" aria-label="Previous featured">‹</button>
           <span id="stageDots" style="display:flex"></span>
@@ -369,12 +624,50 @@ footer b{color:var(--muted)}
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
+
+<section class="events-wrap" id="events" aria-label="Pokémon GO events calendar">
+  <div class="ev-topbar">
+    <button class="pillbtn" id="evBack">← Pokédex</button>
+    <div class="brand"><span class="ball"></span> GO&nbsp;EVENTS&nbsp;//&nbsp;CALENDAR</div>
+  </div>
+  <div class="events-head">
+    <div>
+      <p class="kicker">POKÉMON GO · WHAT'S ON</p>
+      <h2>Events <span class="num">calendar</span></h2>
+      <p class="events-sub">Tap a day, or tap an event. All times local.</p>
+    </div>
+    <div class="events-livecount"><b id="evLiveCount">—</b>live now · <span id="evUpcomingCount">—</span> coming up</div>
+  </div>
+  <div class="ev-filters" id="evFilters" role="group" aria-label="Filter events"></div>
+  <div class="cal-card">
+    <div class="cal-toolbar">
+      <div>
+        <div class="cal-title" id="calTitle">—</div>
+        <div class="cal-sub" id="calSub"></div>
+      </div>
+      <div class="cal-nav">
+        <button class="arrowbtn" id="calPrev" aria-label="Previous month">‹</button>
+        <select class="cal-jump" id="calJump" aria-label="Jump to month"></select>
+        <button class="pillbtn cal-today" id="calToday">Today</button>
+        <button class="arrowbtn" id="calNext" aria-label="Next month">›</button>
+      </div>
+    </div>
+    <div class="cal-week" aria-hidden="true"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <p class="cal-hint"><b>Tap a day</b> to see everything on.</p>
+  </div>
+  <div id="evList"></div>
+  <button class="btn-ghost ev-more" id="evMore" hidden>Show all events ↓</button>
+  <p class="ev-credit">Data &amp; event art: <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck.com</a>
+  via <a href="https://github.com/bigfoott/ScrapedDuck" target="_blank" rel="noopener">ScrapedDuck</a> · Updated 26 Dec 2026</p>
+</section>
+
 <main class="wrap" id="dex">
   <div class="controls">
     <div class="searchrow">
       <label class="searchbox">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="search" type="search" placeholder="Search name, type, move…  e.g. gengar, dragon, frenzy plant" autocomplete="off">
+        <input id="search" type="search" placeholder="Search name, type, move, illustrator…  e.g. gengar, art rare, miki kudo" autocomplete="off">
         <kbd>/</kbd>
       </label>
       <select id="sort" aria-label="Sort Pokémon">
@@ -388,7 +681,7 @@ footer b{color:var(--muted)}
         <option value="height">Tallest</option>
         <option value="weight">Heaviest</option>
       </select>
-      <button class="toggle" id="shinyToggle" aria-pressed="false">✨ Shiny dex</button>
+      <button class="toggle" id="holoToggle" aria-pressed="false" title="Add a holographic foil sheen to every card">✨ Holo foil</button>
     </div>
     <div class="chips" id="typeChips"></div>
     <div class="chips" id="specialChips"></div>
@@ -403,7 +696,7 @@ footer b{color:var(--muted)}
 
 <footer>
   <b>151 Pokédex</b> — built for the hunt.<br>
-  Data: PokéAPI + Pokémon GO game master (via pokemon-go-api) · Max CP shown for 100% IVs · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. Fan project, not affiliated.
+  Card images: Scarlet &amp; Violet—151 (MEW) via TCGdex, including all 23 Illustration &amp; Special Illustration Rares (166–181, 198–204) · Data: PokéAPI + Pokémon GO game master (via pokemon-go-api) · Max CP shown for 100% IVs · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. GO event data: LeekDuck.com via ScrapedDuck. Fan project, not affiliated.
 </footer>
 
 <div class="tray" id="tray"></div>
@@ -449,54 +742,185 @@ fairy:{fire:.5,fighting:2,poison:.5,dragon:2,dark:2,steel:.5}};
 const GO_MULT={2:1.6,1:1,0.5:0.625,0:0.390625};
 const byId={}; DEX.forEach(p=>byId[p.id]=p);
 const pad=n=>String(n).padStart(3,"0");
-const art=(p,shiny)=>"assets/"+pad(p.id)+(shiny?"s":"n")+".webp";
+const cardArt=(no,size)=>"https://assets.tcgdex.net/en/sv/sv03.5/"+pad(no)+"/"+(size||"high")+".webp"; /* Scarlet & Violet—151 (sv03.5) via TCGdex CDN; remote so this single file works anywhere (e.g. GitHub Pages) with no assets folder */
+const cardArtSet=no=>cardArt(no,"low")+" 245w, "+cardArt(no)+" 600w";
+const art=(p,size)=>cardArt(p.id,size); /* base-set card number = dex number */
+const artSet=p=>cardArtSet(p.id);
+/* Every art rare in the set (verified against TCGdex): 16 Illustration Rares 166–181 + 7 Special Illustration Rares 198–204.
+   dex:null = Trainer card (no GO entry); base = its ordinary print number. */
+const ART_RARES=[
+ {no:166,dex:1,name:"Bulbasaur",rarity:"Illustration rare",illus:"Yoriyuki Ikegami"},
+ {no:167,dex:2,name:"Ivysaur",rarity:"Illustration rare",illus:"Yoriyuki Ikegami"},
+ {no:168,dex:4,name:"Charmander",rarity:"Illustration rare",illus:"miki kudo"},
+ {no:169,dex:5,name:"Charmeleon",rarity:"Illustration rare",illus:"miki kudo"},
+ {no:170,dex:7,name:"Squirtle",rarity:"Illustration rare",illus:"Mitsuhiro Arita"},
+ {no:171,dex:8,name:"Wartortle",rarity:"Illustration rare",illus:"Mitsuhiro Arita"},
+ {no:172,dex:10,name:"Caterpie",rarity:"Illustration rare",illus:"Teeziro"},
+ {no:173,dex:25,name:"Pikachu",rarity:"Illustration rare",illus:"Hiroyuki Yamamoto"},
+ {no:174,dex:34,name:"Nidoking",rarity:"Illustration rare",illus:"Misaki Hashimoto"},
+ {no:175,dex:54,name:"Psyduck",rarity:"Illustration rare",illus:"Whisker"},
+ {no:176,dex:61,name:"Poliwhirl",rarity:"Illustration rare",illus:"Gemi"},
+ {no:177,dex:67,name:"Machoke",rarity:"Illustration rare",illus:"Tetsu Kayama"},
+ {no:178,dex:114,name:"Tangela",rarity:"Illustration rare",illus:"Oswaldo KATO"},
+ {no:179,dex:122,name:"Mr. Mime",rarity:"Illustration rare",illus:"OKACHEKE"},
+ {no:180,dex:138,name:"Omanyte",rarity:"Illustration rare",illus:"Yano Keiji"},
+ {no:181,dex:148,name:"Dragonair",rarity:"Illustration rare",illus:"rika"},
+ {no:198,dex:3,name:"Venusaur ex",rarity:"Special illustration rare",illus:"Yoriyuki Ikegami"},
+ {no:199,dex:6,name:"Charizard ex",rarity:"Special illustration rare",illus:"miki kudo"},
+ {no:200,dex:9,name:"Blastoise ex",rarity:"Special illustration rare",illus:"Mitsuhiro Arita"},
+ {no:201,dex:65,name:"Alakazam ex",rarity:"Special illustration rare",illus:"Shinya Komatsu"},
+ {no:202,dex:145,name:"Zapdos ex",rarity:"Special illustration rare",illus:"Shiburingaru"},
+ {no:203,dex:null,name:"Erika's Invitation",rarity:"Special illustration rare",illus:"Cona Nitanda",base:160,color:"#7AC74C"},
+ {no:204,dex:null,name:"Giovanni's Charisma",rarity:"Special illustration rare",illus:"Hideki Ishikawa",base:161,color:"#705746"}];
+const artByDex={}; ART_RARES.forEach(a=>{if(a.dex)(artByDex[a.dex]=artByDex[a.dex]||[]).push(a);});
+const shortRarity=r=>r.startsWith("Special")?"SIR":"IR";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const typePill=t=>'<span class="type" style="--tc:'+TYPE_COLORS[t]+'">'+t+'</span>';
 const bst=p=>p.stats.reduce((a,b)=>a+b,0);
 
-let state={q:"",type:null,special:null,sort:"dex",shiny:false,compare:[],current:null,detailShiny:false,moveTab:"fast"};
+let state={q:"",type:null,special:null,sort:"dex",holo:false,compare:[],current:null,cardNo:null,moveTab:"fast"};
 
-/* ---------- hero featured ---------- */
-const FEATURED=[6,94,25,149,150,130,3,143,133,151];
-let featIdx=0,featTimer=null;
+/* pointer tilt + glare on the big cards */
+function attachTilt(el){
+  if(!el||window.matchMedia("(prefers-reduced-motion: reduce)").matches
+     ||window.matchMedia("(hover: none)").matches)return;
+  el.addEventListener("pointermove",e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.setProperty("--mx",(x*100)+"%");
+    el.style.setProperty("--my",(y*100)+"%");
+    el.style.setProperty("--ry",((x-.5)*14)+"deg");
+    el.style.setProperty("--rx",((.5-y)*12)+"deg");
+  });
+  el.addEventListener("pointerleave",()=>{
+    el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg");
+    el.style.setProperty("--mx","50%");el.style.setProperty("--my","50%");
+  });
+}
+function setHolo(v){
+  state.holo=v;
+  document.body.classList.toggle("holo",v);
+  const t=document.getElementById("holoToggle");
+  t.classList.toggle("on",v);t.setAttribute("aria-pressed",v);
+  const d=document.getElementById("dHolo");
+  if(d)d.classList.toggle("on",v);
+  const rt=document.getElementById("resultTitle");
+  rt.textContent=rt.textContent.replace(/ · holo$/,"")+(v?" · holo":"");
+}
+
+/* ---------- hero featured ----------
+   Image, name, type, card number, glow and dots only ever change together,
+   in one synchronous swap, and only once the next card image has fully
+   loaded and decoded. Until then the current card stays on stage with its
+   own caption, so a slow CDN can delay the rotation but never desync it. */
+const FEATURED=[{id:6,card:199},{id:25,card:173},{id:3,card:198},{id:9,card:200},{id:148,card:181},
+ {id:65,card:201},{id:145,card:202},{id:4,card:168},{id:54,card:175},{id:94,card:94}]; /* art rares up front, Gengar base print to close */
+const FEAT_SIZES="(max-width:860px) 72vw, 312px";
+let featIdx=0;      /* index actually on stage (image + caption) */
+let featTarget=0;   /* index most recently requested (prev/next step from here) */
+let featTimer=null,featToken=0,featHover=false,featFocus=false;
 const stageImg=document.getElementById("stageImg");
-function showFeatured(i,animate){
-  featIdx=(i+FEATURED.length)%FEATURED.length;
-  const p=byId[FEATURED[featIdx]];
-  document.documentElement.style.setProperty("--glow",TYPE_COLORS[p.types[0]]);
-  const apply=()=>{
-    stageImg.src=art(p,false); stageImg.alt=p.name+" artwork";
-    document.getElementById("stageDex").textContent="№ "+pad(p.id)+" · "+p.genus.toUpperCase();
-    document.getElementById("stageName").textContent=p.name;
-    document.getElementById("stageTypes").innerHTML=p.types.map(typePill).join("");
-    document.querySelectorAll("#stageDots .dot").forEach((d,j)=>d.classList.toggle("on",j===featIdx));
-    stageImg.classList.remove("swap");
-  };
-  if(animate){stageImg.classList.add("swap");setTimeout(apply,240);}else apply();
+const stageFloat=document.getElementById("stageFloat");
+const featCache={}; /* card number -> Promise<Image> fully loaded + decoded */
+/* Preload with the exact srcset/sizes the stage uses, so the browser picks
+   (and caches) the same file the stage will paint — no second download. */
+function preloadFeatured(i,priority){
+  const f=FEATURED[(i%FEATURED.length+FEATURED.length)%FEATURED.length];
+  if(featCache[f.card])return featCache[f.card];
+  const img=new Image();
+  if(priority&&"fetchPriority" in img)img.fetchPriority=priority;
+  img.sizes=FEAT_SIZES;img.srcset=cardArtSet(f.card);img.src=cardArt(f.card);
+  const loaded=new Promise((resolve,reject)=>{
+    img.onload=()=>resolve(img);
+    img.onerror=()=>{
+      if(img.dataset.fallback){reject(new Error("card "+f.card+" failed to load"));return;}
+      img.dataset.fallback="1";img.removeAttribute("srcset");img.src=cardArt(f.card,"low");
+    };
+  }).then(im=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>im));
+  featCache[f.card]=loaded;
+  loaded.catch(()=>{delete featCache[f.card];}); /* a failure may succeed on a later pass */
+  return loaded;
 }
-document.getElementById("stageDots").innerHTML=FEATURED.map((id,i)=>
-  '<button class="dot" data-i="'+i+'" aria-label="Featured '+byId[id].name+'"><i></i></button>').join("");
-document.querySelectorAll("#stageDots .dot").forEach(d=>d.onclick=()=>{showFeatured(+d.dataset.i,true);restartFeat();});
-document.getElementById("stagePrev").onclick=()=>{showFeatured(featIdx-1,true);restartFeat();};
-document.getElementById("stageNext").onclick=()=>{showFeatured(featIdx+1,true);restartFeat();};
-stageImg.style.cursor="pointer";
-stageImg.onclick=()=>openDetail(FEATURED[featIdx]);
-document.getElementById("heroFeaturedBtn").onclick=()=>openDetail(FEATURED[featIdx]);
-function restartFeat(){
-  clearInterval(featTimer);
+function scheduleFeat(delay){
+  clearTimeout(featTimer);
+  if(featHover||featFocus||document.hidden)return;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  featTimer=setInterval(()=>showFeatured(featIdx+1,true),4200);
+  featTimer=setTimeout(()=>showFeatured(featTarget+1,true),delay||4200);
 }
-document.getElementById("stage").addEventListener("mouseenter",()=>clearInterval(featTimer));
-document.getElementById("stage").addEventListener("mouseleave",restartFeat);
-showFeatured(0,false);restartFeat();
+function showFeatured(i,animate){
+  const idx=(i%FEATURED.length+FEATURED.length)%FEATURED.length;
+  featTarget=idx;
+  const token=++featToken; /* stale loads (rapid clicks, timer vs tap) are dropped */
+  clearTimeout(featTimer);
+  const f=FEATURED[idx],p=byId[f.id];
+  const print=ART_RARES.find(a=>a.no===f.card);
+  preloadFeatured(idx,"high").then(img=>{
+    if(token!==featToken)return;
+    const swap=()=>{
+      if(token!==featToken)return;
+      featIdx=idx;
+      /* one atomic swap: glow, image, number, name, types, dots */
+      document.documentElement.style.setProperty("--glow",TYPE_COLORS[p.types[0]]);
+      stageImg.removeAttribute("srcset");
+      stageImg.src=img.currentSrc||img.src; /* the exact decoded file, paints this frame */
+      stageImg.alt=(print?print.name:p.name)+" — Scarlet & Violet 151 "+(print?print.rarity+" ":"")+"TCG card "+pad(f.card)+"/165";
+      document.getElementById("stageDex").textContent=print
+        ?"✦ MEW "+pad(f.card)+"/165 · "+print.rarity.toUpperCase()
+        :"№ "+pad(p.id)+" · "+p.genus.toUpperCase();
+      document.getElementById("stageName").textContent=p.name;
+      document.getElementById("stageTypes").innerHTML=p.types.map(typePill).join("");
+      document.querySelectorAll("#stageDots .dot").forEach((d,j)=>d.classList.toggle("on",j===idx));
+      stageFloat.classList.remove("swap");
+      preloadFeatured(idx+1,"high"); /* next card ready before its turn */
+      preloadFeatured(idx+2);
+      scheduleFeat();
+    };
+    if(animate&&stageImg.getAttribute("src")&&idx!==featIdx){
+      stageFloat.classList.add("swap");setTimeout(swap,240);
+    }else swap();
+  }).catch(()=>{
+    if(token!==featToken)return;
+    /* load failed: keep the current card with its own caption, move on shortly */
+    stageFloat.classList.remove("swap");
+    scheduleFeat(1600);
+  });
+}
+document.getElementById("stageDots").innerHTML=FEATURED.map((f,i)=>
+  '<button class="dot'+(i===0?" on":"")+'" data-i="'+i+'" aria-label="Featured '+byId[f.id].name+'"><i></i></button>').join("");
+document.querySelectorAll("#stageDots .dot").forEach(d=>d.onclick=()=>showFeatured(+d.dataset.i,true));
+document.getElementById("stagePrev").onclick=()=>showFeatured(featTarget-1,true);
+document.getElementById("stageNext").onclick=()=>showFeatured(featTarget+1,true);
+document.getElementById("stageFoil").onclick=()=>openDetail(FEATURED[featIdx].id,FEATURED[featIdx].card);
+attachTilt(document.getElementById("stageFoil"));
+document.getElementById("heroFeaturedBtn").onclick=()=>openDetail(FEATURED[featIdx].id,FEATURED[featIdx].card);
+const stageEl=document.getElementById("stage");
+stageEl.addEventListener("mouseenter",()=>{
+  if(!window.matchMedia("(hover: hover)").matches)return; /* a tap is not a hover */
+  featHover=true;clearTimeout(featTimer);
+});
+stageEl.addEventListener("mouseleave",()=>{featHover=false;scheduleFeat();});
+stageEl.addEventListener("focusin",()=>{featFocus=true;clearTimeout(featTimer);});
+stageEl.addEventListener("focusout",e=>{
+  if(stageEl.contains(e.relatedTarget))return;
+  featFocus=false;scheduleFeat();
+});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)clearTimeout(featTimer);else scheduleFeat();
+});
+showFeatured(0,false);
+/* warm the rest of the rotation at low priority once the page is idle */
+(window.requestIdleCallback||function(cb){setTimeout(cb,1800);})(()=>{
+  FEATURED.forEach((f,i)=>preloadFeatured(i,"low"));
+});
 
 /* hero stats + marquee */
 const allTypes=[...new Set(DEX.flatMap(p=>p.types))];
 document.getElementById("statTypes").textContent=allTypes.length;
 document.getElementById("statCp").textContent=Math.max(...DEX.map(p=>p.go.cp50)).toLocaleString();
 document.getElementById("statMega").textContent=DEX.reduce((a,p)=>a+p.go.mega.length,0);
-const marqueeItems=DEX.map(p=>"<span><b>№"+pad(p.id)+"</b> "+esc(p.name.toUpperCase())+"</span>").join("");
+document.getElementById("statArt").textContent=ART_RARES.length;
+const marqueeItems=DEX.map(p=>"<span><b>№"+pad(p.id)+"</b> "+esc(p.name.toUpperCase())+"</span>").join("")
+  +ART_RARES.map(a=>"<span><b>✦ MEW "+pad(a.no)+"</b> "+esc(a.name.toUpperCase())+" "+shortRarity(a.rarity)+"</span>").join("");
 document.getElementById("marquee").innerHTML=marqueeItems+marqueeItems;
 
 /* ---------- filters ---------- */
@@ -512,6 +936,7 @@ typeChips.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
 });
 const SPECIALS=[
  {key:null,label:"Everyone"},
+ {key:"art",label:"✦ Art rares · 23"},
  {key:"legendary",label:"★ Legendary & Mythical"},
  {key:"mega",label:"Mega Evolution"},
  {key:"gmax",label:"Gigantamax"},
@@ -531,15 +956,12 @@ const searchEl=document.getElementById("search");
 let searchDeb=null;
 searchEl.addEventListener("input",()=>{clearTimeout(searchDeb);searchDeb=setTimeout(()=>{state.q=searchEl.value.trim().toLowerCase();render();},110);});
 document.getElementById("sort").onchange=e=>{state.sort=e.target.value;render();};
-const shinyToggle=document.getElementById("shinyToggle");
-shinyToggle.onclick=()=>{
-  state.shiny=!state.shiny;
-  shinyToggle.classList.toggle("on",state.shiny);
-  shinyToggle.setAttribute("aria-pressed",state.shiny);
-  render();
-};
+document.getElementById("holoToggle").onclick=()=>setHolo(!state.holo);
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.jump==="events"){location.hash="events";return;}
   if(b.dataset.jump==="legendary")setSpecial("legendary");
+  else if(b.dataset.jump==="art")setSpecial("art");
+  else if(b.dataset.jump==="dex")setSpecial(null);
   document.getElementById("dex").scrollIntoView({behavior:"smooth"});
 });
 function randomMon(){openDetail(1+Math.floor(Math.random()*151));}
@@ -559,11 +981,14 @@ function matches(p){
   if(state.special==="final" && !isFinal(p))return false;
   if(state.special==="starter" && ![1,2,3,4,5,6,7,8,9,25,26].includes(p.id))return false;
   if(state.special==="eevee" && ![133,134,135,136].includes(p.id))return false;
+  if(state.special==="art" && !artByDex[p.id])return false;
   if(state.q){
     const q=state.q.replace(/^#/,"");
     const hay=[p.name,p.slug,String(p.id),pad(p.id),p.genus,p.types.join(" "),
       p.go.quick.concat(p.go.charged).map(m=>m.name).join(" "),
-      p.abilities.map(a=>a.name).join(" ")].join(" ").toLowerCase();
+      p.abilities.map(a=>a.name).join(" "),
+      (artByDex[p.id]||[]).map(a=>"art rare illustration "+shortRarity(a.rarity)+" "+a.rarity+" "+a.name+" "+a.illus+" "+a.no+" "+pad(a.no)).join(" ")
+      ].join(" ").toLowerCase();
     if(!q.split(/\s+/).every(w=>hay.includes(w)))return false;
   }
   return true;
@@ -577,12 +1002,70 @@ const SORTERS={
 /* ---------- grid ---------- */
 const grid=document.getElementById("grid");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"60px"});
+function artMatches(a){
+  const p=a.dex?byId[a.dex]:null;
+  if(state.type && !(p&&p.types.includes(state.type)))return false;
+  if(state.q){
+    const q=state.q.replace(/^#/,"");
+    const hay=[a.name,a.rarity,shortRarity(a.rarity),"art rare illustration",a.illus,String(a.no),pad(a.no),
+      p?p.name+" "+pad(p.id)+" "+p.types.join(" ")+" "+p.go.quick.concat(p.go.charged).map(m=>m.name).join(" "):"trainer supporter"
+      ].join(" ").toLowerCase();
+    if(!q.split(/\s+/).every(w=>hay.includes(w)))return false;
+  }
+  return true;
+}
+function renderArtGrid(){
+  let list=ART_RARES.filter(artMatches);
+  if(state.sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(state.sort!=="dex")list.sort((a,b)=>{
+    const pa=a.dex?byId[a.dex]:null,pb=b.dex?byId[b.dex]:null;
+    if(!pa&&!pb)return a.no-b.no; if(!pa)return 1; if(!pb)return -1;
+    return SORTERS[state.sort](pa,pb);});
+  else list.sort((a,b)=>a.no-b.no);
+  document.getElementById("resultTitle").textContent=(state.q?('“'+state.q+'”'):"Art rares")+(state.holo?" · holo":"");
+  document.getElementById("resultCount").textContent=list.length+" / "+ART_RARES.length+" CARDS · 16 IR + 7 SIR";
+  if(!list.length){
+    grid.innerHTML='<div class="empty"><b>No art rares found</b>Try a name or an illustrator — like “miki kudo”.</div>';
+    return;
+  }
+  grid.innerHTML=list.map(a=>{
+    const p=a.dex?byId[a.dex]:null;
+    const c=p?TYPE_COLORS[p.types[0]]:a.color;
+    const picked=p&&state.compare.includes(p.id);
+    return '<article class="card artcard" data-art="'+a.no+'"'+(p?' data-id="'+p.id+'"':"")+' style="--c:'+c+'" tabindex="0" role="button" aria-label="Open '+esc(a.name)+' '+esc(a.rarity)+'">'
+      +(p?'<button class="vsbtn'+(picked?" picked":"")+'" data-vs="'+p.id+'" aria-label="Compare '+esc(p.name)+'">VS</button>':"")
+      +'<div class="watermark">'+pad(a.no)+'</div>'
+      +'<div class="dexno">✦ '+(p?"№ "+pad(p.id):"TRAINER")+'<span class="cardno">MEW '+pad(a.no)+'/165</span></div>'
+      +'<div class="artwrap"><div class="foil grid-foil"><img loading="lazy" decoding="async" width="600" height="825" src="'+cardArt(a.no,"low")+'" srcset="'+cardArtSet(a.no)+'" sizes="(max-width:860px) 152px, 196px" alt="'+esc(a.name)+' — Scarlet &amp; Violet 151 '+esc(a.rarity)+' card '+pad(a.no)+'/165, illustrated by '+esc(a.illus)+'"></div></div>'
+      +'<h3>'+esc(a.name)+'<span class="badge art">✦ '+shortRarity(a.rarity)+'</span></h3>'
+      +'<p class="genus">'+esc(a.rarity)+' · illus. '+esc(a.illus)+'</p>'
+      +'<div class="types">'+(p?p.types.map(typePill).join(""):'<span class="type" style="--tc:'+a.color+'">supporter</span>')+'</div>'
+      +(p?'<div class="card-foot"><div class="cp"><b>'+p.go.cp50.toLocaleString()+'</b><span>MAX CP · LV50 · GO</span></div>'
+          +'<div class="go-mini">ATK <b>'+p.go.attack+'</b> · DEF <b>'+p.go.defense+'</b><br>STA <b>'+p.go.stamina+'</b></div></div>'
+         :'<div class="card-foot"><div class="cp"><b>'+pad(a.base)+'/165</b><span>BASE PRINT</span></div>'
+          +'<div class="go-mini">SECRET RARE<br><b>✦ '+shortRarity(a.rarity)+'</b></div></div>')
+      +'</article>';
+  }).join("");
+  grid.querySelectorAll(".card").forEach(card=>{
+    const open=()=>{const a=ART_RARES.find(x=>x.no===+card.dataset.art);
+      if(a.dex)openDetail(a.dex,a.no);else openTrainer(a.no);};
+    card.addEventListener("click",e=>{
+      const vs=e.target.closest("[data-vs]");
+      if(vs){e.stopPropagation();toggleCompare(+vs.dataset.vs);return;}
+      open();
+    });
+    card.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}
+    });
+  });
+}
 function render(){
+  if(state.special==="art"){renderArtGrid();return;}
   const list=DEX.filter(matches).sort(SORTERS[state.sort]);
   const title=state.q?('“'+state.q+'”'):
-    state.special?SPECIALS.find(s=>s.key===state.special).label.replace(/^[★ ]+/,""):
+    state.special?SPECIALS.find(s=>s.key===state.special).label.replace(/^[★✦ ]+/,"").replace(/ · \d+$/,""):
     state.type?(state.type[0].toUpperCase()+state.type.slice(1)+" types"):"All 151";
-  document.getElementById("resultTitle").textContent=title+(state.shiny?" · shiny":"");
+  document.getElementById("resultTitle").textContent=title+(state.holo?" · holo":"");
   document.getElementById("resultCount").textContent=list.length+" / 151 SHOWN";
   if(!list.length){
     grid.innerHTML='<div class="empty"><b>No Pokémon found</b>Try a name, a type, or a move — like “frenzy plant”.</div>';
@@ -590,15 +1073,15 @@ function render(){
   }
   grid.innerHTML=list.map(p=>{
     const c=TYPE_COLORS[p.types[0]];
-    const badge=p.mythical?'<span class="badge myth">MYTHICAL</span>':p.legendary?'<span class="badge">LEGENDARY</span>':"";
+    const badge=(p.mythical?'<span class="badge myth">MYTHICAL</span>':p.legendary?'<span class="badge">LEGENDARY</span>':"")
+      +(artByDex[p.id]?'<span class="badge art">✦ '+shortRarity(artByDex[p.id][0].rarity)+'</span>':"");
     const picked=state.compare.includes(p.id);
     return '<article class="card" data-id="'+p.id+'" style="--c:'+c+'" tabindex="0" role="button" aria-label="Open '+esc(p.name)+'">'
-      +badge
       +'<button class="vsbtn'+(picked?" picked":"")+'" data-vs="'+p.id+'" aria-label="Compare '+esc(p.name)+'">VS</button>'
       +'<div class="watermark">'+pad(p.id)+'</div>'
-      +'<div class="dexno">№ '+pad(p.id)+'</div>'
-      +'<div class="artwrap"><img loading="lazy" src="'+art(p,state.shiny)+'" alt="'+esc(p.name)+(state.shiny?" shiny":"")+' artwork"></div>'
-      +'<h3>'+esc(p.name)+'</h3><p class="genus">'+esc(p.genus)+'</p>'
+      +'<div class="dexno">№ '+pad(p.id)+'<span class="cardno">MEW '+pad(p.id)+'/165</span></div>'
+      +'<div class="artwrap"><div class="foil grid-foil"><img loading="lazy" decoding="async" width="600" height="825" src="'+art(p,'low')+'" srcset="'+artSet(p)+'" sizes="(max-width:860px) 152px, 196px" alt="'+esc(p.name)+' — Scarlet &amp; Violet 151 TCG card '+pad(p.id)+'/165"></div></div>'
+      +'<h3>'+esc(p.name)+badge+'</h3><p class="genus">'+esc(p.genus)+'</p>'
       +'<div class="types">'+p.types.map(typePill).join("")+'</div>'
       +'<div class="card-foot"><div class="cp"><b>'+p.go.cp50.toLocaleString()+'</b><span>MAX CP · LV50</span></div>'
       +'<div class="go-mini">ATK <b>'+p.go.attack+'</b> · DEF <b>'+p.go.defense+'</b><br>STA <b>'+p.go.stamina+'</b></div></div>'
@@ -627,9 +1110,9 @@ function toggleCompare(id){
 function renderTray(){
   if(!state.compare.length){tray.classList.remove("show");return;}
   const [a,b]=state.compare.map(id=>byId[id]);
-  tray.innerHTML='<span class="who"><img src="'+art(a,state.shiny)+'" alt=""><span class="tname">'+esc(a.name)+'</span></span>'
+  tray.innerHTML='<span class="who"><img src="'+art(a,'low')+'" alt=""><span class="tname">'+esc(a.name)+'</span></span>'
     +'<span class="vs">VS</span>'
-    +(b?'<span class="who"><img src="'+art(b,state.shiny)+'" alt=""><span class="tname">'+esc(b.name)+'</span></span>'
+    +(b?'<span class="who"><img src="'+art(b,'low')+'" alt=""><span class="tname">'+esc(b.name)+'</span></span>'
         +'<button class="btn-primary" id="trayGo" style="padding:11px 20px">Compare</button>'
        :'<span class="who" style="color:var(--muted)"><span class="tname">pick one more…</span><span class="tname-m">+1</span></span>')
     +'<button class="arrowbtn" id="trayClear" aria-label="Clear compare">✕</button>';
@@ -657,7 +1140,7 @@ function openCompare(){
     ["SPEED",a.stats[5],b.stats[5],180],
     ["HEIGHT (M)",a.height,b.height,9],
     ["WEIGHT (KG)",a.weight,b.weight,460]];
-  const side=p=>'<div class="vs-side"><img src="'+art(p,state.shiny)+'" alt="'+esc(p.name)+'">'
+  const side=p=>'<div class="vs-side"><div class="foil vs-foil"><img width="600" height="825" src="'+art(p)+'" srcset="'+artSet(p)+'" sizes="(max-width:860px) 38vw, 238px" alt="'+esc(p.name)+' — TCG card '+pad(p.id)+'/165"></div>'
     +'<div class="stage-dex">№ '+pad(p.id)+'</div><h3>'+esc(p.name)+'</h3>'
     +'<div class="types" style="justify-content:center">'+p.types.map(typePill).join("")+'</div>'
     +'<p style="margin-top:16px"><button class="pillbtn" data-open="'+p.id+'">Full entry →</button></p></div>';
@@ -675,6 +1158,35 @@ function openCompare(){
   showOverlay();
   document.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openDetail(+el.dataset.open));
   animateBars();
+}
+
+/* ---------- trainer art rare ---------- */
+function openTrainer(no){
+  const a=ART_RARES.find(x=>x.no===no);if(!a)return;
+  state.current=null;state.cardNo=no;
+  document.getElementById("navBtns").style.display="none";
+  document.getElementById("detail").innerHTML=
+  '<div class="d-hero" style="--c:'+a.color+'">'
+    +'<div class="d-art"><div class="rings"><i></i><i></i><i></i></div>'
+    +'<div class="d-float"><div class="foil d-foil" id="dFoil"><img width="600" height="825" src="'+cardArt(a.no)+'" srcset="'+cardArtSet(a.no)+'" sizes="(max-width:860px) 76vw, 350px" alt="'+esc(a.name)+' — Scarlet &amp; Violet 151 '+esc(a.rarity)+' card '+pad(a.no)+'/165, illustrated by '+esc(a.illus)+'"></div></div>'
+    +'<div class="d-cardmeta"><b>✦ MEW '+pad(a.no)+'/165</b> · '+esc(a.rarity).toUpperCase()+'<br>ILLUS. '+esc(a.illus).toUpperCase()+'</div></div>'
+    +'<div><div class="d-dex">TRAINER · SUPPORTER · TCG MEW '+pad(a.no)+'/165</div>'
+    +'<h2 class="d-name">'+esc(a.name)+'</h2>'
+    +'<p class="d-genus">'+esc(a.rarity)+' — one of only seven in the set.</p>'
+    +'<div class="types"><span class="type" style="--tc:'+a.color+'">supporter</span><span class="badge art" style="margin-left:0">✦ SIR</span></div>'
+    +'<p class="d-flavor">The secret-rare print of the '+esc(a.name)+' supporter, illustrated by '+esc(a.illus)+'. Its ordinary print is MEW '+pad(a.base)+'/165 — this full-art version sits beyond the set number, in the 198–204 Special Illustration Rare run.”</p>'
+    +'<div class="d-actions"><button class="toggle'+(state.holo?" on":"")+'" id="dHolo" style="height:46px" aria-pressed="'+state.holo+'">✨ Holo foil</button>'
+    +'<button class="toggle" id="dAllArt" style="height:46px">✦ All 23 art rares</button></div>'
+    +'<div class="facts">'
+    +'<div class="fact"><b>'+pad(a.no)+'/165</b><span>Card number</span></div>'
+    +'<div class="fact"><b>SIR</b><span>Rarity</span></div>'
+    +'<div class="fact"><b>'+pad(a.base)+'/165</b><span>Base print</span></div>'
+    +'</div></div></div>';
+  showOverlay();
+  attachTilt(document.getElementById("dFoil"));
+  document.getElementById("dHolo").onclick=()=>setHolo(!state.holo);
+  document.getElementById("dAllArt").onclick=()=>{closeOverlay();setSpecial("art");
+    document.getElementById("dex").scrollIntoView({behavior:"smooth"});};
 }
 
 /* ---------- detail ---------- */
@@ -699,7 +1211,7 @@ function stepDetail(d){
 }
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&overlay.classList.contains("open"))closeOverlay();
-  else if(e.key==="/"&&document.activeElement!==searchEl){e.preventDefault();searchEl.focus();searchEl.scrollIntoView({behavior:"smooth",block:"center"});}
+  else if(e.key==="/"&&!document.body.classList.contains("page-events")&&document.activeElement!==searchEl){e.preventDefault();searchEl.focus();searchEl.scrollIntoView({behavior:"smooth",block:"center"});}
   else if(overlay.classList.contains("open")&&state.current){
     if(e.key==="ArrowLeft")stepDetail(-1);
     if(e.key==="ArrowRight")stepDetail(1);
@@ -740,9 +1252,12 @@ function moveRow(m,p,isFast){
     +(!isFast?'<div class="energybar">'+Array.from({length:bars},()=>'<i class="full"></i>').join("")+Array.from({length:Math.max(0,3-bars)},()=>"<i></i>").join("")+"</div>":"")
     +'</div>';
 }
-function openDetail(id){
+function openDetail(id,cardNo){
   const p=byId[id];if(!p)return;
-  state.current=id;state.detailShiny=state.shiny;state.moveTab="fast";
+  state.current=id;state.moveTab="fast";
+  const prints=[{no:p.id,name:p.name,rarity:null,illus:null}].concat(artByDex[p.id]||[]);
+  let print=prints.find(x=>x.no===cardNo)||prints[0];
+  state.cardNo=print.no;
   document.getElementById("navBtns").style.display="flex";
   const c=TYPE_COLORS[p.types[0]];
   const mu=matchups(p);
@@ -761,14 +1276,20 @@ function openDetail(id){
   document.getElementById("detail").innerHTML=
   '<div class="d-hero" style="--c:'+c+'">'
     +'<div class="d-art"><div class="rings"><i></i><i></i><i></i></div>'
-    +'<img id="dImg" src="'+art(p,state.detailShiny)+'" alt="'+esc(p.name)+' artwork"></div>'
-    +'<div><div class="d-dex">№ '+pad(p.id)+' / 151'+(p.legendary?" · LEGENDARY":p.mythical?" · MYTHICAL":"")+'</div>'
+    +'<div class="d-float"><div class="foil d-foil" id="dFoil"><img id="dImg" width="600" height="825" src="'+cardArt(print.no)+'" srcset="'+cardArtSet(print.no)+'" sizes="(max-width:860px) 76vw, 350px" alt="'+esc(print.name)+' — Scarlet &amp; Violet 151 '+(print.rarity?esc(print.rarity)+" ":"")+'TCG card '+pad(print.no)+'/165"></div></div>'
+    +'<div class="d-cardmeta" id="dCardMeta"></div></div>'
+    +'<div><div class="d-dex" id="dDex"></div>'
     +'<h2 class="d-name">'+esc(p.name)+'</h2>'
     +'<p class="d-genus">'+esc(p.genus)+'</p>'
     +'<div class="types">'+p.types.map(typePill).join("")+'</div>'
     +'<p class="d-flavor">'+esc(p.flavor)+'”</p>'
+    +(prints.length>1
+      ?'<div class="variant-row"><span class="vlabel">CARD PRINT — BASE + ART RARE</span>'
+       +prints.map(x=>'<button class="variantbtn'+(x.rarity?" art":"")+(x.no===print.no?" on":"")+'" data-print="'+x.no+'">'
+         +(x.rarity?"✦ ":"")+pad(x.no)+'/165 · '+(x.rarity?esc(x.rarity):"Base print")+'</button>').join("")+'</div>'
+      :"")
     +'<div class="d-actions">'
-    +'<button class="toggle'+(state.detailShiny?" on":"")+'" id="dShiny" style="height:46px">✨ '+(state.detailShiny?"Shiny form":"See shiny")+'</button>'
+    +'<button class="toggle'+(state.holo?" on":"")+'" id="dHolo" style="height:46px" aria-pressed="'+state.holo+'">✨ Holo foil</button>'
     +'<button class="toggle" id="dCompare" style="height:46px">VS Compare</button>'
     +'</div>'
     +'<div class="facts">'
@@ -813,7 +1334,7 @@ function openDetail(id){
       const sp=byId[s.id];
       return (i>0?'<div class="evo-arrow">→</div>':"")
         +'<button class="evo'+(s.id===p.id?" current":"")+'" data-evo="'+s.id+'" style="--c:'+TYPE_COLORS[sp.types[0]]+'">'
-        +'<img loading="lazy" src="'+art(sp,state.detailShiny)+'" alt="'+esc(sp.name)+'"><b>'+esc(sp.name)+'</b>'
+        +'<div class="foil evo-foil"><img loading="lazy" decoding="async" width="600" height="825" src="'+art(sp,'low')+'" alt="'+esc(sp.name)+' — TCG card '+pad(sp.id)+'/165"></div><b>'+esc(sp.name)+'</b>'
         +'<span>№ '+pad(sp.id)+(s.how?" · "+esc(s.how):"")+'</span></button>';
     }).join("")
     +'</div>'
@@ -834,6 +1355,30 @@ function openDetail(id){
 
   showOverlay();
   animateBars();
+  const applyPrint=x=>{
+    print=x;state.cardNo=x.no;
+    const img=document.getElementById("dImg");
+    img.classList.add("fading");
+    const swap=()=>{img.srcset=cardArtSet(x.no);img.src=cardArt(x.no);
+      img.alt=x.name+" — Scarlet & Violet 151 "+(x.rarity?x.rarity+" ":"")+"TCG card "+pad(x.no)+"/165"+(x.illus?", illustrated by "+x.illus:"");
+      img.onload=()=>img.classList.remove("fading");
+      setTimeout(()=>img.classList.remove("fading"),350);};
+    setTimeout(swap,140);
+    document.getElementById("dDex").textContent="№ "+pad(p.id)+" · TCG MEW "+pad(x.no)+"/165"
+      +(x.rarity?" · ✦ "+x.rarity.toUpperCase():(p.legendary?" · LEGENDARY":p.mythical?" · MYTHICAL":""));
+    document.getElementById("dCardMeta").innerHTML=x.rarity
+      ?"<b>✦ MEW "+pad(x.no)+"/165</b> · "+esc(x.rarity).toUpperCase()+"<br>ILLUS. "+esc(x.illus).toUpperCase()
+      :"MEW "+pad(x.no)+"/165 · BASE PRINT"+(artByDex[p.id]?"<br>✦ ART RARE PRINT ABOVE":"");
+    document.querySelectorAll("[data-print]").forEach(b=>b.classList.toggle("on",+b.dataset.print===x.no));
+  };
+  /* set captions for the opening print without the fade */
+  document.getElementById("dDex").textContent="№ "+pad(p.id)+" · TCG MEW "+pad(print.no)+"/165"
+    +(print.rarity?" · ✦ "+print.rarity.toUpperCase():(p.legendary?" · LEGENDARY":p.mythical?" · MYTHICAL":""));
+  document.getElementById("dCardMeta").innerHTML=print.rarity
+    ?"<b>✦ MEW "+pad(print.no)+"/165</b> · "+esc(print.rarity).toUpperCase()+"<br>ILLUS. "+esc(print.illus).toUpperCase()
+    :"MEW "+pad(print.no)+"/165 · BASE PRINT"+(artByDex[p.id]?"<br>✦ ART RARE PRINT ABOVE":"");
+  document.querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>{
+    const x=prints.find(y=>y.no===+b.dataset.print);if(x&&x.no!==print.no)applyPrint(x);});
   const renderMoves=()=>{
     const list=state.moveTab==="fast"?p.go.quick:p.go.charged;
     const sorted=[...list].sort((a,b)=>state.moveTab==="fast"
@@ -849,17 +1394,8 @@ function openDetail(id){
     renderMoves();
   });
   document.querySelectorAll("[data-evo]").forEach(el=>el.onclick=()=>openDetail(+el.dataset.evo));
-  const shinyBtn=document.getElementById("dShiny");
-  shinyBtn.onclick=()=>{
-    state.detailShiny=!state.detailShiny;
-    document.getElementById("dImg").src=art(p,state.detailShiny);
-    shinyBtn.classList.toggle("on",state.detailShiny);
-    shinyBtn.innerHTML="✨ "+(state.detailShiny?"Shiny form":"See shiny");
-    document.querySelectorAll("[data-evo] img").forEach(img=>{
-      const sp=byId[+img.closest("[data-evo]").dataset.evo];
-      img.src=art(sp,state.detailShiny);
-    });
-  };
+  attachTilt(document.getElementById("dFoil"));
+  document.getElementById("dHolo").onclick=()=>setHolo(!state.holo);
   document.getElementById("dCompare").onclick=()=>{
     if(!state.compare.includes(p.id))toggleCompare(p.id);
     closeOverlay();
@@ -879,6 +1415,398 @@ function openDetail(id){
 }
 
 render();
+})();
+</script>
+<script>
+/* Pokémon GO events — baked snapshot from ScrapedDuck (LeekDuck mirror),
+   fetched 2026-12-26T08:16Z. [name, heading, type, start, end, leekduck slug, note, official event image URL on cdn.leekduck.com (remote, so this file works standalone on GitHub Pages)]
+   Naive timestamps are local-clock times (how most GO events run);
+   Z timestamps are global and converted to the viewer's local time. */
+(function(){
+"use strict";
+var EVENTS=[["adidas × Pokémon Timed Research","Research","research","2026-09-25T10:00:00.000","2027-01-15T20:00:00.000","pokemon-x-adidas-2026","","https://cdn.leekduck.com/assets/img/events/pokemon-x-adidas-2026.jpg"],["Pokémon GO and Duolingo Timed Research","Timed Research","timed-research","2026-11-17T01:00:00.000Z","2026-12-31T23:59:00.000","duolingo-timed-research-2026","","https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-11-17-duolingo-timed-research-2026/duolingo-timed-research-2026.jpg"],["GO Pass: December","GO Pass","go-pass","2026-12-01T10:00:00.000","2027-01-05T10:00:00.000","go-pass-december-2026","","https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-01-go-pass-december-2026/go-pass-december-2026.jpg"],["Daydream Destinations","Season","season","2026-12-01T10:00:00.000","2027-03-01T10:00:00.000","season-25-daydream-destinations","","https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-01-season-25-daydream-destinations/season-25-daydream-destinations.jpg"],["Shadow Dialga in Shadow Raids","Raid Battles","raid-battles","2026-12-02T06:00:00.000","2027-01-05T22:00:00.000","shadow-dialga-in-shadow-raids-december-2026","","https://cdn.leekduck.com/assets/img/events/dialgaraids.jpg"],["Earn XP Every Day","Timed Research","timed-research","2026-12-15T10:00:00.000","2027-01-03T10:00:00.000","earn-xp-every-day","","https://cdn.leekduck.com/assets/img/events/winter-timed-research.jpg"],["Winter Holiday 2026","Event","event","2026-12-22T10:00:00.000","2026-12-28T20:00:00.000","winter-holiday-2026","","https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-22-winter-holiday-2026/winter-holiday-2026.jpg"],["Master League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations","GO Battle League","go-battle-league","2026-12-22T21:00:00.000Z","2026-12-29T21:00:00.000Z","gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition","","https://cdn.leekduck.com/assets/img/events/gobattleleague-master-key.jpg"],["Lugia in 5-star Raid Battles","Raid Battles","raid-battles","2026-12-23T06:00:00.000","2026-12-29T22:00:00.000","lugia-in-5-star-raid-battles-december-2026","","https://cdn.leekduck.com/assets/img/events/lugia-raids.jpg"],["Mega Glalie in Mega Raids","Raid Battles","raid-battles","2026-12-23T06:00:00.000","2026-12-29T22:00:00.000","mega-glalie-in-mega-raids-december-2026","","https://cdn.leekduck.com/assets/img/events/mega-default.jpg"],["Holiday Gift Timed Research","Timed Research","timed-research","2026-12-25T00:00:00.000","2026-12-28T20:00:00.000","holiday-gift-timed-research","","https://cdn.leekduck.com/assets/img/events/winter-timed-research.jpg"],["Chingling Hatch Day","Event","event","2026-12-26T11:00:00.000","2026-12-26T17:00:00.000","chingling-hatch-day-2026","","https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-26-chingling-hatch-day-2026/chingling-hatch-day-2026.jpg"],["Dynamax Magikarp during Max Monday","Max Mondays","max-mondays","2026-12-28T06:00:00.000","2026-12-28T21:00:00.000","max-mondays-2026-12-28","","https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg"],["New Year's 2027","Event","event","2026-12-29T10:00:00.000","2027-01-04T20:00:00.000","new-years-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-29-new-years-2027/new-years-2027.jpg"],["Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations","GO Battle League","go-battle-league","2026-12-29T21:00:00.000Z","2027-01-05T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2","","https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg"],["Mega Falinks in Mega Raids","Raid Battles","raid-battles","2026-12-30T06:00:00.000","2027-01-05T22:00:00.000","mega-falinks-in-mega-raids-december-2026","","https://cdn.leekduck.com/assets/img/events/mega-default.jpg"],["Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles","Raid Battles","raid-battles","2026-12-30T06:00:00.000","2027-01-05T22:00:00.000","tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026","","https://cdn.leekduck.com/assets/img/events/tornadus-thundurus-landorus-go-tour.jpg"],["Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour","Raid Hour","raid-hour","2026-12-30T18:00:00.000","2026-12-30T19:00:00.000","raidhour20261230","","https://cdn.leekduck.com/assets/img/events/raidhour.jpg"],["Plusle and Minun Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2026-12-31T18:00:00.000","2026-12-31T19:00:00.000","pokemonspotlighthour2026-12-31","2× Catch Candy · shiny possible","https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg"],["Treecko Community Day Classic","Community Day","community-day","2027-01-02T14:00:00.000","2027-01-02T17:00:00.000","january-communitydayclassic2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-02-january-communitydayclassic2027/treecko-community-day-classic.jpg"],["Dynamax Roggenrola during Max Monday","Max Mondays","max-mondays","2027-01-04T06:00:00.000","2027-01-04T21:00:00.000","max-mondays-2027-01-04","","https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg"],["Winter Marathon: Warming Up","Event","event","2027-01-05T10:00:00.000","2027-01-11T20:00:00.000","winter-marathon-warming-up-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-05-winter-marathon-warming-up-2027/winter-marathon-warming-up-2027.jpg"],["GO Pass: January","GO Pass","go-pass","2027-01-05T10:00:00.000","2027-02-02T10:00:00.000","go-pass-january-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-05-go-pass-january-2027/go-pass-january-2027.jpg"],["Great League: Mega Edition and Fighting Cup: Great League Edition | Daydream Destinations","GO Battle League","go-battle-league","2027-01-05T21:00:00.000Z","2027-01-12T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition","","https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg"],["Mega Latios in Mega Raids","Raid Battles","raid-battles","2027-01-06T06:00:00.000","2027-01-12T22:00:00.000","mega-latios-in-mega-raids-january-2027","","https://cdn.leekduck.com/assets/img/events/mega-latios-mega-latias.jpg"],["Shadow Palkia in Shadow Raids","Raid Battles","raid-battles","2027-01-06T06:00:00.000","2027-02-02T22:00:00.000","shadow-palkia-in-shadow-raids-january-2027","","https://cdn.leekduck.com/assets/img/events/palkiaraid.jpg"],["Mega Latios Raid Hour","Raid Hour","raid-hour","2027-01-06T18:00:00.000","2027-01-06T19:00:00.000","raidhour20270106","","https://cdn.leekduck.com/assets/img/events/raidhour.jpg"],["Machop Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2027-01-07T18:00:00.000","2027-01-07T19:00:00.000","pokemonspotlighthour2027-01-07","2× Transfer Candy · shiny possible","https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg"],["Froslass Super Mega Raid Day","Raid Day","raid-day","2027-01-09T14:00:00.000","2027-01-09T17:00:00.000","froslass-super-mega-raid-day-2027","","https://cdn.leekduck.com/assets/img/events/froslass-super-mega-raid-day-2027.jpg"],["Dynamax Slowpoke during Max Monday","Max Mondays","max-mondays","2027-01-11T06:00:00.000","2027-01-11T21:00:00.000","max-mondays-2027-01-11","","https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg"],["Choose Your Path: Daydream Destinations (January 12, 2027)","Choose Your Path","choose-your-path","2027-01-12T10:00:00.000","2027-01-18T20:00:00.000","choose-your-path-daydream-destinations-2027-01-12","","https://cdn.leekduck.com/assets/img/events/choose-your-path-daydream-destinations-2026.jpg"],["Ultra League: Mega Edition and Jungle Cup: Great League Edition | Daydream Destinations","GO Battle League","go-battle-league","2027-01-12T21:00:00.000Z","2027-01-19T21:00:00.000Z","gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition","","https://cdn.leekduck.com/assets/img/events/go-battle-league-ultra-league-machamp-swampert.jpg"],["Mega Latias in Mega Raids","Raid Battles","raid-battles","2027-01-13T06:00:00.000","2027-01-19T22:00:00.000","mega-latias-in-mega-raids-january-2027","","https://cdn.leekduck.com/assets/img/events/mega-latios-mega-latias.jpg"],["Mega Latias Raid Hour","Raid Hour","raid-hour","2027-01-13T18:00:00.000","2027-01-13T19:00:00.000","raidhour20270113","","https://cdn.leekduck.com/assets/img/events/raidhour.jpg"],["Shroomish Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2027-01-14T18:00:00.000","2027-01-14T19:00:00.000","pokemonspotlighthour2027-01-14","2× Catch Stardust · shiny possible","https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg"],["Charcadet Community Day","Community Day","community-day","2027-01-16T14:00:00.000","2027-01-16T17:00:00.000","january-communityday2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-16-january-communityday2027/charcadet-community-day.jpg"],["[Makeup] Gigantamax Inteleon Max Battle Day","Max Battles","max-battles","2027-01-17T14:00:00.000","2027-01-17T17:00:00.000","gigantamax-inteleon-max-battle-day-makeup","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-17-gigantamax-inteleon-max-battle-day-makeup/gigantamax-inteleon-max-battle-day-makeup.jpg"],["Dynamax Mareanie during Max Monday","Max Mondays","max-mondays","2027-01-18T06:00:00.000","2027-01-18T21:00:00.000","max-mondays-2027-01-18","","https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg"],["Gone Fishing","Event","event","2027-01-19T10:00:00.000","2027-01-25T20:00:00.000","gone-fishing-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-19-gone-fishing-2027/gone-fishing-2027.jpg"],["Master League: Mega Edition and Master League | Daydream Destinations","GO Battle League","go-battle-league","2027-01-19T21:00:00.000Z","2027-01-26T21:00:00.000Z","gbl-daydream-destinations_master-league-mega-edition_master-league","","https://cdn.leekduck.com/assets/img/events/gobattleleague-master-key.jpg"],["Mega Mawile in Mega Raids","Raid Battles","raid-battles","2027-01-20T06:00:00.000","2027-01-26T22:00:00.000","mega-mawile-in-mega-raids-january-2027","","https://cdn.leekduck.com/assets/img/events/mega-default.jpg"],["Raikou, Entei, and Suicune in 5-star Raid Battles","Raid Battles","raid-battles","2027-01-20T06:00:00.000","2027-01-26T22:00:00.000","raikou-entei-suicune-in-5-star-raid-battles-january-2027","","https://cdn.leekduck.com/assets/img/events/ultrabonusbeasts.jpg"],["Raikou, Entei, and Suicune Raid Hour","Raid Hour","raid-hour","2027-01-20T18:00:00.000","2027-01-20T19:00:00.000","raidhour20270120","","https://cdn.leekduck.com/assets/img/events/raidhour.jpg"],["Goldeen, Remoraid, and Finneon Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2027-01-21T18:00:00.000","2027-01-21T19:00:00.000","pokemonspotlighthour2027-01-21","2× Evolution XP · shiny possible","https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg"],["Gigantamax Toxtricity Max Battle Day","Max Battles","max-battles","2027-01-23T14:00:00.000","2027-01-23T17:00:00.000","gigantamax-toxtricity-max-battle-day-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-23-gigantamax-toxtricity-max-battle-day-2027/gigantamax-toxtricity-max-battle-day.jpg"],["Dynamax Trapinch during Max Monday","Max Mondays","max-mondays","2027-01-25T06:00:00.000","2027-01-25T21:00:00.000","max-mondays-2027-01-25","","https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg"],["Choose Your Path: Daydream Destinations (January 26, 2027)","Choose Your Path","choose-your-path","2027-01-26T10:00:00.000","2027-02-01T20:00:00.000","choose-your-path-daydream-destinations-2027-01-26","","https://cdn.leekduck.com/assets/img/events/choose-your-path-daydream-destinations-2026.jpg"],["Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations","GO Battle League","go-battle-league","2027-01-26T21:00:00.000Z","2027-02-02T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3","","https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg"],["Mega Steelix in Mega Raids","Raid Battles","raid-battles","2027-01-27T06:00:00.000","2027-02-02T22:00:00.000","mega-steelix-in-mega-raids-january-2027","","https://cdn.leekduck.com/assets/img/events/mega-default.jpg"],["Reshiram in 5-star Raid Battles","Raid Battles","raid-battles","2027-01-27T06:00:00.000","2027-02-02T22:00:00.000","reshiram-in-5-star-raid-battles-january-2027","","https://cdn.leekduck.com/assets/img/events/reshiram.jpg"],["Reshiram Raid Hour","Raid Hour","raid-hour","2027-01-27T18:00:00.000","2027-01-27T19:00:00.000","raidhour20270127","","https://cdn.leekduck.com/assets/img/events/raidhour.jpg"],["Stunky Spotlight Hour","Pokémon Spotlight Hour","pokemon-spotlight-hour","2027-01-28T18:00:00.000","2027-01-28T19:00:00.000","pokemonspotlighthour2027-01-28","2× Catch XP · shiny possible","https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg"],["Super Mega Raid Day","Raid Day","raid-day","2027-01-30T14:00:00.000","2027-01-30T17:00:00.000","super-mega-raid-day-january-30-2027","","https://cdn.leekduck.com/assets/img/events/events-default-img.jpg"],["Great League: Mega Edition and Master League | Daydream Destinations","GO Battle League","go-battle-league","2027-02-02T21:00:00.000Z","2027-02-09T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_master-league","","https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg"],["February Community Day","Community Day","community-day","2027-02-06T14:00:00.000","2027-02-06T17:00:00.000","february-communityday2027","","https://cdn.leekduck.com/assets/img/events/cd-default.jpg"],["Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations","GO Battle League","go-battle-league","2027-02-09T21:00:00.000Z","2027-02-16T21:00:00.000Z","gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup","","https://cdn.leekduck.com/assets/img/events/go-battle-league-ultra-league-machamp-swampert.jpg"],["Raid Day","Raid Day","raid-day","2027-02-13T14:00:00.000","2027-02-13T17:00:00.000","raid-day-february-2027","","https://cdn.leekduck.com/assets/img/events/events-default-img.jpg"],["Choose Your Path: Daydream Destinations (February 16, 2027)","Choose Your Path","choose-your-path","2027-02-16T10:00:00.000","2027-02-21T20:00:00.000","choose-your-path-daydream-destinations-2027-02-16","","https://cdn.leekduck.com/assets/img/events/choose-your-path-daydream-destinations-2026.jpg"],["Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations","GO Battle League","go-battle-league","2027-02-16T21:00:00.000Z","2027-02-23T21:00:00.000Z","gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup","","https://cdn.leekduck.com/assets/img/events/gobattleleague-master-key.jpg"],["Pokémon GO Tour: Alola - Kaohsiung 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-19T01:00:00.000Z","2027-02-21T09:00:00.000Z","pokemon-go-tour-alola-kaohsiung-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-02-19-pokemon-go-tour-alola-kaohsiung-2027/pokemon-go-tour-alola-kaohsiung-2027.jpg"],["Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-19T09:00:00.000Z","2027-02-21T11:00:00.000Z","ultra-night-pokemon-go-tour-alola-kaohsiung-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-02-19-ultra-night-pokemon-go-tour-alola-kaohsiung-2027/ultra-night-pokemon-go-tour-alola-kaohsiung-2027.jpg?v=1"],["Pokémon GO Tour: Alola - Los Angeles 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-19T17:00:00.000Z","2027-02-22T01:00:00.000Z","pokemon-go-tour-alola-los-angeles-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-02-19-pokemon-go-tour-alola-los-angeles-2027/pokemon-go-tour-alola-los-angeles-2027.jpg"],["Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-20T02:00:00.000Z","2027-02-22T04:00:00.000Z","ultra-night-pokemon-go-tour-alola-los-angeles-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-02-19-ultra-night-pokemon-go-tour-alola-los-angeles-2027/ultra-night-pokemon-go-tour-alola-los-angeles-2027.jpg?v=1"],["Great League: Mega Edition, Ultra League: Mega Edition, Master League: Mega Edition, and Mega Catch Cup: Great League Edition | Daydream Destinations","GO Battle League","go-battle-league","2027-02-23T21:00:00.000Z","2027-03-02T21:00:00.000Z","gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition","","https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg"],["Pokémon GO Tour: Alola - Global 2027","Pokémon GO Tour","pokemon-go-tour","2027-02-27T10:00:00.000","2027-02-28T18:00:00.000","pokemon-go-tour-alola-global-2027","","https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-02-27-pokemon-go-tour-alola-global-2027/pokemon-go-tour-alola-global-2027.jpg"],["Minior Showers: Eta Aquariids 2027","Event","event","2027-05-03T17:00:00.000","2027-05-08T23:59:00.000","minior-showers-eta-aquariids-2027","","https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg"],["Minior Showers: Southern Delta Aquariids 2027","Event","event","2027-07-28T17:00:00.000","2027-08-02T23:59:00.000","minior-showers-southern-delta-aquariids-2027","","https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg"],["Minior Showers: Perseids 2027","Event","event","2027-08-10T17:00:00.000","2027-08-15T23:59:00.000","minior-showers-perseids-2027","","https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg"]];
+var CATS=[
+ {key:"all",label:"All events",color:"#ffcb05",types:null},
+ {key:"event",label:"Events",color:"#2ecc71",types:["event","season","go-pass","choose-your-path","pokemon-go-tour"]},
+ {key:"raids",label:"Raids & Max",color:"#ee1515",types:["raid-battles","raid-hour","raid-day","max-battles","max-mondays"]},
+ {key:"community",label:"Community & Spotlight",color:"#f7d02c",types:["community-day","pokemon-spotlight-hour"]},
+ {key:"research",label:"Research",color:"#6390f0",types:["research","timed-research"]},
+ {key:"battle",label:"Battle League",color:"#a33ea1",types:["go-battle-league"]}];
+var TYPE_COLOR={};
+CATS.forEach(function(c){(c.types||[]).forEach(function(t){TYPE_COLOR[t]=c.color;});});
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+function parse(s){
+  if(/Z$/.test(s))return new Date(s);
+  var m=s.match(/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);
+  return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]);
+}
+var now=new Date();
+var all=EVENTS.map(function(e,i){return{idx:i,name:e[0],heading:e[1],type:e[2],start:parse(e[3]),end:parse(e[4]),slug:e[5],note:e[6],img:e[7],rawStart:e[3],rawEnd:e[4]};})
+  .filter(function(e){return e.end>now;});
+var live=all.filter(function(e){return e.start<=now;}).sort(function(a,b){return a.end-b.end;});
+var upcoming=all.filter(function(e){return e.start>now;}).sort(function(a,b){return a.start-b.start;});
+document.getElementById("evLiveCount").textContent=live.length;
+document.getElementById("evUpcomingCount").textContent=upcoming.length;
+
+var fmtDay=new Intl.DateTimeFormat(undefined,{weekday:"short",day:"numeric",month:"short"});
+var fmtTime=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"});
+var fmtMonth=new Intl.DateTimeFormat(undefined,{month:"long",year:"numeric"});
+var fmtMonShort=new Intl.DateTimeFormat(undefined,{month:"short"});
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+function range(e){
+  if(sameDay(e.start,e.end))return fmtDay.format(e.start)+" · "+fmtTime.format(e.start)+" – "+fmtTime.format(e.end);
+  return fmtDay.format(e.start)+", "+fmtTime.format(e.start)+" → "+fmtDay.format(e.end)+", "+fmtTime.format(e.end);
+}
+function rel(ms,prefix){
+  var mins=Math.round(ms/60000);
+  if(mins<60)return prefix+" in "+Math.max(mins,1)+"m";
+  var hrs=Math.floor(mins/60);
+  if(hrs<48)return prefix+" in "+hrs+"h"+(mins%60?" "+(mins%60)+"m":"");
+  var days=Math.floor(hrs/24);
+  return prefix+" in "+days+"d"+(hrs%24?" "+(hrs%24)+"h":"");
+}
+/* Short, scannable title — the full official name stays in the pop-out. */
+function displayName(e){
+  var n=e.name.replace(/\s*\|\s*Daydream Destinations$/,"");
+  if(e.type==="go-battle-league"){
+    return n.replace(/: Mega Edition/g," (Mega)").replace(/: Great League Edition/g,"")
+      .replace(/, and /g," + ").replace(/, /g," + ").replace(/ and /g," + ")
+      .replace(/ League \(Mega\) \+ (?=.*League \(Mega\))/g," + ");
+  }
+  return n
+    .replace(/^Pokémon GO and /,"").replace(/^adidas × Pokémon /,"adidas × Pokémon ")
+    .replace(/ in 5-star Raid Battles$/," raids").replace(/ in (Shadow|Mega) Raids$/," raids")
+    .replace(/ during Max Monday$/,"")
+    .replace(/^Choose Your Path: Daydream Destinations.*$/,"Choose Your Path")
+    .replace(/ \(Therian Formes?\)/g,"").replace(/, and /g,", ");
+}
+function whenLine(e){
+  if(sameDay(e.start,e.end))
+    return fmtDay.format(e.start)+" · "+fmtTime.format(e.start)+"–"+fmtTime.format(e.end);
+  return fmtDay.format(e.start)+" → "+fmtDay.format(e.end);
+}
+function statusText(e,isLive){
+  return isLive?"● LIVE · "+rel(e.end-now,"ends").replace("ends in","ends in")
+               :rel(e.start-now,"Starts");
+}
+function card(e,isLive){
+  return '<button type="button" class="ev" data-ev="'+e.idx+'" style="--ec:'+(TYPE_COLOR[e.type]||"#9aa3bf")+'" aria-label="Open details: '+esc(e.name)+'">'
+    +'<span class="ev-imgwrap"><img loading="lazy" decoding="async" src="'+esc(e.img)+'" referrerpolicy="no-referrer" onerror="if(this.dataset.fb){this.style.visibility=\'hidden\'}else{this.dataset.fb=1;this.src=\'https://cdn.leekduck.com/assets/img/events/events-default-img.jpg\'}" alt="">'
+    +'<span class="ev-status'+(isLive?" live":"")+'">'+esc(statusText(e,isLive))+'</span></span>'
+    +'<span class="ev-body"><span class="ev-type">'+esc(e.heading)+'</span>'
+    +'<h3>'+esc(displayName(e))+'</h3>'
+    +'<span class="ev-whenline">'+esc(whenLine(e))+'</span>'
+    +(e.note?'<span class="ev-note">'+esc(e.note)+'</span>':"")
+    +'</span></button>';
+}
+var state={cat:"all",expanded:false};
+var listEl=document.getElementById("evList"),moreBtn=document.getElementById("evMore");
+var filtersEl=document.getElementById("evFilters");
+filtersEl.innerHTML=CATS.map(function(c){
+  return '<button class="chip'+(c.key==="all"?" on":"")+'" style="--c:'+c.color+'" data-cat="'+c.key+'"><i></i>'+c.label+'</button>';
+}).join("");
+filtersEl.querySelectorAll(".chip").forEach(function(ch){
+  ch.onclick=function(){state.cat=ch.dataset.cat;state.expanded=false;
+    filtersEl.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x===ch);});
+    render();};
+});
+moreBtn.onclick=function(){state.expanded=true;render();};
+
+/* ---------- own page routing (#events) ---------- */
+var baseTitle=document.title;
+function applyRoute(){
+  var on=location.hash==="#events";
+  document.body.classList.toggle("page-events",on);
+  document.title=on?"GO Events Calendar — 151 Pokédex":baseTitle;
+  if(on)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",applyRoute);
+document.getElementById("evBack").onclick=function(){
+  location.hash="";
+  window.scrollTo(0,0);
+};
+
+/* ---------- pop-out sheet (same overlay as the cards) ---------- */
+var overlay=document.getElementById("overlay"),detailEl=document.getElementById("detail");
+function showSheet(html){
+  detailEl.innerHTML=html;
+  document.getElementById("navBtns").style.display="none";
+  overlay.classList.add("open");
+  document.body.style.overflow="hidden";
+  document.getElementById("sheetScroll").scrollTop=0;
+}
+function byIdx(idx){for(var i=0;i<all.length;i++)if(all[i].idx===idx)return all[i];return null;}
+function wireSheet(backDay){
+  detailEl.querySelectorAll("[data-ev-open]").forEach(function(b){
+    b.onclick=function(){var e=byIdx(+b.dataset.evOpen);if(e)openEvent(e,backDay);};
+  });
+  var back=detailEl.querySelector("[data-back-day]");
+  if(back)back.onclick=function(){openDay(backDay);};
+}
+var fmtFull=new Intl.DateTimeFormat(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+var fmtWeekday=new Intl.DateTimeFormat(undefined,{weekday:"long"});
+function statusOf(e){
+  if(e.end<=now)return{label:"ENDED",live:false};
+  if(e.start<=now)return{label:"● LIVE · "+rel(e.end-now,"Ends"),live:true};
+  return{label:rel(e.start-now,"Starts"),live:false};
+}
+function durationOf(e){
+  var mins=Math.round((e.end-e.start)/60000);
+  if(mins<60)return mins+" min";
+  var hrs=Math.floor(mins/60);
+  if(hrs<48)return hrs+"h"+(mins%60?" "+(mins%60)+"m":"");
+  var days=Math.floor(hrs/24);
+  return days+" day"+(days>1?"s":"")+(hrs%24?" "+(hrs%24)+"h":"");
+}
+function dayStart(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function eventsOn(day,list){
+  var s0=dayStart(day),s1=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+1);
+  return (list||all).filter(function(e){return e.start<s1&&e.end>s0;}).sort(function(a,b){
+    var aStarts=sameDay(a.start,day)?0:1,bStarts=sameDay(b.start,day)?0:1;
+    if(aStarts!==bStarts)return aStarts-bStarts;
+    if(aStarts===0)return a.start-b.start;
+    return a.end-b.end;
+  });
+}
+function icsStamp(d,utc){
+  var p=function(n){return (n<10?"0":"")+n;};
+  if(utc)return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+"T"+p(d.getUTCHours())+p(d.getUTCMinutes())+"00Z";
+  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+p(d.getHours())+p(d.getMinutes())+"00";
+}
+function downloadIcs(e){
+  var escI=function(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");};
+  var url="https://leekduck.com/events/"+e.slug+"/";
+  var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//151 Pokedex//GO Events//EN","BEGIN:VEVENT",
+    "UID:"+e.slug+"@151-pokedex","DTSTAMP:"+icsStamp(new Date(),true),
+    "DTSTART:"+icsStamp(e.start,/Z$/.test(e.rawStart)),
+    "DTEND:"+icsStamp(e.end,/Z$/.test(e.rawEnd)),
+    "SUMMARY:"+escI(e.name),
+    "DESCRIPTION:"+escI((e.note?e.note+" · ":"")+"Full breakdown: "+url),
+    "URL:"+url,"END:VEVENT","END:VCALENDAR"];
+  var blob=new Blob([lines.join("\r\n")],{type:"text/calendar"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=e.slug+".ics";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function openEvent(e,backDay){
+  var color=TYPE_COLOR[e.type]||"#9aa3bf",st=statusOf(e);
+  var refDay=e.start<=now&&e.end>now?now:e.start;
+  var others=eventsOn(refDay).filter(function(x){return x.idx!==e.idx;});
+  var html='<div class="ev-sheet ev-pop" style="--c:'+color+'">'
+    +'<div class="ev-hero"><img src="'+esc(e.img)+'" referrerpolicy="no-referrer" onerror="if(this.dataset.fb){this.style.visibility=\'hidden\'}else{this.dataset.fb=1;this.src=\'https://cdn.leekduck.com/assets/img/events/events-default-img.jpg\'}" alt="Official Pokémon GO event art for '+esc(e.name)+'">'
+    +'<span class="ev-status'+(st.live?" live":"")+'">'+esc(st.label)+'</span></div>'
+    +'<h2 class="d-name">'+esc(displayName(e))+'</h2>'
+    +'<p class="d-genus"><span class="ev-type" style="background:'+color+'">'+esc(e.heading)+'</span>'
+    +(e.note?' &nbsp;<b style="color:var(--accent)">'+esc(e.note)+'</b>':"")+'</p>'
+    +'<div class="facts">'
+    +'<div class="fact"><b>'+esc(fmtTime.format(e.start))+'</b><span>Starts · '+esc(fmtDay.format(e.start))+'</span></div>'
+    +'<div class="fact"><b>'+esc(fmtTime.format(e.end))+'</b><span>Ends · '+esc(fmtDay.format(e.end))+'</span></div>'
+    +'<div class="fact"><b>'+esc(durationOf(e))+'</b><span>Runs for</span></div>'
+    +'</div>'
+    +'<div class="d-actions">'
+    +'<a class="btn-primary" href="https://leekduck.com/events/'+esc(e.slug)+'/" target="_blank" rel="noopener">Full details on LeekDuck ↗</a>'
+    +'<button class="btn-ghost" id="evIcs">Add to calendar</button>'
+    +(backDay?'<button class="btn-ghost" data-back-day="1">‹ '+esc(fmtDay.format(backDay))+'</button>':"")
+    +'</div>'
+    +(others.length?'<div class="ev-group">Also on '+esc(fmtDay.format(refDay))+'</div>'
+      +'<div class="ev-daylist">'+others.slice(0,4).map(function(x){return card(x,x.start<=now&&x.end>now);}).join("")+'</div>'
+      +(others.length>4?'<button class="btn-ghost ev-more" data-back-day="1">See all '+(others.length+1)+' that day ↓</button>':"")
+      :"")
+    +'</div>';
+  showSheet(html);
+  document.getElementById("evIcs").onclick=function(){downloadIcs(e);};
+  detailEl.querySelectorAll("[data-ev]").forEach(function(b){
+    b.onclick=function(){var x=byIdx(+b.dataset.ev);if(x)openEvent(x,refDay);};
+  });
+  wireSheet(backDay||refDay);
+}
+function openDay(day){
+  var list=eventsOn(day);
+  var isToday=sameDay(day,now);
+  var html='<div class="ev-sheet" style="--c:#ffcb05">'
+    +'<div class="ev-dayhead"><div class="d-dex">'+(isToday?"TODAY":"")+'</div>'
+    +'<h2 class="d-name">'+esc(fmtWeekday.format(day))+' '+day.getDate()+' '+esc(fmtMonShort.format(day))+'</h2>'
+    +'<p class="d-genus">'+(list.length?list.length+" event"+(list.length>1?"s":"")+" on":"Nothing on this day")+'</p></div>'
+    +(list.length?'<div class="ev-daylist" style="margin-top:22px">'
+      +list.map(function(e){return card(e,e.start<=now&&e.end>now);}).join("")+'</div>'
+      :'<div class="ev-empty" style="margin-top:22px">A quiet day.</div>')
+    +'</div>';
+  showSheet(html);
+  detailEl.querySelectorAll("[data-ev]").forEach(function(b){
+    b.onclick=function(){var e=byIdx(+b.dataset.ev);if(e)openEvent(e,day);};
+  });
+}
+
+/* ---------- month calendar ---------- */
+function monthKey(d){return d.getFullYear()*12+d.getMonth();}
+function monthDate(k){return new Date(Math.floor(k/12),k%12,1);}
+var minMonth=monthKey(now),maxMonth=minMonth;
+all.forEach(function(e){maxMonth=Math.max(maxMonth,monthKey(e.end));});
+if(maxMonth<minMonth){minMonth=maxMonth;}
+var viewMonth=minMonth;
+var calGrid=document.getElementById("calGrid"),calTitle=document.getElementById("calTitle"),
+    calSub=document.getElementById("calSub"),calJump=document.getElementById("calJump");
+(function(){
+  var opts="";
+  for(var k=minMonth;k<=maxMonth;k++)opts+='<option value="'+k+'">'+esc(fmtMonth.format(monthDate(k)))+'</option>';
+  calJump.innerHTML=opts;
+})();
+function shortName(e){
+  if(e.type==="go-battle-league")return "Battle League";
+  return e.name
+    .replace(/^Pokémon GO and /,"").replace(/^adidas × Pokémon /,"adidas × ")
+    .replace(/ in (Shadow|Mega) Raids$/,"").replace(/ in 5-star Raid Battles$/,"")
+    .replace(/ during Max Monday$/,"").replace(/^Dynamax /,"Dyna ").replace(/^Gigantamax /,"G-Max ")
+    .replace(/ Spotlight Hour$/," Spotlight").replace(/ Community Day Classic$/," CD Classic")
+    .replace(/ Community Day$/," CD").replace(/ Raid Hour$/," Raid Hr")
+    .replace(/ Timed Research$/," Research").replace(/^GO Pass: /,"GO Pass ")
+    .replace(/^Choose Your Path:.*$/,"Choose Your Path")
+    .replace(/^Pokémon GO Tour: /,"GO Tour: ").replace(/^Ultra Night at Pokémon GO Tour: /,"Ultra Night: ")
+    .replace(/ Max Battle Day$/," Max Day").replace(/ Super Mega Raid Day$/," Mega Raid Day");
+}
+function filtered(){
+  var cat=CATS.filter(function(c){return c.key===state.cat;})[0];
+  return all.filter(function(e){return !cat.types||cat.types.indexOf(e.type)>-1;});
+}
+function renderCalendar(){
+  var first=monthDate(viewMonth);
+  calTitle.textContent=fmtMonth.format(first);
+  calJump.value=String(viewMonth);
+  document.getElementById("calPrev").disabled=viewMonth<=minMonth;
+  document.getElementById("calNext").disabled=viewMonth>=maxMonth;
+  var list=filtered();
+  var inMonth=list.filter(function(e){
+    return e.start<new Date(first.getFullYear(),first.getMonth()+1,1)&&e.end>first;
+  });
+  calSub.textContent=inMonth.length+" EVENT"+(inMonth.length===1?"":"S")+" THIS MONTH";
+  var lead=(first.getDay()+6)%7; /* Monday-first */
+  var startCell=new Date(first.getFullYear(),first.getMonth(),1-lead);
+  var maxPills=window.innerWidth<=860?2:3;
+  var html="";
+  for(var i=0;i<42;i++){
+    var day=new Date(startCell.getFullYear(),startCell.getMonth(),startCell.getDate()+i);
+    var dayEvents=eventsOn(day,list);
+    var cls="cal-day"+(day.getMonth()!==first.getMonth()?" out":"")+(sameDay(day,now)?" today":"")
+      +((day.getDay()===0||day.getDay()===6)?" weekend":"");
+    html+='<div class="'+cls+'" data-day="'+day.getFullYear()+"-"+day.getMonth()+"-"+day.getDate()+'">'
+      +'<button type="button" class="cal-dnum" aria-label="See events on '+esc(fmtFull.format(day))+'">'+day.getDate()+'</button>'
+      +dayEvents.slice(0,maxPills).map(function(e){
+          var isLive=e.start<=now&&e.end>now;
+          var startsToday=sameDay(e.start,day);
+          return '<button type="button" class="cal-pill'+(isLive?" live":"")+'" data-ev="'+e.idx+'" '
+            +'style="--ec:'+(TYPE_COLOR[e.type]||"#9aa3bf")+'" title="'+esc(e.name)+'" aria-label="'+esc(e.name)+'">'
+            +'<img loading="lazy" decoding="async" src="'+esc(e.img)+'" referrerpolicy="no-referrer" onerror="if(this.dataset.fb){this.style.visibility=\'hidden\'}else{this.dataset.fb=1;this.src=\'https://cdn.leekduck.com/assets/img/events/events-default-img.jpg\'}" alt="">'
+            +(startsToday&&e.end-e.start<48*3600*1000?'<span class="cal-pt">'+esc(fmtTime.format(e.start))+'</span>':"")
+            +'<span class="cal-pn">'+esc(shortName(e))+'</span></button>';
+        }).join("")
+      +(dayEvents.length>maxPills?'<button type="button" class="cal-more">+ '+(dayEvents.length-maxPills)+' more</button>':"")
+      +'</div>';
+  }
+  calGrid.innerHTML=html;
+  calGrid.style.animation="none";void calGrid.offsetWidth;calGrid.style.animation="";
+  calGrid.querySelectorAll(".cal-day").forEach(function(cell){
+    var parts=cell.dataset.day.split("-");
+    var day=new Date(+parts[0],+parts[1],+parts[2]);
+    cell.onclick=function(){openDay(day);};
+    cell.querySelectorAll("[data-ev]").forEach(function(b){
+      b.onclick=function(ev){ev.stopPropagation();var e=byIdx(+b.dataset.ev);if(e)openEvent(e,day);};
+    });
+  });
+}
+document.getElementById("calPrev").onclick=function(){if(viewMonth>minMonth){viewMonth--;renderCalendar();}};
+document.getElementById("calNext").onclick=function(){if(viewMonth<maxMonth){viewMonth++;renderCalendar();}};
+document.getElementById("calToday").onclick=function(){viewMonth=Math.min(Math.max(monthKey(now),minMonth),maxMonth);renderCalendar();};
+calJump.onchange=function(){viewMonth=+calJump.value;renderCalendar();};
+var resizeT=null;
+window.addEventListener("resize",function(){
+  clearTimeout(resizeT);resizeT=setTimeout(renderCalendar,180);
+});
+
+function render(){
+  var cat=CATS.filter(function(c){return c.key===state.cat;})[0];
+  var keep=function(e){return !cat.types||cat.types.indexOf(e.type)>-1;};
+  var lv=live.filter(keep),up=upcoming.filter(keep);
+  var html="";
+  if(lv.length){
+    html+='<div class="ev-group"><span class="livedot"></span>Happening now</div><div class="ev-grid">'
+      +lv.map(function(e){return card(e,true);}).join("")+'</div>';
+  }
+  if(!state.expanded){
+    if(up.length)html+='<div class="ev-group">Coming up next</div><div class="ev-grid">'
+      +up.slice(0,6).map(function(e){return card(e,false);}).join("")+'</div>';
+  }else{
+    var month="";
+    up.forEach(function(e){
+      var m=fmtMonth.format(e.start);
+      if(m!==month){if(month)html+='</div>';month=m;
+        html+='<div class="ev-group">'+esc(m)+'</div><div class="ev-grid">';}
+      html+=card(e,false);
+    });
+    if(month)html+='</div>';
+  }
+  if(!lv.length&&!up.length)
+    html='<div class="ev-empty">Nothing on right now.</div>';
+  listEl.innerHTML=html;
+  listEl.querySelectorAll("[data-ev]").forEach(function(b){
+    b.onclick=function(){var e=byIdx(+b.dataset.ev);if(e)openEvent(e,null);};
+  });
+  renderCalendar();
+  moreBtn.hidden=state.expanded||up.length<=6;
+  if(!moreBtn.hidden)moreBtn.textContent="Show all "+up.length+" coming up ↓";
+}
+render();
+applyRoute();
+})();
+</script>
+<script>
+/* Poké Ball cursor sparkle trail + catch burst on click (fine pointers only) */
+(function(){
+  if(!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var colors=["#ffcb05","#ee1515","#ffffff","#ff9d00"],lastX=-999,lastY=-999,lastT=0,live=0;
+  function spark(x,y,dx,dy,size,dur){
+    if(live>40) return;
+    live++;
+    var s=document.createElement("i");
+    s.className="cursor-spark";
+    s.style.left=x+"px";s.style.top=y+"px";
+    s.style.width=size+"px";s.style.height=size+"px";
+    s.style.background=colors[Math.floor(Math.random()*colors.length)];
+    document.body.appendChild(s);
+    var done=function(){if(s.parentNode)s.remove();live--;};
+    var anim=s.animate([
+      {transform:"translate(-50%,-50%) rotate(0deg) scale(1)",opacity:.95},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) rotate(150deg) scale(.12)",opacity:0}
+    ],{duration:dur,easing:"cubic-bezier(.2,.8,.3,1)"});
+    anim.onfinish=done;
+    setTimeout(done,dur+120);
+  }
+  document.addEventListener("pointermove",function(e){
+    if(e.pointerType==="touch") return;
+    var now=performance.now(),dx=e.clientX-lastX,dy=e.clientY-lastY;
+    if(now-lastT<55||dx*dx+dy*dy<900) return;
+    lastX=e.clientX;lastY=e.clientY;lastT=now;
+    spark(e.clientX+(Math.random()*16-8),e.clientY+(Math.random()*16-8),
+      Math.random()*26-13,12+Math.random()*18,6+Math.random()*6,640);
+  },{passive:true});
+  document.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="touch") return;
+    var ring=document.createElement("i");
+    ring.className="cursor-ring";
+    ring.style.left=e.clientX+"px";ring.style.top=e.clientY+"px";
+    document.body.appendChild(ring);
+    var anim=ring.animate([
+      {transform:"scale(.35)",opacity:1},
+      {transform:"scale(2.3)",opacity:0}
+    ],{duration:520,easing:"cubic-bezier(.2,.8,.3,1)"});
+    anim.onfinish=function(){ring.remove();};
+    setTimeout(function(){if(ring.parentNode)ring.remove();},700);
+    for(var i=0;i<10;i++){
+      var a=(i/10)*Math.PI*2+Math.random()*.5,d=28+Math.random()*24;
+      spark(e.clientX,e.clientY,Math.cos(a)*d,Math.sin(a)*d,7+Math.random()*7,580);
+    }
+  },{passive:true});
 })();
 </script>
 </body>
