@@ -304,6 +304,29 @@ main#lab-main{height:100dvh;display:flex}
  .dg-mesh-note{margin-top:.75rem}
 }
 @media(max-width:1180px){.dg-conn span{text-align:left}}
+/* Pegasus fill (Pierce: "a lot of space in pegasus"): 9 services as a
+   3x3 of proper tiles with big icons — no empty fifth cell, no void band
+   above the pipeline. Away devices centred + bigger to kill its upper void. */
+@media(min-width:1181px){
+ .dg-server{justify-content:flex-start}
+ .dg-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,1.6vh,1.1rem);width:100%;max-width:820px;margin:0 auto;align-content:space-evenly}
+ .dg-svc{background:rgba(255,255,255,.032);border:1px solid rgba(148,197,255,.10);border-radius:14px;padding:clamp(.7rem,1.8vh,1.15rem) .5rem;gap:.5rem;font-size:.82rem;justify-content:center}
+ .dg-svc img{width:clamp(56px,min(6vw,9.5vh),88px);height:clamp(56px,min(6vw,9.5vh),88px)}
+ .dg-svc span{font-size:.68rem}
+ .dg-svc span.dg-docker{font-size:.64rem;padding:.2rem .6rem .2rem .45rem}
+ .dg-svc span.dg-docker img{width:17px;height:17px}
+ .dg-pipeline{margin-top:clamp(.7rem,1.6vh,1rem);padding-top:clamp(.55rem,1.3vh,.85rem);border-top:1px solid rgba(148,197,255,.12)}
+ .dg-remote-devices{align-content:center;gap:1rem}
+ .dg-zone-remote .dg-client{font-size:.8rem;gap:.55rem}
+ .dg-zone-remote .dg-client svg{width:clamp(56px,8vh,76px);height:clamp(44px,6.2vh,60px)}
+}
+@media(max-height:900px) and (min-width:1181px){
+ .dg-logo-grid{gap:.55rem}
+ .dg-svc{padding:.55rem .4rem;gap:.35rem;font-size:.74rem}
+ .dg-svc img{width:clamp(40px,6.8vh,56px);height:clamp(40px,6.8vh,56px)}
+ .dg-pipeline{margin-top:.5rem;padding-top:.45rem}
+ .dg-zone-remote .dg-client svg{width:52px;height:42px}
+}
 </style>
 </head>
 <body>
