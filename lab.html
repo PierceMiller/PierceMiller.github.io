@@ -95,6 +95,15 @@
 .dg-mesh-label img{width:20px;height:20px}
 .dg-pipeline{font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,1vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:clamp(.6rem,1.6vh,1rem)}
 .dg-mesh-note{margin-top:.9rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#C4B5FD}
+/* Jarvis node: AI assistant reaching Pegasus over the mesh (not on the server) */
+.dg-jarvis{position:relative;margin-top:clamp(.6rem,1.6vh,1rem);display:flex;align-items:center;gap:.85rem;border:1px dashed rgba(34,211,238,.65);border-radius:12px;background:rgba(34,211,238,.06);padding:.55rem .9rem}
+.dg-jarvis::before{content:"";position:absolute;left:50%;top:calc(-1 * clamp(.6rem,1.6vh,1rem));width:2px;height:clamp(.6rem,1.6vh,1rem);transform:translateX(-50%);background:repeating-linear-gradient(180deg,#22D3EE 0 5px,transparent 5px 9px);animation:dgflow-v 1s linear infinite}
+.dg-jarvis svg{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 10px rgba(34,211,238,.55))}
+.dg-jarvis .dg-rings{transform-origin:32px 32px;animation:dgspin 24s linear infinite}
+@keyframes dgspin{to{transform:rotate(360deg)}}
+.dg-jarvis b{display:block;font-family:Anton,sans-serif;font-size:1.05rem;letter-spacing:.14em;color:#A5F3FC;line-height:1.1}
+.dg-jarvis span{display:block;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.55;margin-top:.15rem}
+@media (prefers-reduced-motion:reduce){.dg-jarvis::before,.dg-jarvis .dg-rings{animation:none}}
 .dg-server{background:rgba(7,14,10,.55);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:1rem .8rem .9rem}
 .dg-server-head{display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:Anton,sans-serif;font-size:1.5rem;letter-spacing:.05em;margin-bottom:.15rem}
 .dg-server-sub{text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
@@ -212,7 +221,7 @@ main#lab-main{height:100dvh;display:flex}
 <body>
 <main id="lab-main">
   <section class="lab-stage" aria-label="Homelab diagram">
-<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Pi-hole filters DNS on the home network, blocking ads for every device">
+<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to watch Plex, file collections and deliver morning briefings. Pi-hole filters DNS on the home network, blocking ads for every device">
       <!-- placeholders if Pierce supplies them: VLAN IDs, subnets, hardware models -->
       <aside class="dg-services">
         <h3>Home <em>Lab</em></h3>
@@ -282,6 +291,10 @@ main#lab-main{height:100dvh;display:flex}
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="Pi-hole logo" loading="lazy" decoding="async">Pi-hole<span>DNS</span></div>
               </div>
               <p class="dg-pipeline">Requestrr → Prowlarr → Sonarr / Radarr → qBittorrent → Library → Plex</p>
+            </div>
+            <div class="dg-jarvis">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><g class="dg-rings" fill="none" stroke="#22D3EE"><circle cx="32" cy="32" r="27" stroke-width="2" stroke-dasharray="10 6" opacity=".55"/><circle cx="32" cy="32" r="19" stroke-width="2.5" stroke-dasharray="22 8" opacity=".8"/><circle cx="32" cy="32" r="11" stroke-width="2" opacity=".95"/></g><circle cx="32" cy="32" r="4.5" fill="#A5F3FC"/></svg>
+              <div><b>JARVIS</b><span>AI assistant — watches Plex, files collections, morning briefings · in via the mesh</span></div>
             </div>
             <p class="dg-mesh-note">Remote access only via Tailscale · No open ports</p>
           </div>
