@@ -365,6 +365,31 @@ main#lab-main{height:100dvh;display:flex}
  .dg-jarvis b{font-size:.95rem}
  .dg-jarvis span{font-size:.54rem}
 }
+/* full-screen tile clip fix (Pierce screenshot c2b2489): at full-screen
+   viewport heights the tile content (icon+name+sublabel/pill) was taller
+   than its minmax(0,1fr) row, so overflow:hidden cut sublabels in half.
+   Tile internals now scale conservatively with vh at every desktop tier
+   so the whole stack always fits inside its row; embed heights included. */
+@media(min-width:1181px){
+ .dg-svc{padding:clamp(.4rem,1vh,.75rem) .5rem;gap:clamp(.25rem,.7vh,.45rem);font-size:.78rem;line-height:1.15}
+ .dg-svc img{flex:none;width:clamp(38px,min(4.5vw,5vh),60px);height:clamp(38px,min(4.5vw,5vh),60px)}
+ .dg-svc span{font-size:.62rem;line-height:1.15}
+ .dg-svc span.dg-docker{font-size:.58rem;padding:.12rem .5rem .12rem .38rem}
+ .dg-svc span.dg-docker img{width:13px;height:13px}
+ .dg-server-sub{margin-bottom:clamp(.5rem,1.4vh,1rem)}
+}
+@media(max-height:900px) and (min-width:1181px){
+ .dg-svc{padding:.4rem .4rem;gap:.3rem;font-size:.72rem}
+ .dg-svc img{width:clamp(30px,4.6vh,44px);height:clamp(30px,4.6vh,44px)}
+ .dg-svc span{font-size:.58rem}
+ .dg-svc span.dg-docker{font-size:.54rem;padding:.1rem .42rem .1rem .32rem}
+ .dg-svc span.dg-docker img{width:11px;height:11px}
+}
+@media(max-height:700px) and (min-width:1181px){
+ .dg-svc{padding:.32rem .35rem;gap:.22rem;font-size:.66rem}
+ .dg-svc img{width:clamp(24px,4vh,34px);height:clamp(24px,4vh,34px)}
+ .dg-svc span{font-size:.54rem}
+}
 </style>
 </head>
 <body>
