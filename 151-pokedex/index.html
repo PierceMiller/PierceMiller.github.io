@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://assets.tcgdex.net">
-<link rel="preload" as="image" href="https://assets.tcgdex.net/en/sv/sv03.5/006/high.webp">
+<link rel="preload" as="image" href="https://assets.tcgdex.net/en/sv/sv03.5/199/high.webp">
 <title>151 Pokédex — The Originals</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@ h1 .thin{display:block;font-size:.42em;font-weight:700;letter-spacing:.14em;colo
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(255,170,0,.42)}
 .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:14px 24px;font-weight:700;font-size:15px;transition:.2s}
 .btn-ghost:hover{border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
-.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:36px}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:36px}
 .hstat b{font-family:Unbounded,sans-serif;font-size:24px;display:block}
 .hstat span{font-size:11px;letter-spacing:.18em;color:var(--faint);font-family:"JetBrains Mono",monospace}
 
@@ -146,7 +146,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 70%,transparent);
   box-shadow:0 22px 44px -14px color-mix(in srgb,var(--c) 55%,transparent)}
 .card .watermark{position:absolute;top:2px;right:8px;font-family:Unbounded,sans-serif;font-weight:900;font-size:54px;color:rgba(255,255,255,.055);line-height:1;pointer-events:none}
-.card .dexno{display:flex;align-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--muted);padding-right:42px;min-height:20px}
+.card .dexno{display:flex;align-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--muted);padding-right:42px;min-height:20px;white-space:nowrap}
 .card .cardno{margin-left:auto;color:var(--faint);letter-spacing:.14em;font-size:11px}
 .card .artwrap{position:relative;display:grid;place-items:center;padding:10px 0 4px}
 .card .artwrap::before{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;
@@ -167,6 +167,23 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .badge{display:inline-block;margin-left:7px;vertical-align:2px;font-size:9.5px;font-weight:800;letter-spacing:.16em;padding:4px 9px;border-radius:999px;
   background:linear-gradient(92deg,#ffcb05,#ff8a00);color:#1a1200}
 .badge.myth{background:linear-gradient(92deg,#f0a6ff,#8b5cf6);color:#fff}
+.badge.art{background:linear-gradient(92deg,#f6d365,#fda085 55%,#c084fc);color:#2a1200}
+.card.artcard{border-color:color-mix(in srgb,var(--c) 55%,rgba(255,203,5,.35));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,var(--panel)) 0%,var(--panel) 62%)}
+.card.artcard .dexno{color:var(--accent)}
+.d-cardmeta{position:relative;margin-top:16px;text-align:center;font-family:"JetBrains Mono",monospace;
+  font-size:11.5px;letter-spacing:.16em;color:var(--muted);line-height:1.8;max-width:92%}
+.d-cardmeta b{color:var(--accent);font-weight:700}
+#dImg{transition:opacity .22s ease}
+#dImg.fading{opacity:0}
+.variant-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.variant-row .vlabel{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--faint);width:100%}
+.variantbtn{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;
+  padding:9px 16px;font-weight:700;font-size:13px;transition:.2s}
+.variantbtn:hover{border-color:rgba(255,203,5,.65);transform:translateY(-1px)}
+.variantbtn.on{background:linear-gradient(92deg,#ffcb05,#ff8a00);color:#1a1200;border-color:transparent}
+.variantbtn.art{border-color:rgba(192,132,252,.55)}
+.variantbtn.art.on{background:linear-gradient(92deg,#f6d365,#fda085 55%,#c084fc);color:#2a1200}
 .vsbtn{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
   background:rgba(8,10,16,.55);backdrop-filter:blur(6px);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--muted);transition:.2s}
 .vsbtn:hover{color:var(--accent);border-color:var(--accent)}
@@ -320,6 +337,8 @@ footer b{color:var(--muted)}
   .card{padding:14px 14px 13px}
   .grid-foil{width:min(100%,152px)}
   .card h3{font-size:17px}
+  .card .dexno{font-size:10.5px;letter-spacing:.12em;padding-right:40px}
+  .card .cardno{font-size:10px;letter-spacing:.08em}
   .go-mini{display:none}
   .vs-mid{padding-top:64px}
   .vs-row{grid-template-columns:1fr 84px 1fr;gap:8px}
@@ -343,6 +362,7 @@ footer b{color:var(--muted)}
     <div class="brand"><span class="ball"></span> KANTO&nbsp;DEX&nbsp;//&nbsp;GEN&nbsp;I</div>
     <nav class="top-links">
       <button class="pillbtn" data-jump="dex">Browse all 151</button>
+      <button class="pillbtn" data-jump="art">✦ Art rares</button>
       <button class="pillbtn" id="randomBtn">🎲 Random</button>
       <button class="pillbtn" data-jump="legendary">Legendaries</button>
     </nav>
@@ -352,15 +372,16 @@ footer b{color:var(--muted)}
     <div>
       <p class="kicker">POKÉMON GO FIELD GUIDE · SCARLET &amp; VIOLET—151 TCG</p>
       <h1><span class="num">151</span><span class="thin">THE ORIGINALS</span></h1>
-      <p class="hero-sub">Every Kanto Pokémon as its <b>Scarlet &amp; Violet—151 trading card</b>.
-      Max CP, GO stats, movesets, weaknesses, evolution candy and <b>copy-ready search strings</b> —
-      the whole first generation in one fast, beautiful binder.</p>
+      <p class="hero-sub">Every Kanto Pokémon as its <b>Scarlet &amp; Violet—151 trading card</b> — plus all
+      <b>23 Illustration &amp; Special Illustration Rares</b>. Max CP, GO stats, movesets, weaknesses,
+      evolution candy and <b>copy-ready search strings</b> underneath.</p>
       <div class="hero-cta">
         <button class="btn-primary" data-jump="dex">Open the Pokédex ↓</button>
         <button class="btn-ghost" id="heroFeaturedBtn">View featured</button>
       </div>
       <div class="hero-stats">
         <div class="hstat"><b>151</b><span>POKÉMON</span></div>
+        <div class="hstat"><b id="statArt">23</b><span>ART RARES</span></div>
         <div class="hstat"><b id="statTypes">—</b><span>TYPES</span></div>
         <div class="hstat"><b id="statCp">—</b><span>TOP CP · LV50</span></div>
         <div class="hstat"><b id="statMega">—</b><span>MEGA FORMS</span></div>
@@ -392,7 +413,7 @@ footer b{color:var(--muted)}
     <div class="searchrow">
       <label class="searchbox">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="search" type="search" placeholder="Search name, type, move…  e.g. gengar, dragon, frenzy plant" autocomplete="off">
+        <input id="search" type="search" placeholder="Search name, type, move, illustrator…  e.g. gengar, art rare, miki kudo" autocomplete="off">
         <kbd>/</kbd>
       </label>
       <select id="sort" aria-label="Sort Pokémon">
@@ -421,7 +442,7 @@ footer b{color:var(--muted)}
 
 <footer>
   <b>151 Pokédex</b> — built for the hunt.<br>
-  Card images: Scarlet &amp; Violet—151 (MEW) via TCGdex · Data: PokéAPI + Pokémon GO game master (via pokemon-go-api) · Max CP shown for 100% IVs · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. Fan project, not affiliated.
+  Card images: Scarlet &amp; Violet—151 (MEW) via TCGdex, including all 23 Illustration &amp; Special Illustration Rares (166–181, 198–204) · Data: PokéAPI + Pokémon GO game master (via pokemon-go-api) · Max CP shown for 100% IVs · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. Fan project, not affiliated.
 </footer>
 
 <div class="tray" id="tray"></div>
@@ -467,13 +488,43 @@ fairy:{fire:.5,fighting:2,poison:.5,dragon:2,dark:2,steel:.5}};
 const GO_MULT={2:1.6,1:1,0.5:0.625,0:0.390625};
 const byId={}; DEX.forEach(p=>byId[p.id]=p);
 const pad=n=>String(n).padStart(3,"0");
-const art=(p,size)=>"https://assets.tcgdex.net/en/sv/sv03.5/"+pad(p.id)+"/"+(size||"high")+".webp"; /* Scarlet & Violet—151 (sv03.5) TCG card via TCGdex CDN, card number = dex number; remote so this single file works anywhere (e.g. GitHub Pages) with no assets folder */
-const artSet=p=>art(p,"low")+" 245w, "+art(p)+" 600w";
+const cardArt=(no,size)=>"https://assets.tcgdex.net/en/sv/sv03.5/"+pad(no)+"/"+(size||"high")+".webp"; /* Scarlet & Violet—151 (sv03.5) via TCGdex CDN; remote so this single file works anywhere (e.g. GitHub Pages) with no assets folder */
+const cardArtSet=no=>cardArt(no,"low")+" 245w, "+cardArt(no)+" 600w";
+const art=(p,size)=>cardArt(p.id,size); /* base-set card number = dex number */
+const artSet=p=>cardArtSet(p.id);
+/* Every art rare in the set (verified against TCGdex): 16 Illustration Rares 166–181 + 7 Special Illustration Rares 198–204.
+   dex:null = Trainer card (no GO entry); base = its ordinary print number. */
+const ART_RARES=[
+ {no:166,dex:1,name:"Bulbasaur",rarity:"Illustration rare",illus:"Yoriyuki Ikegami"},
+ {no:167,dex:2,name:"Ivysaur",rarity:"Illustration rare",illus:"Yoriyuki Ikegami"},
+ {no:168,dex:4,name:"Charmander",rarity:"Illustration rare",illus:"miki kudo"},
+ {no:169,dex:5,name:"Charmeleon",rarity:"Illustration rare",illus:"miki kudo"},
+ {no:170,dex:7,name:"Squirtle",rarity:"Illustration rare",illus:"Mitsuhiro Arita"},
+ {no:171,dex:8,name:"Wartortle",rarity:"Illustration rare",illus:"Mitsuhiro Arita"},
+ {no:172,dex:10,name:"Caterpie",rarity:"Illustration rare",illus:"Teeziro"},
+ {no:173,dex:25,name:"Pikachu",rarity:"Illustration rare",illus:"Hiroyuki Yamamoto"},
+ {no:174,dex:34,name:"Nidoking",rarity:"Illustration rare",illus:"Misaki Hashimoto"},
+ {no:175,dex:54,name:"Psyduck",rarity:"Illustration rare",illus:"Whisker"},
+ {no:176,dex:61,name:"Poliwhirl",rarity:"Illustration rare",illus:"Gemi"},
+ {no:177,dex:67,name:"Machoke",rarity:"Illustration rare",illus:"Tetsu Kayama"},
+ {no:178,dex:114,name:"Tangela",rarity:"Illustration rare",illus:"Oswaldo KATO"},
+ {no:179,dex:122,name:"Mr. Mime",rarity:"Illustration rare",illus:"OKACHEKE"},
+ {no:180,dex:138,name:"Omanyte",rarity:"Illustration rare",illus:"Yano Keiji"},
+ {no:181,dex:148,name:"Dragonair",rarity:"Illustration rare",illus:"rika"},
+ {no:198,dex:3,name:"Venusaur ex",rarity:"Special illustration rare",illus:"Yoriyuki Ikegami"},
+ {no:199,dex:6,name:"Charizard ex",rarity:"Special illustration rare",illus:"miki kudo"},
+ {no:200,dex:9,name:"Blastoise ex",rarity:"Special illustration rare",illus:"Mitsuhiro Arita"},
+ {no:201,dex:65,name:"Alakazam ex",rarity:"Special illustration rare",illus:"Shinya Komatsu"},
+ {no:202,dex:145,name:"Zapdos ex",rarity:"Special illustration rare",illus:"Shiburingaru"},
+ {no:203,dex:null,name:"Erika's Invitation",rarity:"Special illustration rare",illus:"Cona Nitanda",base:160,color:"#7AC74C"},
+ {no:204,dex:null,name:"Giovanni's Charisma",rarity:"Special illustration rare",illus:"Hideki Ishikawa",base:161,color:"#705746"}];
+const artByDex={}; ART_RARES.forEach(a=>{if(a.dex)(artByDex[a.dex]=artByDex[a.dex]||[]).push(a);});
+const shortRarity=r=>r.startsWith("Special")?"SIR":"IR";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const typePill=t=>'<span class="type" style="--tc:'+TYPE_COLORS[t]+'">'+t+'</span>';
 const bst=p=>p.stats.reduce((a,b)=>a+b,0);
 
-let state={q:"",type:null,special:null,sort:"dex",holo:false,compare:[],current:null,moveTab:"fast"};
+let state={q:"",type:null,special:null,sort:"dex",holo:false,compare:[],current:null,cardNo:null,moveTab:"fast"};
 
 /* pointer tilt + glare on the big cards */
 function attachTilt(el){
@@ -504,18 +555,23 @@ function setHolo(v){
 }
 
 /* ---------- hero featured ---------- */
-const FEATURED=[6,94,25,149,150,130,3,143,133,151];
+const FEATURED=[{id:6,card:199},{id:25,card:173},{id:3,card:198},{id:9,card:200},{id:148,card:181},
+ {id:65,card:201},{id:145,card:202},{id:4,card:168},{id:54,card:175},{id:94,card:94}]; /* art rares up front, Gengar base print to close */
 let featIdx=0,featTimer=null;
 const stageImg=document.getElementById("stageImg");
 const stageFloat=document.getElementById("stageFloat");
 function showFeatured(i,animate){
   featIdx=(i+FEATURED.length)%FEATURED.length;
-  const p=byId[FEATURED[featIdx]];
+  const f=FEATURED[featIdx],p=byId[f.id];
+  const print=ART_RARES.find(a=>a.no===f.card);
   document.documentElement.style.setProperty("--glow",TYPE_COLORS[p.types[0]]);
   const apply=()=>{
-    stageImg.srcset=artSet(p); stageImg.sizes="(max-width:860px) 72vw, 312px"; stageImg.src=art(p); stageImg.alt=p.name+" — Scarlet & Violet 151 TCG card "+pad(p.id)+"/165";
-    new Image().src=art(byId[FEATURED[(featIdx+1)%FEATURED.length]]);
-    document.getElementById("stageDex").textContent="№ "+pad(p.id)+" · "+p.genus.toUpperCase();
+    stageImg.srcset=cardArtSet(f.card); stageImg.sizes="(max-width:860px) 72vw, 312px"; stageImg.src=cardArt(f.card);
+    stageImg.alt=(print?print.name:p.name)+" — Scarlet & Violet 151 "+(print?print.rarity+" ":"")+"TCG card "+pad(f.card)+"/165";
+    new Image().src=cardArt(FEATURED[(featIdx+1)%FEATURED.length].card);
+    document.getElementById("stageDex").textContent=print
+      ?"✦ MEW "+pad(f.card)+"/165 · "+print.rarity.toUpperCase()
+      :"№ "+pad(p.id)+" · "+p.genus.toUpperCase();
     document.getElementById("stageName").textContent=p.name;
     document.getElementById("stageTypes").innerHTML=p.types.map(typePill).join("");
     document.querySelectorAll("#stageDots .dot").forEach((d,j)=>d.classList.toggle("on",j===featIdx));
@@ -523,14 +579,14 @@ function showFeatured(i,animate){
   };
   if(animate){stageFloat.classList.add("swap");setTimeout(apply,240);}else apply();
 }
-document.getElementById("stageDots").innerHTML=FEATURED.map((id,i)=>
-  '<button class="dot" data-i="'+i+'" aria-label="Featured '+byId[id].name+'"><i></i></button>').join("");
+document.getElementById("stageDots").innerHTML=FEATURED.map((f,i)=>
+  '<button class="dot" data-i="'+i+'" aria-label="Featured '+byId[f.id].name+'"><i></i></button>').join("");
 document.querySelectorAll("#stageDots .dot").forEach(d=>d.onclick=()=>{showFeatured(+d.dataset.i,true);restartFeat();});
 document.getElementById("stagePrev").onclick=()=>{showFeatured(featIdx-1,true);restartFeat();};
 document.getElementById("stageNext").onclick=()=>{showFeatured(featIdx+1,true);restartFeat();};
-document.getElementById("stageFoil").onclick=()=>openDetail(FEATURED[featIdx]);
+document.getElementById("stageFoil").onclick=()=>openDetail(FEATURED[featIdx].id,FEATURED[featIdx].card);
 attachTilt(document.getElementById("stageFoil"));
-document.getElementById("heroFeaturedBtn").onclick=()=>openDetail(FEATURED[featIdx]);
+document.getElementById("heroFeaturedBtn").onclick=()=>openDetail(FEATURED[featIdx].id,FEATURED[featIdx].card);
 function restartFeat(){
   clearInterval(featTimer);
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -545,7 +601,9 @@ const allTypes=[...new Set(DEX.flatMap(p=>p.types))];
 document.getElementById("statTypes").textContent=allTypes.length;
 document.getElementById("statCp").textContent=Math.max(...DEX.map(p=>p.go.cp50)).toLocaleString();
 document.getElementById("statMega").textContent=DEX.reduce((a,p)=>a+p.go.mega.length,0);
-const marqueeItems=DEX.map(p=>"<span><b>№"+pad(p.id)+"</b> "+esc(p.name.toUpperCase())+"</span>").join("");
+document.getElementById("statArt").textContent=ART_RARES.length;
+const marqueeItems=DEX.map(p=>"<span><b>№"+pad(p.id)+"</b> "+esc(p.name.toUpperCase())+"</span>").join("")
+  +ART_RARES.map(a=>"<span><b>✦ MEW "+pad(a.no)+"</b> "+esc(a.name.toUpperCase())+" "+shortRarity(a.rarity)+"</span>").join("");
 document.getElementById("marquee").innerHTML=marqueeItems+marqueeItems;
 
 /* ---------- filters ---------- */
@@ -561,6 +619,7 @@ typeChips.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
 });
 const SPECIALS=[
  {key:null,label:"Everyone"},
+ {key:"art",label:"✦ Art rares · 23"},
  {key:"legendary",label:"★ Legendary & Mythical"},
  {key:"mega",label:"Mega Evolution"},
  {key:"gmax",label:"Gigantamax"},
@@ -583,6 +642,8 @@ document.getElementById("sort").onchange=e=>{state.sort=e.target.value;render();
 document.getElementById("holoToggle").onclick=()=>setHolo(!state.holo);
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{
   if(b.dataset.jump==="legendary")setSpecial("legendary");
+  else if(b.dataset.jump==="art")setSpecial("art");
+  else if(b.dataset.jump==="dex")setSpecial(null);
   document.getElementById("dex").scrollIntoView({behavior:"smooth"});
 });
 function randomMon(){openDetail(1+Math.floor(Math.random()*151));}
@@ -602,11 +663,14 @@ function matches(p){
   if(state.special==="final" && !isFinal(p))return false;
   if(state.special==="starter" && ![1,2,3,4,5,6,7,8,9,25,26].includes(p.id))return false;
   if(state.special==="eevee" && ![133,134,135,136].includes(p.id))return false;
+  if(state.special==="art" && !artByDex[p.id])return false;
   if(state.q){
     const q=state.q.replace(/^#/,"");
     const hay=[p.name,p.slug,String(p.id),pad(p.id),p.genus,p.types.join(" "),
       p.go.quick.concat(p.go.charged).map(m=>m.name).join(" "),
-      p.abilities.map(a=>a.name).join(" ")].join(" ").toLowerCase();
+      p.abilities.map(a=>a.name).join(" "),
+      (artByDex[p.id]||[]).map(a=>"art rare illustration "+shortRarity(a.rarity)+" "+a.rarity+" "+a.name+" "+a.illus+" "+a.no+" "+pad(a.no)).join(" ")
+      ].join(" ").toLowerCase();
     if(!q.split(/\s+/).every(w=>hay.includes(w)))return false;
   }
   return true;
@@ -620,10 +684,68 @@ const SORTERS={
 /* ---------- grid ---------- */
 const grid=document.getElementById("grid");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"60px"});
+function artMatches(a){
+  const p=a.dex?byId[a.dex]:null;
+  if(state.type && !(p&&p.types.includes(state.type)))return false;
+  if(state.q){
+    const q=state.q.replace(/^#/,"");
+    const hay=[a.name,a.rarity,shortRarity(a.rarity),"art rare illustration",a.illus,String(a.no),pad(a.no),
+      p?p.name+" "+pad(p.id)+" "+p.types.join(" ")+" "+p.go.quick.concat(p.go.charged).map(m=>m.name).join(" "):"trainer supporter"
+      ].join(" ").toLowerCase();
+    if(!q.split(/\s+/).every(w=>hay.includes(w)))return false;
+  }
+  return true;
+}
+function renderArtGrid(){
+  let list=ART_RARES.filter(artMatches);
+  if(state.sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(state.sort!=="dex")list.sort((a,b)=>{
+    const pa=a.dex?byId[a.dex]:null,pb=b.dex?byId[b.dex]:null;
+    if(!pa&&!pb)return a.no-b.no; if(!pa)return 1; if(!pb)return -1;
+    return SORTERS[state.sort](pa,pb);});
+  else list.sort((a,b)=>a.no-b.no);
+  document.getElementById("resultTitle").textContent=(state.q?('“'+state.q+'”'):"Art rares")+(state.holo?" · holo":"");
+  document.getElementById("resultCount").textContent=list.length+" / "+ART_RARES.length+" CARDS · 16 IR + 7 SIR";
+  if(!list.length){
+    grid.innerHTML='<div class="empty"><b>No art rares found</b>Try a name or an illustrator — like “miki kudo”.</div>';
+    return;
+  }
+  grid.innerHTML=list.map(a=>{
+    const p=a.dex?byId[a.dex]:null;
+    const c=p?TYPE_COLORS[p.types[0]]:a.color;
+    const picked=p&&state.compare.includes(p.id);
+    return '<article class="card artcard" data-art="'+a.no+'"'+(p?' data-id="'+p.id+'"':"")+' style="--c:'+c+'" tabindex="0" role="button" aria-label="Open '+esc(a.name)+' '+esc(a.rarity)+'">'
+      +(p?'<button class="vsbtn'+(picked?" picked":"")+'" data-vs="'+p.id+'" aria-label="Compare '+esc(p.name)+'">VS</button>':"")
+      +'<div class="watermark">'+pad(a.no)+'</div>'
+      +'<div class="dexno">✦ '+(p?"№ "+pad(p.id):"TRAINER")+'<span class="cardno">MEW '+pad(a.no)+'/165</span></div>'
+      +'<div class="artwrap"><div class="foil grid-foil"><img loading="lazy" decoding="async" width="600" height="825" src="'+cardArt(a.no,"low")+'" srcset="'+cardArtSet(a.no)+'" sizes="(max-width:860px) 152px, 196px" alt="'+esc(a.name)+' — Scarlet &amp; Violet 151 '+esc(a.rarity)+' card '+pad(a.no)+'/165, illustrated by '+esc(a.illus)+'"></div></div>'
+      +'<h3>'+esc(a.name)+'<span class="badge art">✦ '+shortRarity(a.rarity)+'</span></h3>'
+      +'<p class="genus">'+esc(a.rarity)+' · illus. '+esc(a.illus)+'</p>'
+      +'<div class="types">'+(p?p.types.map(typePill).join(""):'<span class="type" style="--tc:'+a.color+'">supporter</span>')+'</div>'
+      +(p?'<div class="card-foot"><div class="cp"><b>'+p.go.cp50.toLocaleString()+'</b><span>MAX CP · LV50 · GO</span></div>'
+          +'<div class="go-mini">ATK <b>'+p.go.attack+'</b> · DEF <b>'+p.go.defense+'</b><br>STA <b>'+p.go.stamina+'</b></div></div>'
+         :'<div class="card-foot"><div class="cp"><b>'+pad(a.base)+'/165</b><span>BASE PRINT</span></div>'
+          +'<div class="go-mini">SECRET RARE<br><b>✦ '+shortRarity(a.rarity)+'</b></div></div>')
+      +'</article>';
+  }).join("");
+  grid.querySelectorAll(".card").forEach(card=>{
+    const open=()=>{const a=ART_RARES.find(x=>x.no===+card.dataset.art);
+      if(a.dex)openDetail(a.dex,a.no);else openTrainer(a.no);};
+    card.addEventListener("click",e=>{
+      const vs=e.target.closest("[data-vs]");
+      if(vs){e.stopPropagation();toggleCompare(+vs.dataset.vs);return;}
+      open();
+    });
+    card.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}
+    });
+  });
+}
 function render(){
+  if(state.special==="art"){renderArtGrid();return;}
   const list=DEX.filter(matches).sort(SORTERS[state.sort]);
   const title=state.q?('“'+state.q+'”'):
-    state.special?SPECIALS.find(s=>s.key===state.special).label.replace(/^[★ ]+/,""):
+    state.special?SPECIALS.find(s=>s.key===state.special).label.replace(/^[★✦ ]+/,"").replace(/ · \d+$/,""):
     state.type?(state.type[0].toUpperCase()+state.type.slice(1)+" types"):"All 151";
   document.getElementById("resultTitle").textContent=title+(state.holo?" · holo":"");
   document.getElementById("resultCount").textContent=list.length+" / 151 SHOWN";
@@ -633,7 +755,8 @@ function render(){
   }
   grid.innerHTML=list.map(p=>{
     const c=TYPE_COLORS[p.types[0]];
-    const badge=p.mythical?'<span class="badge myth">MYTHICAL</span>':p.legendary?'<span class="badge">LEGENDARY</span>':"";
+    const badge=(p.mythical?'<span class="badge myth">MYTHICAL</span>':p.legendary?'<span class="badge">LEGENDARY</span>':"")
+      +(artByDex[p.id]?'<span class="badge art">✦ '+shortRarity(artByDex[p.id][0].rarity)+'</span>':"");
     const picked=state.compare.includes(p.id);
     return '<article class="card" data-id="'+p.id+'" style="--c:'+c+'" tabindex="0" role="button" aria-label="Open '+esc(p.name)+'">'
       +'<button class="vsbtn'+(picked?" picked":"")+'" data-vs="'+p.id+'" aria-label="Compare '+esc(p.name)+'">VS</button>'
@@ -719,6 +842,35 @@ function openCompare(){
   animateBars();
 }
 
+/* ---------- trainer art rare ---------- */
+function openTrainer(no){
+  const a=ART_RARES.find(x=>x.no===no);if(!a)return;
+  state.current=null;state.cardNo=no;
+  document.getElementById("navBtns").style.display="none";
+  document.getElementById("detail").innerHTML=
+  '<div class="d-hero" style="--c:'+a.color+'">'
+    +'<div class="d-art"><div class="rings"><i></i><i></i><i></i></div>'
+    +'<div class="d-float"><div class="foil d-foil" id="dFoil"><img width="600" height="825" src="'+cardArt(a.no)+'" srcset="'+cardArtSet(a.no)+'" sizes="(max-width:860px) 76vw, 350px" alt="'+esc(a.name)+' — Scarlet &amp; Violet 151 '+esc(a.rarity)+' card '+pad(a.no)+'/165, illustrated by '+esc(a.illus)+'"></div></div>'
+    +'<div class="d-cardmeta"><b>✦ MEW '+pad(a.no)+'/165</b> · '+esc(a.rarity).toUpperCase()+'<br>ILLUS. '+esc(a.illus).toUpperCase()+'</div></div>'
+    +'<div><div class="d-dex">TRAINER · SUPPORTER · TCG MEW '+pad(a.no)+'/165</div>'
+    +'<h2 class="d-name">'+esc(a.name)+'</h2>'
+    +'<p class="d-genus">'+esc(a.rarity)+' — one of only seven in the set.</p>'
+    +'<div class="types"><span class="type" style="--tc:'+a.color+'">supporter</span><span class="badge art" style="margin-left:0">✦ SIR</span></div>'
+    +'<p class="d-flavor">The secret-rare print of the '+esc(a.name)+' supporter, illustrated by '+esc(a.illus)+'. Its ordinary print is MEW '+pad(a.base)+'/165 — this full-art version sits beyond the set number, in the 198–204 Special Illustration Rare run.”</p>'
+    +'<div class="d-actions"><button class="toggle'+(state.holo?" on":"")+'" id="dHolo" style="height:46px" aria-pressed="'+state.holo+'">✨ Holo foil</button>'
+    +'<button class="toggle" id="dAllArt" style="height:46px">✦ All 23 art rares</button></div>'
+    +'<div class="facts">'
+    +'<div class="fact"><b>'+pad(a.no)+'/165</b><span>Card number</span></div>'
+    +'<div class="fact"><b>SIR</b><span>Rarity</span></div>'
+    +'<div class="fact"><b>'+pad(a.base)+'/165</b><span>Base print</span></div>'
+    +'</div></div></div>';
+  showOverlay();
+  attachTilt(document.getElementById("dFoil"));
+  document.getElementById("dHolo").onclick=()=>setHolo(!state.holo);
+  document.getElementById("dAllArt").onclick=()=>{closeOverlay();setSpecial("art");
+    document.getElementById("dex").scrollIntoView({behavior:"smooth"});};
+}
+
 /* ---------- detail ---------- */
 const overlay=document.getElementById("overlay");
 function showOverlay(){
@@ -782,9 +934,12 @@ function moveRow(m,p,isFast){
     +(!isFast?'<div class="energybar">'+Array.from({length:bars},()=>'<i class="full"></i>').join("")+Array.from({length:Math.max(0,3-bars)},()=>"<i></i>").join("")+"</div>":"")
     +'</div>';
 }
-function openDetail(id){
+function openDetail(id,cardNo){
   const p=byId[id];if(!p)return;
   state.current=id;state.moveTab="fast";
+  const prints=[{no:p.id,name:p.name,rarity:null,illus:null}].concat(artByDex[p.id]||[]);
+  let print=prints.find(x=>x.no===cardNo)||prints[0];
+  state.cardNo=print.no;
   document.getElementById("navBtns").style.display="flex";
   const c=TYPE_COLORS[p.types[0]];
   const mu=matchups(p);
@@ -803,12 +958,18 @@ function openDetail(id){
   document.getElementById("detail").innerHTML=
   '<div class="d-hero" style="--c:'+c+'">'
     +'<div class="d-art"><div class="rings"><i></i><i></i><i></i></div>'
-    +'<div class="d-float"><div class="foil d-foil" id="dFoil"><img id="dImg" width="600" height="825" src="'+art(p)+'" srcset="'+artSet(p)+'" sizes="(max-width:860px) 76vw, 350px" alt="'+esc(p.name)+' — Scarlet &amp; Violet 151 TCG card '+pad(p.id)+'/165"></div></div></div>'
-    +'<div><div class="d-dex">№ '+pad(p.id)+' · TCG MEW '+pad(p.id)+'/165'+(p.legendary?" · LEGENDARY":p.mythical?" · MYTHICAL":"")+'</div>'
+    +'<div class="d-float"><div class="foil d-foil" id="dFoil"><img id="dImg" width="600" height="825" src="'+cardArt(print.no)+'" srcset="'+cardArtSet(print.no)+'" sizes="(max-width:860px) 76vw, 350px" alt="'+esc(print.name)+' — Scarlet &amp; Violet 151 '+(print.rarity?esc(print.rarity)+" ":"")+'TCG card '+pad(print.no)+'/165"></div></div>'
+    +'<div class="d-cardmeta" id="dCardMeta"></div></div>'
+    +'<div><div class="d-dex" id="dDex"></div>'
     +'<h2 class="d-name">'+esc(p.name)+'</h2>'
     +'<p class="d-genus">'+esc(p.genus)+'</p>'
     +'<div class="types">'+p.types.map(typePill).join("")+'</div>'
     +'<p class="d-flavor">'+esc(p.flavor)+'”</p>'
+    +(prints.length>1
+      ?'<div class="variant-row"><span class="vlabel">CARD PRINT — BASE + ART RARE</span>'
+       +prints.map(x=>'<button class="variantbtn'+(x.rarity?" art":"")+(x.no===print.no?" on":"")+'" data-print="'+x.no+'">'
+         +(x.rarity?"✦ ":"")+pad(x.no)+'/165 · '+(x.rarity?esc(x.rarity):"Base print")+'</button>').join("")+'</div>'
+      :"")
     +'<div class="d-actions">'
     +'<button class="toggle'+(state.holo?" on":"")+'" id="dHolo" style="height:46px" aria-pressed="'+state.holo+'">✨ Holo foil</button>'
     +'<button class="toggle" id="dCompare" style="height:46px">VS Compare</button>'
@@ -876,6 +1037,30 @@ function openDetail(id){
 
   showOverlay();
   animateBars();
+  const applyPrint=x=>{
+    print=x;state.cardNo=x.no;
+    const img=document.getElementById("dImg");
+    img.classList.add("fading");
+    const swap=()=>{img.srcset=cardArtSet(x.no);img.src=cardArt(x.no);
+      img.alt=x.name+" — Scarlet & Violet 151 "+(x.rarity?x.rarity+" ":"")+"TCG card "+pad(x.no)+"/165"+(x.illus?", illustrated by "+x.illus:"");
+      img.onload=()=>img.classList.remove("fading");
+      setTimeout(()=>img.classList.remove("fading"),350);};
+    setTimeout(swap,140);
+    document.getElementById("dDex").textContent="№ "+pad(p.id)+" · TCG MEW "+pad(x.no)+"/165"
+      +(x.rarity?" · ✦ "+x.rarity.toUpperCase():(p.legendary?" · LEGENDARY":p.mythical?" · MYTHICAL":""));
+    document.getElementById("dCardMeta").innerHTML=x.rarity
+      ?"<b>✦ MEW "+pad(x.no)+"/165</b> · "+esc(x.rarity).toUpperCase()+"<br>ILLUS. "+esc(x.illus).toUpperCase()
+      :"MEW "+pad(x.no)+"/165 · BASE PRINT"+(artByDex[p.id]?"<br>✦ ART RARE PRINT ABOVE":"");
+    document.querySelectorAll("[data-print]").forEach(b=>b.classList.toggle("on",+b.dataset.print===x.no));
+  };
+  /* set captions for the opening print without the fade */
+  document.getElementById("dDex").textContent="№ "+pad(p.id)+" · TCG MEW "+pad(print.no)+"/165"
+    +(print.rarity?" · ✦ "+print.rarity.toUpperCase():(p.legendary?" · LEGENDARY":p.mythical?" · MYTHICAL":""));
+  document.getElementById("dCardMeta").innerHTML=print.rarity
+    ?"<b>✦ MEW "+pad(print.no)+"/165</b> · "+esc(print.rarity).toUpperCase()+"<br>ILLUS. "+esc(print.illus).toUpperCase()
+    :"MEW "+pad(print.no)+"/165 · BASE PRINT"+(artByDex[p.id]?"<br>✦ ART RARE PRINT ABOVE":"");
+  document.querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>{
+    const x=prints.find(y=>y.no===+b.dataset.print);if(x&&x.no!==print.no)applyPrint(x);});
   const renderMoves=()=>{
     const list=state.moveTab==="fast"?p.go.quick:p.go.charged;
     const sorted=[...list].sort((a,b)=>state.moveTab==="fast"
