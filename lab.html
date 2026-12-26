@@ -156,7 +156,7 @@
 body{display:flex;flex-direction:column;min-height:100svh}
 main#lab-main{flex:1;display:flex;flex-direction:column}
 .lab-stage{flex:1;display:flex;flex-direction:column;padding:clamp(.5rem,1.4vh,1.4rem) clamp(.6rem,1.6vw,1.4rem)}
-.lab-diagram{flex:1 0 auto;overflow:visible;border:none;padding:clamp(.9rem,2vh,2.2rem) clamp(1rem,2.2vw,2.2rem);grid-template-columns:minmax(250px,320px) 1fr;gap:clamp(1.1rem,2.4vw,2.4rem)}
+.lab-diagram{flex:1 0 auto;overflow:visible;border:none;padding:clamp(.8rem,1.8vh,1.8rem) clamp(.8rem,1.5vw,1.5rem);grid-template-columns:minmax(240px,292px) 1fr;gap:clamp(1rem,1.9vw,1.9rem)}
 .dg-services{padding-right:clamp(1.1rem,2.4vw,2.4rem);display:flex;flex-direction:column;justify-content:center}
 .dg-services h3{font-size:clamp(1.6rem,2.4vw,2.2rem)}
 .dg-services ul{gap:clamp(.35rem,1vh,.85rem)}
@@ -176,9 +176,9 @@ main#lab-main{flex:1;display:flex;flex-direction:column}
 .dg-client{font-size:.74rem}
 .dg-client svg{width:clamp(48px,7vh,66px);height:clamp(36px,5.5vh,50px)}
 .dg-conn span{font-size:.64rem}
-.dg-mesh{padding:clamp(1.4rem,3vh,2rem) 1.3rem clamp(.9rem,2vh,1.3rem);display:flex;flex-direction:column;justify-content:center}
+.dg-mesh{padding:clamp(1.4rem,3vh,2rem) 1rem clamp(.9rem,2vh,1.3rem);display:flex;flex-direction:column;justify-content:center}
 .dg-mesh-label{font-size:.76rem;padding:.55rem 1.2rem}
-.dg-server{padding:clamp(.9rem,2vh,1.4rem) 1rem clamp(.8rem,1.8vh,1.2rem)}
+.dg-server{padding:clamp(.9rem,2vh,1.4rem) .85rem clamp(.8rem,1.8vh,1.2rem)}
 .dg-server-head{font-size:clamp(1.6rem,min(3vw,5vh),2.6rem)}
 .dg-server-sub{font-size:.7rem;margin-bottom:1.3rem}
 .dg-logo-grid{gap:clamp(.7rem,1.8vh,1.3rem) .7rem}
@@ -222,8 +222,8 @@ main#lab-main{height:100dvh;display:flex}
 /* fit-width: never clip right edge in embed at mid viewports */
 .lab-diagram,.dg-main,.dg-stage,.dg-mesh,.dg-server{min-width:0}
 @media(max-width:1400px) and (min-width:1181px){
- .lab-diagram{grid-template-columns:210px minmax(0,1fr);gap:1.1rem;padding:1.2rem}
- .dg-services{padding-right:1.1rem}
+ .lab-diagram{grid-template-columns:210px minmax(0,1fr);gap:.9rem;padding:.9rem}
+ .dg-services{padding-right:.9rem}
  .dg-services h3{font-size:1.6rem}
  .dg-services .dg-sub{margin-bottom:.6rem}
  .dg-services ul{gap:.45rem}
@@ -231,15 +231,27 @@ main#lab-main{height:100dvh;display:flex}
  .dg-services li img{width:22px;height:22px}
  .dg-services li b{font-size:.84rem;line-height:1.2}
  .dg-services li div{min-width:0}
- .dg-main{--dg-a:190px}
- .dg-stage{grid-template-columns:var(--dg-a) 64px minmax(0,1fr)}
+ .dg-main{--dg-a:165px}
+ .dg-stage{grid-template-columns:var(--dg-a) 52px minmax(0,1fr)}
+ .dg-drop{--dg-mesh-x:calc(var(--dg-a) + 52px + (100% - var(--dg-a) - 52px)*.78)}
+ .dg-mesh{padding-left:.9rem;padding-right:.9rem}
+ .dg-server{padding-left:.7rem;padding-right:.7rem}
+ .dg-logo-grid{gap:.9rem .55rem}
  .dg-svc img{width:48px;height:48px}
+ .dg-svc span.dg-docker{font-size:.56rem;padding:.12rem .4rem;white-space:nowrap;letter-spacing:.06em}
+ .dg-svc span.dg-docker img{width:12px;height:12px}
+}
+/* short desktop embeds: caption is the first thing to clip, drop it before it does */
+@media(max-height:680px) and (min-width:1181px){
+ .dg-caption{display:none}
 }
 @media(max-width:1180px){
  body{overflow-y:auto;scrollbar-width:none}
  body::-webkit-scrollbar{display:none}
  main#lab-main{height:auto;min-height:100dvh}
- .lab-diagram{grid-template-columns:minmax(0,1fr);height:auto;min-height:100dvh;padding:1.1rem}
+ .lab-diagram{grid-template-columns:minmax(0,1fr);height:auto;min-height:100dvh;padding:.85rem}
+ .dg-mesh{padding-left:.85rem;padding-right:.85rem}
+ .dg-server{padding-left:.65rem;padding-right:.65rem}
  .dg-services{order:2;border-right:0;border-top:1px solid var(--line);padding:1.1rem 0 0}
  .dg-services ul{grid-template-columns:1fr 1fr}
  .dg-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:.6rem}
@@ -258,6 +270,8 @@ main#lab-main{height:100dvh;display:flex}
  .dg-services ul{grid-template-columns:minmax(0,1fr)}
  .dg-svc{min-width:0;overflow-wrap:anywhere}
  .dg-services li div{min-width:0}
+ .dg-svc span.dg-docker{font-size:.56rem;padding:.12rem .4rem;white-space:nowrap;letter-spacing:.06em}
+ .dg-svc span.dg-docker img{width:12px;height:12px}
 }
 </style>
 </head>
