@@ -391,11 +391,11 @@ footer b{color:var(--muted)}
     <div class="stage" id="stage">
       <div class="stage-glow"></div>
       <div class="rings"><i></i><i></i><i></i></div>
-      <div class="stage-float" id="stageFloat"><div class="foil stage-foil" id="stageFoil"><img id="stageImg" alt="" width="600" height="825" fetchpriority="high"></div></div>
+      <div class="stage-float" id="stageFloat"><div class="foil stage-foil" id="stageFoil"><img id="stageImg" src="https://assets.tcgdex.net/en/sv/sv03.5/199/high.webp" srcset="https://assets.tcgdex.net/en/sv/sv03.5/199/low.webp 245w, https://assets.tcgdex.net/en/sv/sv03.5/199/high.webp 600w" sizes="(max-width:860px) 72vw, 312px" alt="Charizard ex — Scarlet &amp; Violet 151 Special illustration rare TCG card 199/165" width="600" height="825" fetchpriority="high"></div></div>
       <div class="stage-card">
-        <div class="stage-dex" id="stageDex"></div>
-        <div class="stage-name" id="stageName"></div>
-        <div class="stage-types" id="stageTypes"></div>
+        <div class="stage-dex" id="stageDex">✦ MEW 199/165 · SPECIAL ILLUSTRATION RARE</div>
+        <div class="stage-name" id="stageName">Charizard</div>
+        <div class="stage-types" id="stageTypes"><span class="type" style="--tc:#EE8130">fire</span><span class="type" style="--tc:#A98FF3">flying</span></div>
         <div class="stage-nav">
           <button class="arrowbtn" id="stagePrev" aria-label="Previous featured">‹</button>
           <span id="stageDots" style="display:flex"></span>
@@ -554,47 +554,110 @@ function setHolo(v){
   rt.textContent=rt.textContent.replace(/ · holo$/,"")+(v?" · holo":"");
 }
 
-/* ---------- hero featured ---------- */
+/* ---------- hero featured ----------
+   Image, name, type, card number, glow and dots only ever change together,
+   in one synchronous swap, and only once the next card image has fully
+   loaded and decoded. Until then the current card stays on stage with its
+   own caption, so a slow CDN can delay the rotation but never desync it. */
 const FEATURED=[{id:6,card:199},{id:25,card:173},{id:3,card:198},{id:9,card:200},{id:148,card:181},
  {id:65,card:201},{id:145,card:202},{id:4,card:168},{id:54,card:175},{id:94,card:94}]; /* art rares up front, Gengar base print to close */
-let featIdx=0,featTimer=null;
+const FEAT_SIZES="(max-width:860px) 72vw, 312px";
+let featIdx=0;      /* index actually on stage (image + caption) */
+let featTarget=0;   /* index most recently requested (prev/next step from here) */
+let featTimer=null,featToken=0,featHover=false,featFocus=false;
 const stageImg=document.getElementById("stageImg");
 const stageFloat=document.getElementById("stageFloat");
+const featCache={}; /* card number -> Promise<Image> fully loaded + decoded */
+/* Preload with the exact srcset/sizes the stage uses, so the browser picks
+   (and caches) the same file the stage will paint — no second download. */
+function preloadFeatured(i,priority){
+  const f=FEATURED[(i%FEATURED.length+FEATURED.length)%FEATURED.length];
+  if(featCache[f.card])return featCache[f.card];
+  const img=new Image();
+  if(priority&&"fetchPriority" in img)img.fetchPriority=priority;
+  img.sizes=FEAT_SIZES;img.srcset=cardArtSet(f.card);img.src=cardArt(f.card);
+  const loaded=new Promise((resolve,reject)=>{
+    img.onload=()=>resolve(img);
+    img.onerror=()=>{
+      if(img.dataset.fallback){reject(new Error("card "+f.card+" failed to load"));return;}
+      img.dataset.fallback="1";img.removeAttribute("srcset");img.src=cardArt(f.card,"low");
+    };
+  }).then(im=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>im));
+  featCache[f.card]=loaded;
+  loaded.catch(()=>{delete featCache[f.card];}); /* a failure may succeed on a later pass */
+  return loaded;
+}
+function scheduleFeat(delay){
+  clearTimeout(featTimer);
+  if(featHover||featFocus||document.hidden)return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  featTimer=setTimeout(()=>showFeatured(featTarget+1,true),delay||4200);
+}
 function showFeatured(i,animate){
-  featIdx=(i+FEATURED.length)%FEATURED.length;
-  const f=FEATURED[featIdx],p=byId[f.id];
+  const idx=(i%FEATURED.length+FEATURED.length)%FEATURED.length;
+  featTarget=idx;
+  const token=++featToken; /* stale loads (rapid clicks, timer vs tap) are dropped */
+  clearTimeout(featTimer);
+  const f=FEATURED[idx],p=byId[f.id];
   const print=ART_RARES.find(a=>a.no===f.card);
-  document.documentElement.style.setProperty("--glow",TYPE_COLORS[p.types[0]]);
-  const apply=()=>{
-    stageImg.srcset=cardArtSet(f.card); stageImg.sizes="(max-width:860px) 72vw, 312px"; stageImg.src=cardArt(f.card);
-    stageImg.alt=(print?print.name:p.name)+" — Scarlet & Violet 151 "+(print?print.rarity+" ":"")+"TCG card "+pad(f.card)+"/165";
-    new Image().src=cardArt(FEATURED[(featIdx+1)%FEATURED.length].card);
-    document.getElementById("stageDex").textContent=print
-      ?"✦ MEW "+pad(f.card)+"/165 · "+print.rarity.toUpperCase()
-      :"№ "+pad(p.id)+" · "+p.genus.toUpperCase();
-    document.getElementById("stageName").textContent=p.name;
-    document.getElementById("stageTypes").innerHTML=p.types.map(typePill).join("");
-    document.querySelectorAll("#stageDots .dot").forEach((d,j)=>d.classList.toggle("on",j===featIdx));
+  preloadFeatured(idx,"high").then(img=>{
+    if(token!==featToken)return;
+    const swap=()=>{
+      if(token!==featToken)return;
+      featIdx=idx;
+      /* one atomic swap: glow, image, number, name, types, dots */
+      document.documentElement.style.setProperty("--glow",TYPE_COLORS[p.types[0]]);
+      stageImg.removeAttribute("srcset");
+      stageImg.src=img.currentSrc||img.src; /* the exact decoded file, paints this frame */
+      stageImg.alt=(print?print.name:p.name)+" — Scarlet & Violet 151 "+(print?print.rarity+" ":"")+"TCG card "+pad(f.card)+"/165";
+      document.getElementById("stageDex").textContent=print
+        ?"✦ MEW "+pad(f.card)+"/165 · "+print.rarity.toUpperCase()
+        :"№ "+pad(p.id)+" · "+p.genus.toUpperCase();
+      document.getElementById("stageName").textContent=p.name;
+      document.getElementById("stageTypes").innerHTML=p.types.map(typePill).join("");
+      document.querySelectorAll("#stageDots .dot").forEach((d,j)=>d.classList.toggle("on",j===idx));
+      stageFloat.classList.remove("swap");
+      preloadFeatured(idx+1,"high"); /* next card ready before its turn */
+      preloadFeatured(idx+2);
+      scheduleFeat();
+    };
+    if(animate&&stageImg.getAttribute("src")&&idx!==featIdx){
+      stageFloat.classList.add("swap");setTimeout(swap,240);
+    }else swap();
+  }).catch(()=>{
+    if(token!==featToken)return;
+    /* load failed: keep the current card with its own caption, move on shortly */
     stageFloat.classList.remove("swap");
-  };
-  if(animate){stageFloat.classList.add("swap");setTimeout(apply,240);}else apply();
+    scheduleFeat(1600);
+  });
 }
 document.getElementById("stageDots").innerHTML=FEATURED.map((f,i)=>
-  '<button class="dot" data-i="'+i+'" aria-label="Featured '+byId[f.id].name+'"><i></i></button>').join("");
-document.querySelectorAll("#stageDots .dot").forEach(d=>d.onclick=()=>{showFeatured(+d.dataset.i,true);restartFeat();});
-document.getElementById("stagePrev").onclick=()=>{showFeatured(featIdx-1,true);restartFeat();};
-document.getElementById("stageNext").onclick=()=>{showFeatured(featIdx+1,true);restartFeat();};
+  '<button class="dot'+(i===0?" on":"")+'" data-i="'+i+'" aria-label="Featured '+byId[f.id].name+'"><i></i></button>').join("");
+document.querySelectorAll("#stageDots .dot").forEach(d=>d.onclick=()=>showFeatured(+d.dataset.i,true));
+document.getElementById("stagePrev").onclick=()=>showFeatured(featTarget-1,true);
+document.getElementById("stageNext").onclick=()=>showFeatured(featTarget+1,true);
 document.getElementById("stageFoil").onclick=()=>openDetail(FEATURED[featIdx].id,FEATURED[featIdx].card);
 attachTilt(document.getElementById("stageFoil"));
 document.getElementById("heroFeaturedBtn").onclick=()=>openDetail(FEATURED[featIdx].id,FEATURED[featIdx].card);
-function restartFeat(){
-  clearInterval(featTimer);
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  featTimer=setInterval(()=>showFeatured(featIdx+1,true),4200);
-}
-document.getElementById("stage").addEventListener("mouseenter",()=>clearInterval(featTimer));
-document.getElementById("stage").addEventListener("mouseleave",restartFeat);
-showFeatured(0,false);restartFeat();
+const stageEl=document.getElementById("stage");
+stageEl.addEventListener("mouseenter",()=>{
+  if(!window.matchMedia("(hover: hover)").matches)return; /* a tap is not a hover */
+  featHover=true;clearTimeout(featTimer);
+});
+stageEl.addEventListener("mouseleave",()=>{featHover=false;scheduleFeat();});
+stageEl.addEventListener("focusin",()=>{featFocus=true;clearTimeout(featTimer);});
+stageEl.addEventListener("focusout",e=>{
+  if(stageEl.contains(e.relatedTarget))return;
+  featFocus=false;scheduleFeat();
+});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)clearTimeout(featTimer);else scheduleFeat();
+});
+showFeatured(0,false);
+/* warm the rest of the rotation at low priority once the page is idle */
+(window.requestIdleCallback||function(cb){setTimeout(cb,1800);})(()=>{
+  FEATURED.forEach((f,i)=>preloadFeatured(i,"low"));
+});
 
 /* hero stats + marquee */
 const allTypes=[...new Set(DEX.flatMap(p=>p.types))];
