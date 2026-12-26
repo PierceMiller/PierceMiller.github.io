@@ -104,6 +104,27 @@
         <blockquote>&ldquo;I highly recommend working with Pierce! The project looks absolutely brilliant — Pierce made the monthly donation seamless.&rdquo;</blockquote>
         <figcaption><strong>Nick Muir</strong> · Director, TreeTime</figcaption>
       </figure>
+      <figure class="quote-chip quote-chip-c project-chip card-chip">
+        <a href="https://piercemiller.github.io/151-pokedex/" target="_blank" rel="noopener" aria-label="151 Pokédex — side quest">
+          <img src="https://assets.tcgdex.net/en/sv/sv03.5/199/low.webp" srcset="https://assets.tcgdex.net/en/sv/sv03.5/199/low.webp 245w, https://assets.tcgdex.net/en/sv/sv03.5/199/high.webp 600w" sizes="72px" alt="Charizard ex Special Illustration Rare trading card" width="245" height="337" loading="lazy" decoding="async">
+          <span class="pc-body"><span class="qc-label mono">SIDE QUEST // 151</span><span class="pc-title">151 Pokédex <span class="pc-arrow">&#8599;</span></span><span class="pc-sub">Every original as its TCG card, GO stats underneath.</span></span>
+        </a>
+      </figure>
+      <figure class="quote-chip quote-chip-a project-chip">
+        <a href="https://piercemiller.github.io/selah/" target="_blank" rel="noopener" aria-label="Selah — Bible study site">
+          <span class="pc-body"><span class="qc-label mono">SIDE QUEST // SELAH</span><span class="pc-title">Selah <span class="pc-arrow">&#8599;</span></span><span class="pc-sub">Read deeply. Live faithfully. A Bible-study site built to help people study Scripture for themselves.</span></span>
+        </a>
+      </figure>
+      <figure class="quote-chip quote-chip-b project-chip">
+        <a href="#lab" aria-label="Movies 4K — see the lab">
+          <span class="pc-body"><span class="qc-label mono">SIDE QUEST // MOVIES 4K</span><span class="pc-title">Movies 4K <span class="pc-arrow">&#8599;</span></span><span class="pc-sub">A movie catalogue and Plex portal for the home library.</span></span>
+        </a>
+      </figure>
+      <figure class="quote-chip quote-chip-c project-chip">
+        <a href="https://pvpaotearoanz.github.io/" target="_blank" rel="noopener" aria-label="PVP Aotearoa Quiz">
+          <span class="pc-body"><span class="qc-label mono">SIDE QUEST // PVP</span><span class="pc-title">PVP Aotearoa Quiz <span class="pc-arrow">&#8599;</span></span><span class="pc-sub">Timed Pokémon type-effectiveness quiz — 15 seconds a question.</span></span>
+        </a>
+      </figure>
     </figure>
     <div class="hero-status mono">
       <p><span class="status-dot"></span>SENIOR IT SUPPORT ANALYST</p>
@@ -150,16 +171,23 @@
     <p class="eyebrow mono">03 / OFF DUTY</p>
     <h2 class="reveal-lines">The human, <em>off duty</em></h2>
     <style>
-      .offduty-blurb{display:flex;align-items:center;gap:1.6rem;margin-top:1.25rem;margin-bottom:1.5rem;padding:.85rem .75rem 1.1rem .9rem}
-      .offduty-blurb .lab-copy{margin:0;flex:1 1 auto;min-width:min(100%,240px)}
-      .tcg-thumb{flex:0 0 auto;width:74px;margin:.35rem .25rem;transform:rotate(-6deg);transition:transform .35s ease;text-decoration:none}
-      .tcg-thumb img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid rgba(34,211,238,.35);box-shadow:0 10px 26px rgba(0,0,0,.5);filter:grayscale(.65) contrast(1.06) brightness(.92);transition:filter .35s ease}
-      .tcg-thumb:hover,.tcg-thumb:focus-visible{transform:rotate(0deg) translateY(-3px)}
-      .tcg-thumb:hover img,.tcg-thumb:focus-visible img{filter:grayscale(0) contrast(1) brightness(1)}
-      @media (prefers-reduced-motion:reduce){.tcg-thumb,.tcg-thumb img{transition:none}}
+      .offduty-blurb{margin-top:1.25rem;margin-bottom:1.5rem}
+      .offduty-blurb .lab-copy{margin:0}
+      /* Project chips pop around hero rings like quote chips */
+      .quote-chip-c{right:-7%;top:5%}
+      .quote-chip-c::before{left:-4px;bottom:22%}
+      .quote-chip.project-chip.show{pointer-events:auto}
+      .project-chip a{display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit}
+      .project-chip .pc-body{min-width:0}
+      .project-chip .pc-title{display:block;color:#E6F2FB;font-size:1.05rem;font-weight:700;line-height:1.25}
+      .project-chip .pc-sub{display:block;margin-top:.3rem;color:#A9BCCB;font-size:.8rem;line-height:1.45}
+      .project-chip .pc-arrow{color:var(--accent,#22d3ee)}
+      .card-chip img{flex:0 0 auto;width:72px;height:auto;border-radius:6px;border:1px solid rgba(34,211,238,.35);box-shadow:0 10px 26px rgba(0,0,0,.5);transform:rotate(-6deg);filter:grayscale(.35) contrast(1.05) brightness(.96);transition:transform .35s ease,filter .35s ease}
+      .card-chip a:hover img,.card-chip a:focus-visible img{transform:rotate(0deg) translateY(-3px);filter:grayscale(0) contrast(1) brightness(1)}
+      @media(max-width:900px){.card-chip img{width:64px}}
+      @media (prefers-reduced-motion:reduce){.card-chip img{transition:none}}
     </style>
     <div class="offduty-blurb">
-      <a class="tcg-thumb" href="https://piercemiller.github.io/151-pokedex/" target="_blank" rel="noopener" aria-label="151 Pokédex — Charizard ex Special Illustration Rare" title="151 Pokédex ↗"><img src="https://assets.tcgdex.net/en/sv/sv03.5/199/low.webp" srcset="https://assets.tcgdex.net/en/sv/sv03.5/199/low.webp 245w, https://assets.tcgdex.net/en/sv/sv03.5/199/high.webp 600w" sizes="74px" alt="Charizard ex Special Illustration Rare trading card" width="245" height="337" loading="lazy" decoding="async"></a>
           <p class="lab-copy">Off the clock: family, footy, hikes like the Pinnacles in Pukepoto — and side quests like building a <a href="https://piercemiller.github.io/151-pokedex/" target="_blank" rel="noopener" style="color:var(--accent,#22d3ee);text-decoration:none;border-bottom:1px solid rgba(34,211,238,.4)">151 Pokédex</a>.</p>
     </div>
     <div class="journal-grid journal-grid--scattered">
