@@ -4,6 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Selah — Read deeply. Live faithfully.</title>
 <meta name="description" content="A guided Bible study that teaches you how to read Scripture for yourself.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2f25'/%3E%3Cpath d='M10 46 L32 16 L54 46 L46 46 L32 27 L18 46 Z' fill='%23c99a43'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Selah — Read deeply. Live faithfully.">
+<meta property="og:description" content="A guided Bible study that teaches you how to read Scripture for yourself.">
+<meta property="og:url" content="https://piercemiller.github.io/selah/">
+<meta property="og:image" content="https://piercemiller.github.io/selah/assets/art/mark-4-modern.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" id="themeColor" content="#f7f4eb">
+<script>(function(){var t=null;try{t=localStorage.getItem('selahTheme')}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
 <style>
 :root{--ink:#17231e;--muted:#66736d;--paper:#f7f5ef;--card:#fffdf8;--line:#dedbd0;--green:#174d3d;--green2:#286b54;--gold:#b58a3a;--soft:#e7efe9;--shadow:0 18px 50px #13281b12}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,system-ui,sans-serif}button,textarea{font:inherit}button{cursor:pointer}
@@ -101,12 +110,116 @@ body:has(.selah-home) .manifesto{padding:110px 0}
  body:has(.selah-home) .heroActions .btn{width:100%}
  body:has(.selah-home) .heroArt{height:390px;min-height:390px}
 }
+
+/* ===== Design polish pass (27 Dec 2026): theme toggle, honest nav, mobile bottom bar ===== */
+html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+::selection{background:#c99a43;color:#13251f}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.btn,.chip,.miniBtn,.chapterBtn,.book,.step,.links button,.ghost,.sunButton{transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.chip:hover,.miniBtn:hover,.chapterBtn:hover{border-color:var(--green2);color:var(--green)}
+.step:hover{background:var(--soft)}
+.book:hover{border-color:var(--green2)}
+.accountBtn{margin-left:8px;font-weight:700;color:var(--green)}
+.sunButton{border:0;background:transparent;font-size:22px;line-height:1;color:var(--gold);padding:8px 10px;border-radius:10px}
+.sunButton:hover{background:var(--soft)}
+input,textarea{color:var(--ink)}input::placeholder,textarea::placeholder{color:var(--muted)}
+/* un-hide Sign-in on home (was display:none) */
+body:has(.selah-home) .links #n-account{font-size:15px;width:auto;padding:7px 0;display:block}
+body:has(.selah-home) .accountBtn{font-size:15px;color:#1b2925}
+body:has(.selah-home) .sunButton{margin-left:4px}
+/* mobile: bottom navigation bar, one-handed */
+@media(max-width:850px){
+ .links{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;display:flex;gap:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(13,47,37,.10)}
+ .links button{display:block!important;flex:1;padding:11px 2px;font-size:13px;border-radius:10px;text-align:center;color:var(--muted)}
+ .links button.active{background:var(--soft);color:var(--green);font-weight:800;border-bottom:0}
+ body:has(.selah-home) .links button{font-size:13px;padding:11px 2px}
+ body:has(.selah-home) .links #n-study,body:has(.selah-home) .links #n-bible,body:has(.selah-home) .links #n-library{display:block!important}
+ .accountBtn{margin-left:auto}
+ body{padding-bottom:64px}
+ .toast{bottom:78px;right:14px;left:14px;text-align:center}
+ .selectionBar{bottom:76px}
+ footer{padding-bottom:90px}
+}
+/* ===== Dark theme: near-black blue-green ground, warm ink, gold accent ===== */
+html[data-theme="dark"]{--ink:#ece7da;--muted:#a9b5ab;--paper:#0a1210;--card:#121e19;--line:#27382f;--green:#1e5c46;--green2:#3d8a68;--gold:#d3a94f;--soft:#1a2b23;--shadow:0 18px 50px rgba(0,0,0,.45);--selah-ink:#ece7da;--selah-deep:#0a1210;--selah-green:#7fb69a;--selah-gold:#d3a94f;--selah-paper:#0a1210;--selah-line:rgba(211,169,79,.22)}
+html[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .top{background:rgba(10,18,16,.92)}
+html[data-theme="dark"] .brand{color:#9fd0b6}
+html[data-theme="dark"] .mark{background:#1e5c46;color:#ece7da}
+html[data-theme="dark"] .links button.active,html[data-theme="dark"] .links button:hover{background:#1a2b23;color:#9fd0b6}
+html[data-theme="dark"] .accountBtn{color:#9fd0b6}
+html[data-theme="dark"] .sunButton:hover{background:#1a2b23}
+html[data-theme="dark"] .heroCard{background:#123528}
+html[data-theme="dark"] .hero p{color:#c3d4ca}
+html[data-theme="dark"] .btn{background:#1e5c46;color:#f2efe4}
+html[data-theme="dark"] .btn.light{background:#ece7da;color:#123528}
+html[data-theme="dark"] .btn.outline{background:transparent;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .btn.gold{background:#b58a3a;color:#171207}
+html[data-theme="dark"] .quote{background:#16241e}
+html[data-theme="dark"] .tag{background:#1a2b23;color:#9fd0b6}
+html[data-theme="dark"] .card{background:var(--card)}
+html[data-theme="dark"] .step b{background:#22332a;color:var(--ink)}
+html[data-theme="dark"] .step.active{background:#1a2b23;color:#9fd0b6}
+html[data-theme="dark"] .step.active b{background:#1e5c46;color:#f2efe4}
+html[data-theme="dark"] .passage,html[data-theme="dark"] .book,html[data-theme="dark"] .biblePanel,html[data-theme="dark"] .reader,html[data-theme="dark"] .result,html[data-theme="dark"] .visualCard{background:var(--card)}
+html[data-theme="dark"] .coach{background:#16241e;border-left-color:#3d8a68}
+html[data-theme="dark"] .question textarea,html[data-theme="dark"] .noteBox textarea{background:#0e1814;border-color:var(--line)}
+html[data-theme="dark"] .chip{background:#0e1814;border-color:var(--line)}
+html[data-theme="dark"] .chip.selected{background:#1e3a2c;color:#9fd0b6}
+html[data-theme="dark"] .answer{background:#16241e}
+html[data-theme="dark"] .toast{background:#ece7da;color:#13251f}
+html[data-theme="dark"] .searchBox{background:#0e1814;border-color:var(--line)}
+html[data-theme="dark"] .bookBtn:hover,html[data-theme="dark"] .bookBtn.active{background:#1a2b23;color:#9fd0b6}
+html[data-theme="dark"] .chapterBtn{background:#0e1814;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .chapterBtn.active{background:#1e5c46;color:#f2efe4;border-color:#1e5c46}
+html[data-theme="dark"] .readerVerse:hover{background:#16241e}
+html[data-theme="dark"] .readerVerse.selected{background:#1e3a2c;outline-color:#3d8a68}
+html[data-theme="dark"] .resultRef{color:#9fd0b6}
+html[data-theme="dark"] .selectionBar{background:#123528}
+html[data-theme="dark"] .miniBtn{background:#0e1814;border-color:var(--line)}
+html[data-theme="dark"] .miniBtn:hover{color:#9fd0b6;border-color:#3d8a68}
+html[data-theme="dark"] .contextCard{background:#16241e}
+html[data-theme="dark"] .contextCard strong{color:#9fd0b6}
+html[data-theme="dark"] .studyPrompt{background:#121e19;border-color:var(--line)}
+html[data-theme="dark"] .artPanel{background:#16241e}
+html[data-theme="dark"] .authOverlay{background:rgba(4,8,7,.72)}
+html[data-theme="dark"] .authCard{background:var(--card)}
+html[data-theme="dark"] .chip:hover,html[data-theme="dark"] .miniBtn:hover,html[data-theme="dark"] .chapterBtn:hover{color:#9fd0b6;border-color:#3d8a68}
+html[data-theme="dark"] .book:hover{border-color:#3d8a68}
+/* home (editorial) in dark */
+html[data-theme="dark"] body:has(.selah-home) .top{background:#0a1210}
+html[data-theme="dark"] body:has(.selah-home) .brand{color:#ece7da}
+html[data-theme="dark"] body:has(.selah-home) .links button{color:#c9d2c6}
+html[data-theme="dark"] body:has(.selah-home) .links button.active{color:#ece7da;border-bottom-color:#d3a94f}
+html[data-theme="dark"] body:has(.selah-home) .accountBtn{color:#c9d2c6}
+html[data-theme="dark"] body:has(.selah-home) .selah-home{background:#0a1210}
+html[data-theme="dark"] .selah-home:before{background-image:linear-gradient(rgba(211,169,79,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(211,169,79,.03) 1px,transparent 1px)}
+html[data-theme="dark"] .heroTitle{color:#ece7da}
+html[data-theme="dark"] .heroLead{color:#b7c4b8}
+html[data-theme="dark"] .heroNote{color:#93a295}
+html[data-theme="dark"] .heroPrayer{background:rgba(255,255,255,.03);border-color:rgba(211,169,79,.35)}
+html[data-theme="dark"] .heroPrayer p{color:#b7c4b8}
+html[data-theme="dark"] .heroPrayer strong{color:#ece7da}
+html[data-theme="dark"] body:has(.selah-home) .heroPrimary{background:#1e5c46;border-color:#1e5c46;color:#f2efe4}
+html[data-theme="dark"] body:has(.selah-home) .heroSecondary{border-color:#33463b;color:#ece7da}
+html[data-theme="dark"] body:has(.selah-home) .homeSection{background:#0a1210}
+html[data-theme="dark"] .sectionText{color:#a9b5ab}
+html[data-theme="dark"] .manifesto p{color:#b7c4b8}
+html[data-theme="dark"] .heroCaption{background:rgba(18,30,25,.96)}
+html[data-theme="dark"] .heroCaption small{color:#93a295}
+@media(max-width:850px){html[data-theme="dark"] .links{background:#0e1814;box-shadow:0 -8px 30px rgba(0,0,0,.5)}html[data-theme="dark"] .links button.active{background:#1e3a2c;color:#9fd0b6;border-bottom:0}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta name="selah-build" content="2026-10-02-stable-js">
 </head>
 <body>
-<header class="top"><nav class="nav"><a class="brand" href="#/" onclick="route('home')"><span class="mark" aria-hidden="true"></span><span>Selah</span></a><div class="links"><button id="n-home" onclick="route('home')">Home</button><button id="n-library" onclick="route('library')">Explore</button><button id="n-study" onclick="route('study')">About</button><button id="n-bible" onclick="route('bible')">Resources</button><button id="n-account" class="ghost" onclick="openAuth()">Sign in</button><button class="sunButton" aria-label="Light mode">☼</button></div></nav></header>
+<header class="top"><nav class="nav"><a class="brand" href="#/" onclick="route('home')"><span class="mark" aria-hidden="true"></span><span>Selah</span></a><div class="links"><button id="n-home" onclick="route('home')">Home</button><button id="n-study" onclick="route('study')">Study</button><button id="n-library" onclick="route('library')">Passages</button><button id="n-bible" onclick="route('bible')">Bible</button><button id="n-review" onclick="route('review')">Review</button></div><button id="n-account" class="ghost accountBtn" onclick="openAuth()">Sign in</button><button class="sunButton" id="themeToggle" onclick="toggleTheme()" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button></nav></header>
 <main id="app"></main><div id="authModal" class="authOverlay hidden"><div class="authCard"><button class="authClose" onclick="closeAuth()">×</button><div class="eyebrow">Your Selah account</div><h2 id="authTitle">Sign in</h2><p class="muted" id="authMessage">Save your studies, notes and progress across devices.</p><input id="authName" class="searchBox hidden" placeholder="Display name"><input id="authEmail" class="searchBox" type="email" placeholder="Email address"><input id="authPassword" class="searchBox" type="password" placeholder="Password"><button class="btn" id="authSubmit" onclick="submitAuth()">Sign in</button><button class="miniBtn" id="authToggle" onclick="toggleAuthMode()">Create an account</button><button class="miniBtn" id="authReset" onclick="resetPassword()">Forgot password?</button></div></div><footer>Selah teaches a repeatable way to read Scripture: observe, contextualise, interpret, connect, respond, remember. <span id="stats"></span></footer><div id="toast" class="toast"></div>
 <script src="./app.js?v=20261004-reference-home"></script><script src="./boot-check.js?v=20261003-bible-visuals"></script>
+<script>
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeToggle');if(b){var dark=t==='dark';b.textContent=dark?'☼':'☾';var label=dark?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',label);b.title=label}var m=document.getElementById('themeColor');if(m)m.setAttribute('content',t==='dark'?'#0a1210':'#f7f4eb')}
+function toggleTheme(){var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem('selahTheme',next)}catch(e){}applyTheme(next)}
+applyTheme(document.documentElement.getAttribute('data-theme')||'light');
+</script>
 </body></html>
