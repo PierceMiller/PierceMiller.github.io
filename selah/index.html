@@ -77,6 +77,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--gold-text)}
 .modal .primary:hover{background:var(--green-deep)}
 .modal .primary[disabled]{opacity:.6;cursor:wait}
 .modal .row{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.modal #resendRow{justify-content:flex-start;margin-top:0}
 .modal .link{font-size:13px;font-weight:500;color:var(--faint);padding:12px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .modal .link:hover{color:var(--green-deep)}
 .modal .closeRow{display:flex;justify-content:flex-end;margin:-14px -14px 0 0}
@@ -175,6 +176,9 @@ textarea:focus{outline:none;border-bottom:2px solid var(--gold-text)}
     <div class="row" id="authRow">
       <button class="link" id="authToggle" type="button">Create an account</button>
       <button class="link" id="authReset" type="button">Forgot password?</button>
+    </div>
+    <div class="row" id="resendRow" hidden>
+      <button class="link" id="authResend" type="button">Resend confirmation email</button>
     </div>
   </div>
 </div>
@@ -308,6 +312,7 @@ function setAuthMode(mode){
   $('authSuccess').hidden=true;
   $('authRow').hidden=mode==='recovery';
   $('authErr').textContent='';$('recoveryErr').textContent='';
+  $('resendRow').hidden=true;
   if(mode==='recovery'){
     $('authTitle').innerHTML='Set a new <em>password.</em>';
     $('authSub').textContent='Choose a new password for your Selah account.';
@@ -351,6 +356,26 @@ document.addEventListener('keydown',function(e){
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 });
+function authErrorText(err){
+  var m=(err&&err.message)||'';
+  var low=m.toLowerCase();
+  if(low.indexOf('invalid login credentials')>-1||low.indexOf('invalid credentials')>-1)
+    return 'That email and password don’t match an account. Check the spelling, or create an account if you’re new to Selah.';
+  if(low.indexOf('email not confirmed')>-1)
+    return 'Your email isn’t confirmed yet. Tap “Resend confirmation email” below, then check your inbox (and spam).';
+  if(low.indexOf('already registered')>-1||low.indexOf('already been registered')>-1)
+    return 'That email already has an account — try signing in instead.';
+  if(low.indexOf('rate limit')>-1||low.indexOf('too many')>-1)
+    return 'Too many attempts just now — wait a few minutes and try again.';
+  if(low.indexOf('password')>-1&&(low.indexOf('weak')>-1||low.indexOf('at least')>-1||low.indexOf('short')>-1))
+    return 'That password is too short or weak — use at least 6 characters.';
+  if(low.indexOf('fetch')>-1||low.indexOf('network')>-1)
+    return 'Couldn’t reach the account service — check your connection and try again.';
+  return m||'Something went wrong — please try again.';
+}
+function isUnconfirmed(err){
+  return !!err&&((err.message||'').toLowerCase().indexOf('email not confirmed')>-1);
+}
 $('authToggle').onclick=function(){
   setAuthMode(authMode==='signin'?'signup':'signin');
   $('authEmail').focus();
@@ -360,23 +385,62 @@ $('authForm').addEventListener('submit',async function(e){
   var client=ensureSupabase();
   if(!client){$('authErr').textContent=authLoadFailed?'Account service couldn’t load — check your connection and reload the page.':'Account service is still loading — try again in a moment.';return}
   var email=$('authEmail').value.trim(),password=$('authPassword').value;
+  $('authErr').textContent='';$('resendRow').hidden=true;
   $('authSubmit').disabled=true;
-  var r=authMode==='signup'
-    ?await client.auth.signUp({email:email,password:password})
-    :await client.auth.signInWithPassword({email:email,password:password});
-  $('authSubmit').disabled=false;
-  if(r.error){$('authErr').textContent=r.error.message;return}
-  closeAuth();
-  toast(authMode==='signup'?(r.data.session?'Account created — mornings will sync':'Check your email to confirm your account'):'Signed in');
+  try{
+    var r=authMode==='signup'
+      ?await client.auth.signUp({email:email,password:password,options:{emailRedirectTo:location.href.split('#')[0]}})
+      :await client.auth.signInWithPassword({email:email,password:password});
+    if(r.error){
+      $('authErr').textContent=authErrorText(r.error);
+      if(isUnconfirmed(r.error))$('resendRow').hidden=false;
+      return;
+    }
+    if(authMode==='signup'&&!(r.data&&r.data.session)){
+      $('authErr').textContent='Check your email to confirm your account, then sign in. Nothing arrived? Check spam, or resend below.';
+      $('resendRow').hidden=false;
+      return;
+    }
+    closeAuth();
+    toast(authMode==='signup'?'Account created — mornings will sync':'Signed in');
+  }catch(err){
+    $('authErr').textContent=authErrorText(err);
+    if(isUnconfirmed(err))$('resendRow').hidden=false;
+  }finally{
+    $('authSubmit').disabled=false;
+  }
 });
 $('authReset').onclick=async function(){
   var client=ensureSupabase();
   if(!client){$('authErr').textContent=authLoadFailed?'Account service couldn’t load — check your connection and reload the page.':'Account service is still loading — try again in a moment.';return}
   var email=$('authEmail').value.trim();
   if(!email){$('authErr').textContent='Enter your email first, then tap Forgot password.';return}
-  var r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});
-  if(r.error)$('authErr').textContent=r.error.message;
-  else{closeAuth();toast('Password reset email sent')}
+  $('authReset').disabled=true;
+  try{
+    var r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});
+    if(r.error)$('authErr').textContent=authErrorText(r.error);
+    else{closeAuth();toast('Password reset email sent')}
+  }catch(err){
+    $('authErr').textContent=authErrorText(err);
+  }finally{
+    $('authReset').disabled=false;
+  }
+};
+$('authResend').onclick=async function(){
+  var client=ensureSupabase();
+  if(!client){$('authErr').textContent=authLoadFailed?'Account service couldn’t load — check your connection and reload the page.':'Account service is still loading — try again in a moment.';return}
+  var email=$('authEmail').value.trim();
+  if(!email){$('authErr').textContent='Enter your email first, then tap Resend confirmation email.';return}
+  $('authResend').disabled=true;
+  try{
+    var r=await client.auth.resend({type:'signup',email:email,options:{emailRedirectTo:location.href.split('#')[0]}});
+    if(r.error)$('authErr').textContent=authErrorText(r.error);
+    else $('authErr').textContent='Confirmation email sent to '+email+' — check your inbox and spam folder. It can take a few minutes.';
+  }catch(err){
+    $('authErr').textContent=authErrorText(err);
+  }finally{
+    $('authResend').disabled=false;
+  }
 };
 $('recoveryForm').addEventListener('submit',async function(e){
   e.preventDefault();
@@ -385,19 +449,24 @@ $('recoveryForm').addEventListener('submit',async function(e){
   var pw=$('newPassword').value;
   if(pw.length<6){$('recoveryErr').textContent='Use at least 6 characters.';return}
   $('recoverySubmit').disabled=true;
-  var r=await client.auth.updateUser({password:pw});
-  $('recoverySubmit').disabled=false;
-  if(r.error){$('recoveryErr').textContent=r.error.message;return}
-  if(r.data&&r.data.user)currentUser=r.data.user;
-  renderAccount();syncFromCloud();
-  try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}
-  $('recoveryForm').hidden=true;$('authSuccess').hidden=false;
-  $('authTitle').innerHTML='Password <em>updated.</em>';
-  $('authSub').textContent='';
-  setTimeout(function(){$('authDone').focus()},50);
+  try{
+    var r=await client.auth.updateUser({password:pw});
+    if(r.error){$('recoveryErr').textContent=authErrorText(r.error);return}
+    if(r.data&&r.data.user)currentUser=r.data.user;
+    renderAccount();syncFromCloud();
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}
+    $('recoveryForm').hidden=true;$('authSuccess').hidden=false;
+    $('authTitle').innerHTML='Password <em>updated.</em>';
+    $('authSub').textContent='';
+    setTimeout(function(){$('authDone').focus()},50);
+  }catch(err){
+    $('recoveryErr').textContent=authErrorText(err);
+  }finally{
+    $('recoverySubmit').disabled=false;
+  }
 });
 async function signOut(){
-  if(sb)await sb.auth.signOut();
+  try{if(sb)await sb.auth.signOut()}catch(err){}
   currentUser=null;renderAccount();toast('Signed out — mornings stay on this device');
 }
 var cloudTimer=null;
