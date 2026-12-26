@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Selah — Read deeply. Live faithfully.</title>
-<meta name="description" content="Selah is a calm, guided way to read Scripture for yourself — observe, understand, respond, remember.">
+<title>Selah — A morning devotion</title>
+<meta name="description" content="Selah is a calm morning devotion — read one passage slowly, reflect, pray, and remember.">
 <meta name="theme-color" content="#faf7f0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f4a3e'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23c9a45c' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,9 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#faf7f0; --paper:#fffdf8; --ink:#26231c; --soft:#6f6a5c; --faint:#a39c8a;
+  --cream:#faf7f0; --paper:#fffdf8; --ink:#26231c; --soft:#6f6a5c; --faint:#7a7360;
   --line:#e6dfd0; --line-strong:#d8cfba;
-  --green:#2f4a3e; --green-deep:#22392f; --gold:#b08d4a; --gold-soft:#c9a45c;
+  --green:#2f4a3e; --green-deep:#22392f;
+  --gold:#b08d4a;        /* decorative only: rules, dots, underlines */
+  --gold-text:#8a6d35;   /* 4.54:1 on cream — safe for small text */
   --serif:"Fraunces",Georgia,serif; --read:"Newsreader",Georgia,serif; --ui:"Inter",-apple-system,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,10 +24,10 @@ html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;min-height:100dvh}
 ::selection{background:#e9dcbc}
 button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
-button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-text);outline-offset:3px;border-radius:4px}
 
 /* ---------- header ---------- */
-header{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{max-width:1080px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:36px}
 .wordmark{font-family:var(--serif);font-size:27px;font-weight:500;letter-spacing:.01em;color:var(--green-deep);display:flex;align-items:baseline;gap:9px}
 .wordmark i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;transform:translateY(-2px)}
@@ -34,7 +36,7 @@ nav.main button{font-size:13.5px;font-weight:500;letter-spacing:.04em;color:var(
 nav.main button:hover{color:var(--ink)}
 nav.main button.active{color:var(--green-deep)}
 nav.main button.active::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--gold)}
-.signin{font-size:13.5px;font-weight:600;color:var(--green);border:1px solid var(--line-strong);border-radius:999px;padding:8px 18px;transition:border-color .2s,background .2s}
+.signin{font-size:13.5px;font-weight:600;color:var(--green);border:1px solid var(--line-strong);border-radius:999px;padding:8px 18px;white-space:nowrap;transition:border-color .2s,background .2s}
 .signin:hover{border-color:var(--green);background:var(--paper)}
 
 /* ---------- layout ---------- */
@@ -43,84 +45,85 @@ main{max-width:1080px;margin:0 auto;padding:0 28px 110px}
 .view.on{display:block;animation:rise .45s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}html{scroll-behavior:auto}}
-.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.rule{height:1px;background:var(--line);border:0}
-
-/* ---------- home ---------- */
-.home-hero{max-width:720px;margin:0 auto;text-align:center;padding:84px 0 56px}
-.home-hero .eyebrow{margin-bottom:26px}
-.home-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,7vw,76px);line-height:1.06;letter-spacing:-.01em;color:var(--ink)}
-.home-hero h1 em{font-style:italic;color:var(--green)}
-.home-hero p{font-family:var(--read);font-size:19px;font-weight:300;line-height:1.65;color:var(--soft);max-width:520px;margin:28px auto 0}
-.home-col{max-width:720px;margin:0 auto}
-.continue{border:1px solid var(--line-strong);background:var(--paper);border-radius:18px;padding:34px 38px;display:flex;align-items:center;gap:28px;transition:border-color .2s}
-.continue:hover{border-color:var(--gold-soft)}
-.continue .grow{flex:1;min-width:0}
-.continue h2{font-family:var(--serif);font-weight:400;font-size:29px;margin:8px 0 6px}
-.continue p{font-size:14.5px;line-height:1.6;color:var(--soft)}
-.progress{height:3px;background:var(--line);border-radius:99px;margin-top:20px;overflow:hidden}
-.progress i{display:block;height:100%;width:43%;background:var(--gold);border-radius:99px}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-text)}
 .btn{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#f7f2e6;font-size:14.5px;font-weight:600;border-radius:999px;padding:14px 28px;transition:background .2s;white-space:nowrap}
 .btn:hover{background:var(--green-deep)}
 .btn.ghost{background:none;color:var(--green);border:1px solid var(--line-strong)}
 .btn.ghost:hover{border-color:var(--green);background:var(--paper)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
-.card{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:30px 32px;text-align:left;width:100%;transition:border-color .2s}
-button.card:hover{border-color:var(--gold-soft)}
-.card h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.25;margin:10px 0 8px}
-.card p{font-size:14.5px;line-height:1.65;color:var(--soft)}
-.card .verse{font-family:var(--read);font-style:italic;font-size:17.5px;line-height:1.6;color:var(--ink)}
-.card .meta{margin-top:18px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.big-num{font-family:var(--serif);font-size:52px;font-weight:300;color:var(--green);line-height:1}
-.home-foot{max-width:720px;margin:64px auto 0;text-align:center}
-.home-foot .verse{font-family:var(--read);font-style:italic;font-size:18px;color:var(--soft);line-height:1.7}
-.home-foot .ref{margin-top:12px;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.btn[disabled]{background:var(--green-deep);cursor:default;opacity:.92}
 
-/* ---------- study ---------- */
-.study-head{padding:52px 0 8px;max-width:720px}
-.study-head h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5vw,50px);line-height:1.12;margin-top:14px}
-.study-head h1 em{font-style:italic;color:var(--green)}
-.study-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;margin-top:40px;align-items:start}
-.passage{position:sticky;top:104px;border-top:1px solid var(--line-strong);padding-top:28px}
-.passage .ref{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.passage h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:10px 0 20px}
-.passage .text{font-family:var(--read);font-size:18.5px;font-weight:300;line-height:1.85;color:#3a372e}
-.passage .text sup{font-family:var(--ui);font-size:10.5px;font-weight:600;color:var(--gold);margin-right:5px}
-.passage .note{margin-top:24px;font-size:12.5px;color:var(--faint)}
-.steps{display:flex;gap:0;list-style:none;border-bottom:1px solid var(--line);margin-bottom:40px}
-.steps li{flex:1}
-.steps button{width:100%;padding:0 2px 14px;text-align:left;position:relative}
-.steps .n{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--faint);display:block}
-.steps .t{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.steps li.done .n,.steps li.done .t{color:var(--gold)}
-.steps li.now .n{color:var(--green)}
-.steps li.now .t{color:var(--green-deep)}
-.steps li.now button::after{content:"";position:absolute;left:0;right:8px;bottom:-1px;height:2px;background:var(--green)}
-.step-kicker{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.step-title{font-family:var(--serif);font-weight:300;font-size:38px;line-height:1.15;margin:12px 0 16px}
-.coach{font-family:var(--read);font-style:italic;font-size:18.5px;font-weight:300;line-height:1.7;color:var(--soft);max-width:520px}
-.question{font-family:var(--serif);font-size:21px;font-weight:400;line-height:1.45;margin:34px 0 6px;max-width:520px}
-textarea.answer{width:100%;min-height:150px;margin-top:16px;background:transparent;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;padding:10px 2px;font-family:var(--read);font-size:18px;line-height:1.7;color:var(--ink);resize:vertical}
+/* ---------- today's devotion: one scrolling column ---------- */
+.devotion{max-width:680px;margin:0 auto}
+.morning{text-align:center;padding:76px 0 8px}
+.morning .eyebrow{margin-bottom:24px}
+.morning h1{font-family:var(--serif);font-weight:300;font-size:clamp(42px,7vw,68px);line-height:1.08;letter-spacing:-.01em}
+.morning h1 em{font-style:italic;color:var(--green)}
+.morning p{font-family:var(--read);font-size:19px;font-weight:300;line-height:1.65;color:var(--soft);max-width:480px;margin:24px auto 0}
+.week{margin-top:38px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.week .dots{display:flex;gap:14px}
+.week .dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line-strong);display:block}
+.week .dots i.done{background:var(--green);border-color:var(--green)}
+.week .dots i.today{border-color:var(--gold);background:transparent;box-shadow:0 0 0 3px rgba(176,141,74,.18)}
+.week .dots i.today.done{background:var(--gold);border-color:var(--gold)}
+.week .label{font-size:12.5px;font-weight:500;letter-spacing:.06em;color:var(--faint)}
+
+.section{padding:64px 0 8px}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+.section-head .num{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold-text)}
+.section-head h2{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:var(--green-deep)}
+.section-head .rule{flex:1;height:1px;background:var(--line-strong);transform:translateY(-4px)}
+.ornament{text-align:center;color:var(--gold);font-size:15px;padding:34px 0 0}
+
+.passage-ref{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-text);text-align:center}
+.passage-title{font-family:var(--serif);font-weight:300;font-size:clamp(32px,5vw,44px);line-height:1.15;text-align:center;margin:16px 0 36px}
+.passage-title em{font-style:italic;color:var(--green)}
+.passage-text{font-family:var(--read);font-size:20px;font-weight:300;line-height:1.9;color:#35322a}
+.passage-text sup{font-family:var(--ui);font-size:10.5px;font-weight:600;color:var(--gold-text);margin-right:5px}
+.passage-note{margin-top:28px;text-align:center;font-family:var(--read);font-style:italic;font-size:16px;color:var(--faint)}
+
+.coach{font-family:var(--read);font-style:italic;font-size:18.5px;font-weight:300;line-height:1.75;color:var(--soft)}
+.question{font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.45;margin:36px 0 4px}
+textarea.answer{width:100%;min-height:110px;margin-top:14px;background:transparent;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;padding:10px 2px;font-family:var(--read);font-size:18px;line-height:1.7;color:var(--ink);resize:vertical}
+textarea.answer.short{min-height:76px}
 textarea.answer::placeholder{color:var(--faint);font-style:italic}
 textarea.answer:focus{outline:none;border-bottom-color:var(--gold)}
-.study-nav{display:flex;align-items:center;gap:16px;margin-top:38px}
-.study-nav .spacer{flex:1}
-.back{font-size:14.5px;font-weight:600;color:var(--soft);padding:12px 6px}
-.back:hover{color:var(--ink)}
-.back[disabled]{opacity:.35;cursor:default}
-.saved{font-size:12.5px;color:var(--faint)}
-.complete{text-align:left;padding:20px 0}
-.complete .mark{font-family:var(--serif);font-style:italic;font-size:64px;color:var(--gold);line-height:1}
-.complete h2{font-family:var(--serif);font-weight:300;font-size:38px;margin:18px 0 14px}
-.complete p{font-family:var(--read);font-size:18px;font-weight:300;line-height:1.7;color:var(--soft);max-width:480px}
-.complete .row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+
+.prayer-lines{margin-top:30px;display:flex;flex-direction:column;gap:18px}
+.prayer-lines p{font-family:var(--read);font-size:18.5px;font-weight:300;line-height:1.7;color:#35322a;padding-left:22px;position:relative}
+.prayer-lines p::before{content:"";position:absolute;left:0;top:13px;width:12px;height:1.5px;background:var(--gold)}
+.prayer-lines b{font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);display:block;margin-bottom:3px}
+
+.remember-card{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:32px 36px;margin-top:6px}
+.remember-card .from{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-text)}
+.remember-card .verse{font-family:var(--read);font-style:italic;font-size:20px;font-weight:300;line-height:1.75;color:var(--ink);margin-top:16px}
+.remember-card .verse[hidden]{display:none}
+.remember-card .ref{margin-top:14px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.reveal{margin-top:20px;font-size:13.5px;font-weight:600;color:var(--green);border:1px solid var(--line-strong);border-radius:999px;padding:9px 20px;transition:border-color .2s,background .2s}
+.reveal:hover{border-color:var(--green);background:var(--cream)}
+
+.finish{text-align:center;padding:76px 0 10px}
+.finish .mark{font-family:var(--serif);font-style:italic;font-size:58px;font-weight:300;color:var(--gold-text);line-height:1}
+.finish h2{font-family:var(--serif);font-weight:300;font-size:34px;margin:20px 0 14px}
+.finish p{font-family:var(--read);font-size:18px;font-weight:300;line-height:1.75;color:var(--soft);max-width:460px;margin:0 auto}
+.finish .tomorrow{margin-top:30px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.finish .tomorrow b{color:var(--gold-text)}
+.finish .actions{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.undo{font-size:13px;font-weight:500;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+.undo:hover{color:var(--ink)}
+.undo[hidden]{display:none}
+.mock-note{margin-top:70px;text-align:center;font-size:12px;color:var(--faint)}
 
 /* ---------- placeholder views ---------- */
 .placeholder{max-width:640px;margin:0 auto;text-align:center;padding:110px 0 40px}
 .placeholder h1{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,54px);margin:18px 0 20px}
 .placeholder h1 em{font-style:italic;color:var(--green)}
 .placeholder p{font-family:var(--read);font-size:18.5px;font-weight:300;line-height:1.75;color:var(--soft)}
-.placeholder .soon{margin-top:36px;display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-strong);border-radius:999px;padding:10px 22px}
+.placeholder .soon{margin-top:36px;display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-text);border:1px solid var(--line-strong);border-radius:999px;padding:10px 22px}
+
+/* ---------- toast (sign-in note) ---------- */
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(28px + env(safe-area-inset-bottom));z-index:40;background:var(--green-deep);color:#f7f2e6;font-size:14px;font-weight:500;border-radius:999px;padding:13px 24px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 40px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 
 /* ---------- mobile bottom nav ---------- */
 nav.bottom{display:none}
@@ -129,20 +132,15 @@ nav.bottom{display:none}
   nav.main{display:none}
   .signin{margin-left:auto;padding:7px 16px}
   main{padding:0 20px calc(120px + env(safe-area-inset-bottom))}
-  .home-hero{padding:52px 0 40px}
-  .continue{flex-direction:column;align-items:stretch;padding:28px 26px;gap:22px}
-  .continue .btn{justify-content:center}
-  .duo{grid-template-columns:1fr}
-  .study-head{padding-top:36px}
-  .study-grid{grid-template-columns:1fr;gap:44px;margin-top:28px}
-  .passage{position:static}
-  .passage .text{font-size:17.5px}
-  .steps .t{display:none}
-  .steps button{padding-bottom:12px;text-align:center}
-  .steps li.now button::after{right:0}
-  .step-title{font-size:32px}
+  .morning{padding:48px 0 4px}
+  .section{padding:52px 0 4px}
+  .passage-text{font-size:18.5px}
+  .remember-card{padding:26px 24px}
+  .finish{padding-top:60px}
+  .finish .btn{width:100%;justify-content:center}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
   nav.bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,253,248,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-  nav.bottom button{flex:1;padding:9px 2px 7px;border-radius:12px;font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:4px}
+  nav.bottom button{flex:1;padding:9px 2px 7px;border-radius:12px;font-size:12.5px;font-weight:600;letter-spacing:.03em;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:4px}
   nav.bottom button .dot{width:5px;height:5px;border-radius:50%;background:transparent}
   nav.bottom button.active{color:var(--green-deep)}
   nav.bottom button.active .dot{background:var(--gold)}
@@ -153,10 +151,9 @@ nav.bottom{display:none}
 
 <header>
   <div class="bar">
-    <button class="wordmark" data-go="home" aria-label="Selah home">Selah<i></i></button>
+    <button class="wordmark" data-go="today" aria-label="Selah — today">Selah<i></i></button>
     <nav class="main" aria-label="Main">
-      <button data-go="home">Home</button>
-      <button data-go="study">Study</button>
+      <button data-go="today">Today</button>
       <button data-go="bible">Bible</button>
       <button data-go="review">Review</button>
     </nav>
@@ -165,62 +162,28 @@ nav.bottom{display:none}
 </header>
 
 <main>
-  <!-- ============ HOME ============ -->
-  <section class="view" id="view-home">
-    <div class="home-hero">
-      <p class="eyebrow" id="todayLine">Today</p>
-      <h1>Read deeply.<br><em>Live faithfully.</em></h1>
-      <p>A calm, guided way to read Scripture for yourself — slowly, honestly, and in a way that stays with you.</p>
-    </div>
+  <!-- ============ TODAY — the morning devotion ============ -->
+  <section class="view" id="view-today">
+    <div class="devotion">
 
-    <div class="home-col">
-      <div class="continue">
-        <div class="grow">
-          <p class="eyebrow">Continue your study</p>
-          <h2>Jesus calms the storm</h2>
-          <p>Mark 4:35–41 · Step 4 of 7 — Interpret. You're halfway through; the passage is waiting where you left it.</p>
-          <div class="progress" aria-hidden="true"><i></i></div>
+      <div class="morning">
+        <p class="eyebrow" id="todayLine">Today</p>
+        <h1>Good morning.<br><em>Read deeply. Live faithfully.</em></h1>
+        <p>One passage, read slowly. Reflect, pray, and carry it into the day — ten quiet minutes.</p>
+        <div class="week" aria-label="Devotions this week">
+          <div class="dots" id="weekDots" aria-hidden="true">
+            <i class="done"></i><i class="done"></i><i class="done"></i><i class="today" id="todayDot"></i><i></i><i></i><i></i>
+          </div>
+          <p class="label" id="weekLabel">3 mornings this week</p>
         </div>
-        <button class="btn" data-go="study">Continue&nbsp;→</button>
       </div>
 
-      <div class="duo">
-        <button class="card" data-go="review">
-          <p class="eyebrow">Review</p>
-          <p class="big-num" style="margin-top:14px">3</p>
-          <h3>Passages to remember</h3>
-          <p>Short prompts from studies you've finished, ready when you are.</p>
-          <p class="meta">Begin review →</p>
-        </button>
-        <button class="card" data-go="study">
-          <p class="eyebrow">Today's passage</p>
-          <p class="verse" style="margin-top:16px">“He awoke, rebuked the wind, and said to the sea, ‘Peace! Be still!’”</p>
-          <h3 style="font-size:19px">Mark 4:39</h3>
-          <p>Read it in context, then sit with it for a few minutes.</p>
-          <p class="meta">Read &amp; reflect →</p>
-        </button>
-      </div>
-
-      <div class="home-foot">
-        <hr class="rule" style="max-width:64px;margin:0 auto 34px">
-        <p class="verse">“Your word is a lamp to my feet,<br>and a light for my path.”</p>
-        <p class="ref">Psalm 119:105</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ STUDY ============ -->
-  <section class="view" id="view-study">
-    <div class="study-head">
-      <p class="eyebrow">Guided study · Mark 4:35–41</p>
-      <h1>Jesus calms <em>the storm</em></h1>
-    </div>
-
-    <div class="study-grid">
-      <aside class="passage">
-        <p class="ref">Mark 4:35–41 · World English Bible</p>
-        <h2>The passage</h2>
-        <p class="text">
+      <!-- Read -->
+      <div class="section" id="read">
+        <div class="section-head"><span class="num">01</span><h2>Read</h2><span class="rule"></span></div>
+        <p class="passage-ref">Mark 4:35–41 · World English Bible</p>
+        <h2 class="passage-title">Jesus calms <em>the storm</em></h2>
+        <p class="passage-text">
           <sup>35</sup>On that day, when evening had come, he said to them, “Let’s go over to the other side.”
           <sup>36</sup>Leaving the multitude, they took him with them, even as he was, in the boat. Other small boats were also with him.
           <sup>37</sup>A big wind storm arose, and the waves beat into the boat, so much that the boat was already filled.
@@ -229,13 +192,63 @@ nav.bottom{display:none}
           <sup>40</sup>He said to them, “Why are you so afraid? How is it that you have no faith?”
           <sup>41</sup>They were greatly afraid, and said to one another, “Who then is this, that even the wind and the sea obey him?”
         </p>
-        <p class="note">Read it once through, slowly, before you begin.</p>
-      </aside>
-
-      <div>
-        <ol class="steps" id="stepList" aria-label="Study steps"></ol>
-        <div id="stepBody"></div>
+        <p class="passage-note">Read it once through, slowly. Then read it again.</p>
       </div>
+
+      <p class="ornament" aria-hidden="true">✦</p>
+
+      <!-- Reflect -->
+      <div class="section" id="reflect">
+        <div class="section-head"><span class="num">02</span><h2>Reflect</h2><span class="rule"></span></div>
+        <p class="coach">The disciples' fear wasn't the storm — it was the suspicion that Jesus didn't care. Sit with where that question lives in you today.</p>
+        <p class="question">What storm are you carrying into today?</p>
+        <textarea class="answer" placeholder="Honestly, Lord…" aria-label="What storm are you carrying into today?"></textarea>
+        <p class="question">What does Jesus' calm show you about who he is?</p>
+        <textarea class="answer short" placeholder="This shows me Jesus is…" aria-label="What does Jesus' calm show you about who he is?"></textarea>
+      </div>
+
+      <p class="ornament" aria-hidden="true">✦</p>
+
+      <!-- Pray -->
+      <div class="section" id="pray">
+        <div class="section-head"><span class="num">03</span><h2>Pray</h2><span class="rule"></span></div>
+        <p class="coach">Pray the passage back to God, in your own words. These lines are a path, not a script.</p>
+        <div class="prayer-lines">
+          <p><b>Thank</b>Jesus, thank you that you are in the boat — that my storm is not faced alone.</p>
+          <p><b>Trust</b>Where I am asking “don't you care?”, teach me to rest in who you are.</p>
+          <p><b>Ask</b>Speak “Peace, be still” over the thing I named above, and give me faith for today.</p>
+        </div>
+        <p class="question">Your own prayer</p>
+        <textarea class="answer" placeholder="Father…" aria-label="Your own prayer"></textarea>
+      </div>
+
+      <p class="ornament" aria-hidden="true">✦</p>
+
+      <!-- Remember -->
+      <div class="section" id="remember">
+        <div class="section-head"><span class="num">04</span><h2>Remember</h2><span class="rule"></span></div>
+        <p class="coach">Yesterday's verse, brought back. Say it from memory first — then check.</p>
+        <div class="remember-card">
+          <p class="from">Yesterday · Psalm 23</p>
+          <p class="verse" id="yesterdayVerse" hidden>“The LORD is my shepherd; I shall lack nothing. He makes me lie down in green pastures. He leads me beside still waters.”</p>
+          <p class="ref" id="yesterdayRef" hidden>Psalm 23:1–2</p>
+          <button class="reveal" id="revealBtn" aria-expanded="false">Reveal the verse</button>
+        </div>
+      </div>
+
+      <!-- Finish -->
+      <div class="finish" id="finish">
+        <p class="mark">Selah.</p>
+        <h2 id="finishTitle">Go gently into today.</h2>
+        <p id="finishText">The wind and the sea obey him. Whatever the day holds, he is in the boat.</p>
+        <p class="tomorrow">Tomorrow morning · <b>Psalm 1 — The tree by the water</b></p>
+        <div class="actions">
+          <button class="btn" id="completeBtn">Complete today's devotion</button>
+          <button class="undo" id="undoBtn" hidden>Undo — I tapped too soon</button>
+        </div>
+        <p class="mock-note">Design mockup — sample devotion, streak and notes aren't saved yet.</p>
+      </div>
+
     </div>
   </section>
 
@@ -244,7 +257,7 @@ nav.bottom{display:none}
     <div class="placeholder">
       <p class="eyebrow">Bible</p>
       <h1>All 66 books,<br><em>beautifully set.</em></h1>
-      <p>The full reader lives here in the rebuild — clean text, verse notes, and a quiet path from any passage straight into a guided study.</p>
+      <p>The full reader lives here in the rebuild — clean text, verse notes, and a quiet path from any passage into tomorrow's devotion.</p>
       <span class="soon">Coming in the overhaul</span>
     </div>
   </section>
@@ -254,106 +267,83 @@ nav.bottom{display:none}
     <div class="placeholder">
       <p class="eyebrow">Review</p>
       <h1>Remember<br><em>what you read.</em></h1>
-      <p>Gentle prompts from your finished studies return here, so the passages you sit with today are still with you next month.</p>
+      <p>Verses from your morning devotions return here, gently and over time, so what you sit with today is still with you next month.</p>
       <span class="soon">Coming in the overhaul</span>
     </div>
   </section>
 </main>
 
 <nav class="bottom" aria-label="Main">
-  <button data-go="home">Home<span class="dot"></span></button>
-  <button data-go="study">Study<span class="dot"></span></button>
+  <button data-go="today">Today<span class="dot"></span></button>
   <button data-go="bible">Bible<span class="dot"></span></button>
   <button data-go="review">Review<span class="dot"></span></button>
 </nav>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-var steps=[
- {t:"Begin",title:"Begin with Christ",coach:"Before technique, posture. Come to this passage expecting to meet Jesus in it, not merely to master it.",q:"What do you want Jesus to show you in this passage today?",ph:"Lord, show me…"},
- {t:"Observe",title:"Observe",coach:"Read again, slowly. Notice repeated words, contrasts, questions, and anything that surprises you. Don't interpret yet — just see.",q:"What stands out to you in the text?",ph:"I notice…"},
- {t:"Context",title:"Context",coach:"Where does this sit in Mark's Gospel? Jesus has just taught in parables all day; now he crosses the sea with tired disciples.",q:"How does the setting change how you hear this story?",ph:"Knowing this, I hear…"},
- {t:"Interpret",title:"Interpret",coach:"Now ask what the passage meant for its first hearers — and what it reveals about who Jesus is.",q:"What does this passage teach about Jesus?",ph:"This shows me Jesus is…"},
- {t:"Connect",title:"Connect",coach:"Scripture interprets Scripture. Where else does God still storms, or call his people to trust in the dark?",q:"What other passages does this bring to mind?",ph:"This reminds me of…"},
- {t:"Respond",title:"Respond",coach:"Truth is meant to be lived. Name one honest, concrete response — in prayer, trust, or action.",q:"How will you respond to Jesus this week?",ph:"This week I will…"},
- {t:"Remember",title:"Remember",coach:"Close the text. Say back, from memory, the heart of what you found — this becomes your review prompt.",q:"Without looking: what is the one thing to carry with you?",ph:"From memory…"}
-];
-var step=0,answers=steps.map(function(){return""}),finished=false;
-
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-
-function renderSteps(){
-  document.getElementById("stepList").innerHTML=steps.map(function(s,i){
-    var cls=finished||i<step?"done":(i===step?"now":"");
-    return '<li class="'+cls+'"><button data-step="'+i+'" aria-label="Step '+(i+1)+': '+s.title+'"><span class="n">'+(i+1)+'</span><span class="t">'+s.t+'</span></button></li>';
-  }).join("");
-  document.querySelectorAll("[data-step]").forEach(function(b){
-    b.onclick=function(){saveAnswer();finished=false;step=+b.dataset.step;renderStudy()};
-  });
-}
-function saveAnswer(){
-  var ta=document.getElementById("answer");
-  if(ta)answers[step]=ta.value;
-}
-function renderStudy(){
-  renderSteps();
-  var body=document.getElementById("stepBody");
-  if(finished){
-    body.innerHTML='<div class="complete"><p class="mark">Selah.</p><h2>Study complete.</h2>'+
-      '<p>You sat with Mark 4:35–41 from beginning to remembering. Your final answer becomes a review prompt, so this passage will return to you in a few days.</p>'+
-      '<div class="row"><button class="btn" data-go="home">Back home</button>'+
-      '<button class="btn ghost" id="againBtn">Walk through again</button></div></div>';
-    wireNav(body);
-    document.getElementById("againBtn").onclick=function(){finished=false;step=0;renderStudy()};
-    return;
-  }
-  var s=steps[step],last=step===steps.length-1;
-  body.innerHTML=
-    '<p class="step-kicker">Step '+(step+1)+' of '+steps.length+'</p>'+
-    '<h2 class="step-title">'+s.title+'</h2>'+
-    '<p class="coach">'+s.coach+'</p>'+
-    '<p class="question">'+s.q+'</p>'+
-    '<textarea class="answer" id="answer" placeholder="'+esc(s.ph)+'" aria-label="Your answer">'+esc(answers[step])+'</textarea>'+
-    '<div class="study-nav">'+
-      '<button class="back" id="backBtn" '+(step===0?"disabled":"")+'>← Back</button>'+
-      '<span class="spacer"></span><span class="saved" id="savedNote"></span>'+
-      '<button class="btn" id="nextBtn">'+(last?"Finish study":"Continue&nbsp;→")+'</button>'+
-    '</div>';
-  var ta=document.getElementById("answer");
-  ta.addEventListener("input",function(){
-    answers[step]=ta.value;
-    document.getElementById("savedNote").textContent=ta.value.trim()?"Saved":"";
-  });
-  document.getElementById("backBtn").onclick=function(){saveAnswer();if(step>0){step--;renderStudy()}};
-  document.getElementById("nextBtn").onclick=function(){
-    saveAnswer();
-    if(last){finished=true}else{step++}
-    renderStudy();
-    window.scrollTo({top:0,behavior:"smooth"});
-  };
-}
-
 function go(view){
   document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="view-"+view)});
   document.querySelectorAll("[data-go]").forEach(function(b){b.classList.toggle("active",b.dataset.go===view)});
   if(location.hash!=="#/"+view)history.replaceState(null,"","#/"+view);
   window.scrollTo(0,0);
 }
-function wireNav(root){
-  (root||document).querySelectorAll("[data-go]").forEach(function(b){
-    b.onclick=function(){go(b.dataset.go)};
-  });
-}
-wireNav(document);
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.onclick=function(){go(b.dataset.go)};
+});
+window.addEventListener("hashchange",function(){
+  var v=(location.hash||"").replace("#/","");
+  if(["today","bible","review"].indexOf(v)>-1)go(v);
+});
+
+/* sign-in: honest note, shown as a toast so the pill never overflows */
+var toastTimer=null;
 document.getElementById("signinBtn").onclick=function(){
-  this.textContent="Accounts return in the rebuild";
-  var b=this;setTimeout(function(){b.textContent="Sign in"},2200);
+  var t=document.getElementById("toast");
+  t.textContent="Accounts return in the rebuild";
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show")},2400);
 };
+
+/* yesterday's verse reveal */
+var revealBtn=document.getElementById("revealBtn");
+revealBtn.onclick=function(){
+  var verse=document.getElementById("yesterdayVerse"),
+      ref=document.getElementById("yesterdayRef"),
+      open=verse.hidden;
+  verse.hidden=!open; ref.hidden=!open;
+  revealBtn.textContent=open?"Hide the verse":"Reveal the verse";
+  revealBtn.setAttribute("aria-expanded",open?"true":"false");
+};
+
+/* complete today's devotion */
+var completeBtn=document.getElementById("completeBtn"),
+    undoBtn=document.getElementById("undoBtn"),
+    done=false;
+function setDone(state){
+  done=state;
+  completeBtn.disabled=state;
+  completeBtn.textContent=state?"✓  Today's devotion complete":"Complete today's devotion";
+  undoBtn.hidden=!state;
+  document.getElementById("todayDot").classList.toggle("done",state);
+  document.getElementById("weekLabel").textContent=
+    state?"4 mornings this week — today done":"3 mornings this week";
+  document.getElementById("finishTitle").textContent=
+    state?"See you tomorrow morning.":"Go gently into today.";
+}
+completeBtn.onclick=function(){
+  setDone(true);
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("finish").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+};
+undoBtn.onclick=function(){setDone(false)};
+
 var d=new Date();
 document.getElementById("todayLine").textContent=
   d.toLocaleDateString("en-NZ",{weekday:"long",day:"numeric",month:"long"});
-renderStudy();
 var start=(location.hash||"").replace("#/","");
-go(["home","study","bible","review"].indexOf(start)>-1?start:"home");
+go(["today","bible","review"].indexOf(start)>-1?start:"today");
 </script>
 </body>
 </html>
