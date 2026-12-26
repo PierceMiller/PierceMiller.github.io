@@ -47,7 +47,7 @@
    dashed segment across that dead space to the icon edge (fibre-side gap) */
 .dg-top .dg-link-h:nth-child(4){width:calc(100% + max(0px,(min(210px,22vw) - 111px)/2))}
 @keyframes dgflow{to{background-position:13px 0}}
-.dg-drop{position:relative;height:44px;--dg-home-x:calc(var(--dg-a)/2);--dg-mesh-x:calc(var(--dg-a) + 92px + (100% - var(--dg-a) - 92px)*.78)}
+.dg-drop{position:relative;height:44px;--dg-home-x:calc(var(--dg-a)/2);--dg-mesh-x:calc(var(--dg-a) + 124px + (100% - var(--dg-a) - 124px)*.78)}
 .dg-drop i{position:absolute;display:block}
 .dg-bus-stem{left:50%;top:0;width:2px;height:50%;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
 /* bus splits at the centre junction: left half flows LEFT toward At Home,
@@ -64,7 +64,7 @@
 .dg-bus-mesh::after{border-top:9px solid #22D3EE}
 .dg-bus-dot{left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#22D3EE;transform:translate(-50%,-50%)}
 @keyframes dgflow-v{to{background-position:0 13px}}
-.dg-stage{display:grid;grid-template-columns:var(--dg-a) 92px 1fr;grid-template-rows:auto auto;gap:1rem 0;align-items:stretch}
+.dg-stage{display:grid;grid-template-columns:var(--dg-a) 124px 1fr;grid-template-rows:auto auto;gap:1rem 0;align-items:stretch}
 .dg-zone{border:1px solid;border-radius:14px;padding:1rem .9rem 1.1rem;position:relative}
 .dg-zone h4{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;margin-bottom:1rem}
 .dg-zone-clients{grid-column:1;grid-row:1;background:rgba(251,191,36,.055);border-color:rgba(251,191,36,.35)}
@@ -86,12 +86,12 @@
 .dg-conn-lan .dg-arrow::after{border-left-color:#FBBF24}
 .dg-conn-tunnel .dg-arrow{background:repeating-linear-gradient(90deg,#A78BFA 0 7px,transparent 7px 13px);animation:dgflow 1s linear infinite}
 .dg-conn-tunnel .dg-arrow::after{border-left-color:#A78BFA}
-.dg-conn span{font-family:"JetBrains Mono",monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.5}
+.dg-conn span{font-family:"JetBrains Mono",monospace;font-size:.54rem;letter-spacing:.07em;text-transform:uppercase;text-align:center;line-height:1.55;white-space:nowrap}
 .dg-conn-lan span{color:#FCD34D}
 .dg-conn-tunnel span{color:#C4B5FD}
 /* Tailscale mesh envelope wrapping Pegasus — the VPN layer FOR the server */
 .dg-mesh{grid-column:3;grid-row:1/3;position:relative;border:2px dashed rgba(167,139,250,.75);border-radius:18px;background:rgba(167,139,250,.045);padding:1.7rem 1rem 1.1rem}
-.dg-mesh-label{position:absolute;top:0;left:1.4rem;transform:translateY(-50%);z-index:2;display:flex;align-items:center;gap:.55rem;background:#070B11;box-shadow:0 0 0 10px #070B11;border:1px solid rgba(167,139,250,.75);border-radius:999px;padding:.45rem 1rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#DDD6FE;white-space:nowrap}
+.dg-mesh-label{position:absolute;top:0;left:1.4rem;transform:translateY(-50%);z-index:2;display:flex;align-items:center;gap:.55rem;background:#0A0F18;box-shadow:0 0 0 4px #070B11,0 0 16px 8px rgba(7,11,17,.78);border:1px solid rgba(167,139,250,.75);border-radius:999px;padding:.45rem 1rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#DDD6FE;white-space:nowrap}
 .dg-mesh-label img{width:20px;height:20px}
 .dg-pipeline{font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,1vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:clamp(.6rem,1.6vh,1rem)}
 .dg-mesh-note{margin-top:.9rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#C4B5FD}
@@ -231,8 +231,9 @@ main#lab-main{height:100dvh;display:flex}
  .dg-services li b{font-size:.84rem;line-height:1.2}
  .dg-services li div{min-width:0}
  .dg-main{--dg-a:165px}
- .dg-stage{grid-template-columns:var(--dg-a) 52px minmax(0,1fr)}
- .dg-drop{--dg-mesh-x:calc(var(--dg-a) + 52px + (100% - var(--dg-a) - 52px)*.78)}
+ .dg-stage{grid-template-columns:var(--dg-a) 112px minmax(0,1fr)}
+ .dg-conn span{font-size:.58rem}
+ .dg-drop{--dg-mesh-x:calc(var(--dg-a) + 112px + (100% - var(--dg-a) - 112px)*.78)}
  .dg-mesh{padding-left:.9rem;padding-right:.9rem}
  .dg-server{padding-left:.7rem;padding-right:.7rem}
  .dg-logo-grid{gap:.9rem .55rem}
@@ -290,6 +291,104 @@ main#lab-main{height:100dvh;display:flex}
  .dg-services li div{min-width:0}
  .dg-svc span.dg-docker{font-size:.56rem;padding:.12rem .4rem;white-space:nowrap;letter-spacing:.06em}
  .dg-svc span.dg-docker img{width:12px;height:12px}
+}
+@media(min-width:1181px){
+ .dg-stage{grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
+ .dg-zone{display:flex;flex-direction:column}
+ .dg-clients{flex:1;align-content:space-evenly}
+ .dg-remote-devices{flex:1;align-items:center}
+ .dg-mesh{justify-content:flex-start;padding-bottom:.85rem}
+ .dg-server{flex:1;display:flex;flex-direction:column;justify-content:center}
+ .dg-logo-grid{flex:1;align-content:space-evenly}
+ .dg-jarvis{padding:.7rem .95rem}
+ .dg-mesh-note{margin-top:.75rem}
+}
+@media(max-width:1180px){.dg-conn span{text-align:left}}
+/* Pegasus fill (Pierce: "a lot of space in pegasus"): 9 services as a
+   3x3 of proper tiles with big icons — no empty fifth cell, no void band
+   above the pipeline. Away devices centred + bigger to kill its upper void. */
+@media(min-width:1181px){
+ .dg-server{justify-content:flex-start}
+ .dg-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,1.6vh,1.1rem);width:100%;max-width:820px;margin:0 auto;align-content:space-evenly}
+ .dg-svc{background:rgba(255,255,255,.032);border:1px solid rgba(148,197,255,.10);border-radius:14px;padding:clamp(.7rem,1.8vh,1.15rem) .5rem;gap:.5rem;font-size:.82rem;justify-content:center}
+ .dg-svc img{width:clamp(56px,min(6vw,9.5vh),88px);height:clamp(56px,min(6vw,9.5vh),88px)}
+ .dg-svc span{font-size:.68rem}
+ .dg-svc span.dg-docker{font-size:.64rem;padding:.2rem .6rem .2rem .45rem}
+ .dg-svc span.dg-docker img{width:17px;height:17px}
+ .dg-pipeline{margin-top:clamp(.7rem,1.6vh,1rem);padding-top:clamp(.55rem,1.3vh,.85rem);border-top:1px solid rgba(148,197,255,.12)}
+ .dg-remote-devices{align-content:center;gap:1rem}
+ .dg-zone-remote .dg-client{font-size:.8rem;gap:.55rem}
+ .dg-zone-remote .dg-client svg{width:clamp(56px,8vh,76px);height:clamp(44px,6.2vh,60px)}
+}
+@media(max-height:900px) and (min-width:1181px){
+ .dg-logo-grid{gap:.55rem}
+ .dg-svc{padding:.55rem .4rem;gap:.35rem;font-size:.74rem}
+ .dg-svc img{width:clamp(40px,6.8vh,56px);height:clamp(40px,6.8vh,56px)}
+ .dg-pipeline{margin-top:.5rem;padding-top:.45rem}
+ .dg-zone-remote .dg-client svg{width:52px;height:42px}
+}
+
+/* caption-overlap fix (QA 283c961): stage content must shrink to the frame.
+   Jarvis bar, remote line and caption are pinned flex-none; the 3x3 grid
+   rows are minmax(0,1fr) and tile icons scale with vh so mesh content can
+   never overflow into the caption at desktop embed or compact heights. */
+@media(min-width:1181px){
+ .dg-main{justify-content:flex-start;min-height:0;height:100%}
+ .dg-top,.dg-drop,.dg-caption{flex:none}
+ .dg-stage{flex:1 1 auto;min-height:0}
+ .dg-zone{min-height:0;overflow:hidden}
+ .dg-mesh{min-height:0}
+ .dg-server{flex:1 1 auto;min-height:0}
+ .dg-logo-grid{flex:1 1 auto;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr))}
+ .dg-svc{min-height:0;overflow:hidden;padding:clamp(.45rem,1.2vh,.9rem) .5rem}
+ .dg-svc img{width:clamp(44px,min(5vw,6vh),68px);height:clamp(44px,min(5vw,6vh),68px)}
+ .dg-pipeline{flex:none}
+ .dg-jarvis{flex:none}
+ .dg-mesh-note{flex:none}
+}
+@media(max-height:900px) and (min-width:1181px){
+ .dg-svc{padding:.45rem .4rem}
+ .dg-svc img{width:clamp(36px,5.5vh,50px);height:clamp(36px,5.5vh,50px)}
+ .dg-server-head{font-size:1.5rem}
+ .dg-server-sub{margin-bottom:.5rem}
+ .dg-mesh{padding-top:1.2rem;padding-bottom:.6rem}
+ .dg-jarvis{padding:.45rem .7rem;margin-top:.5rem}
+ .dg-jarvis svg{width:36px;height:36px}
+ .dg-mesh-note{margin-top:.45rem}
+ .dg-caption{margin-top:.5rem}
+}
+@media(max-height:700px) and (min-width:1181px){
+ .dg-svc img{width:clamp(28px,4.6vh,38px);height:clamp(28px,4.6vh,38px)}
+ .dg-svc{font-size:.66rem;gap:.25rem;padding:.35rem .35rem}
+ .dg-server{padding:.6rem .7rem .55rem}
+ .dg-pipeline{margin-top:.4rem;padding-top:.35rem}
+ .dg-jarvis b{font-size:.95rem}
+ .dg-jarvis span{font-size:.54rem}
+}
+/* full-screen tile clip fix (Pierce screenshot c2b2489): at full-screen
+   viewport heights the tile content (icon+name+sublabel/pill) was taller
+   than its minmax(0,1fr) row, so overflow:hidden cut sublabels in half.
+   Tile internals now scale conservatively with vh at every desktop tier
+   so the whole stack always fits inside its row; embed heights included. */
+@media(min-width:1181px){
+ .dg-svc{padding:clamp(.4rem,1vh,.75rem) .5rem;gap:clamp(.25rem,.7vh,.45rem);font-size:.78rem;line-height:1.15}
+ .dg-svc img{flex:none;width:clamp(38px,min(4.5vw,5vh),60px);height:clamp(38px,min(4.5vw,5vh),60px)}
+ .dg-svc span{font-size:.62rem;line-height:1.15}
+ .dg-svc span.dg-docker{font-size:.58rem;padding:.12rem .5rem .12rem .38rem}
+ .dg-svc span.dg-docker img{width:13px;height:13px}
+ .dg-server-sub{margin-bottom:clamp(.5rem,1.4vh,1rem)}
+}
+@media(max-height:900px) and (min-width:1181px){
+ .dg-svc{padding:.4rem .4rem;gap:.3rem;font-size:.72rem}
+ .dg-svc img{width:clamp(30px,4.6vh,44px);height:clamp(30px,4.6vh,44px)}
+ .dg-svc span{font-size:.58rem}
+ .dg-svc span.dg-docker{font-size:.54rem;padding:.1rem .42rem .1rem .32rem}
+ .dg-svc span.dg-docker img{width:11px;height:11px}
+}
+@media(max-height:700px) and (min-width:1181px){
+ .dg-svc{padding:.32rem .35rem;gap:.22rem;font-size:.66rem}
+ .dg-svc img{width:clamp(24px,4vh,34px);height:clamp(24px,4vh,34px)}
+ .dg-svc span{font-size:.54rem}
 }
 </style>
 </head>
@@ -351,7 +450,7 @@ main#lab-main{height:100dvh;display:flex}
               <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="7" width="40" height="28" rx="3"/><path d="M6 42h52l-4-7H10Z"/></svg>Laptop</div>
             </div>
           </div>
-          <div class="dg-conn dg-conn-tunnel" aria-hidden="true"><div class="dg-arrow"></div><span>Tailscale tunnel</span></div>
+          <div class="dg-conn dg-conn-tunnel" aria-hidden="true"><div class="dg-arrow"></div><span>Tailscale<br>tunnel</span></div>
           <div class="dg-mesh">
             <p class="dg-mesh-label"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async">Tailscale Mesh — Encrypted VPN</p>
             <div class="dg-server">
