@@ -296,7 +296,7 @@ main#lab-main{height:100dvh;display:flex}
 <body>
 <main id="lab-main">
   <section class="lab-stage" aria-label="Homelab diagram">
-<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to watch Plex, file collections and deliver morning briefings. Pi-hole filters DNS on the home network, blocking ads for every device. Immich and Pi-hole run in Docker containers on Pegasus; Immich is the self-hosted photo library">
+<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to run the homelab, deliver morning briefings and handle bookings. Pi-hole filters DNS on the home network, blocking ads for every device. Immich and Pi-hole run in Docker containers on Pegasus; Immich is the self-hosted photo library">
       <!-- placeholders if Pierce supplies them: VLAN IDs, subnets, hardware models -->
       <aside class="dg-services">
         <h3>Home <em>Lab</em></h3>
@@ -372,7 +372,7 @@ main#lab-main{height:100dvh;display:flex}
             </div>
             <div class="dg-jarvis">
               <svg viewBox="0 0 64 64" aria-hidden="true"><g class="dg-rings" fill="none" stroke="#22D3EE"><circle cx="32" cy="32" r="27" stroke-width="2" stroke-dasharray="10 6" opacity=".55"/><circle cx="32" cy="32" r="19" stroke-width="2.5" stroke-dasharray="22 8" opacity=".8"/><circle cx="32" cy="32" r="11" stroke-width="2" opacity=".95"/></g><circle cx="32" cy="32" r="4.5" fill="#A5F3FC"/></svg>
-              <div><b>JARVIS</b><span>AI assistant — watches Plex, files collections · in via the mesh</span></div>
+              <div><b>JARVIS</b><span>AI assistant — homelab, briefings, bookings · in via the mesh</span></div>
             </div>
             <p class="dg-mesh-note">Remote access only via Tailscale · No open ports</p>
           </div>
