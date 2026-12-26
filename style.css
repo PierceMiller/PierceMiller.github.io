@@ -627,3 +627,12 @@ img,svg,video{max-width:100%}
  .journal-grid--scattered .j-s-cleaned{grid-column:2;grid-row:3;height:100%}
  .journal-grid--scattered .j-s-video{grid-column:span 2;grid-row:4;height:100%}
 }
+
+/* Seamless marquee (Pierce: loop end was noticeable) + centred contact buttons.
+   Track now holds 4 identical spans; -50% = exactly 2 spans, wider than any
+   viewport, so no empty gap shows before the loop resets. Duration doubled
+   to keep the same scroll speed. */
+.marquee-track{animation-duration:96s;will-change:transform}
+.marquee-track>span{flex:0 0 auto}
+.contact .hero-ctas{justify-content:center;margin-inline:auto}
+.contact .hero-ctas .btn{text-align:center}
