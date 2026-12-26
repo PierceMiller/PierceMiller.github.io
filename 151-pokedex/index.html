@@ -352,6 +352,23 @@ footer b{color:var(--muted)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- on-theme cursor: Poké Ball → Great Ball → Master Ball ---------- */
+@media (hover:hover) and (pointer:fine){
+  :root{
+    --cursor-ball:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><defs><clipPath id='c'><circle cx='17' cy='17' r='13'/></clipPath></defs><g clip-path='url(%23c)'><rect x='3' y='3' width='28' height='14' fill='%23ee1515'/><rect x='3' y='17' width='28' height='14' fill='%23f8fafc'/><rect x='3' y='15.7' width='28' height='2.6' fill='%23111827'/><ellipse cx='11' cy='9.5' rx='5' ry='2.6' fill='white' opacity='.5' transform='rotate(-28 11 9.5)'/></g><circle cx='17' cy='17' r='13.9' fill='none' stroke='white' stroke-opacity='.32' stroke-width='1'/><circle cx='17' cy='17' r='13' fill='none' stroke='%23111827' stroke-width='2'/><circle cx='17' cy='17' r='4.6' fill='white' stroke='%23111827' stroke-width='2'/><circle cx='17' cy='17' r='1.9' fill='%23e5e7eb' stroke='%239ca3af' stroke-width='.7'/></svg>") 17 17,auto;
+    --cursor-ball-hover:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'><defs><clipPath id='c'><circle cx='19' cy='19' r='13'/></clipPath></defs><circle cx='19' cy='19' r='16.6' fill='none' stroke='%23ffcb05' stroke-width='1.7' stroke-dasharray='3.5 4.5' opacity='.95'/><g clip-path='url(%23c)'><rect x='5' y='5' width='28' height='14' fill='%232563eb'/><path d='M6.5 16 L12.5 6 L15.5 16 Z' fill='%23ee1515'/><path d='M31.5 16 L25.5 6 L22.5 16 Z' fill='%23ee1515'/><rect x='5' y='19' width='28' height='14' fill='%23f8fafc'/><rect x='5' y='17.7' width='28' height='2.6' fill='%23111827'/><ellipse cx='13' cy='11.5' rx='4.6' ry='2.4' fill='white' opacity='.45' transform='rotate(-28 13 11.5)'/></g><circle cx='19' cy='19' r='13.9' fill='none' stroke='white' stroke-opacity='.32' stroke-width='1'/><circle cx='19' cy='19' r='13' fill='none' stroke='%23111827' stroke-width='2'/><circle cx='19' cy='19' r='4.6' fill='%23ffcb05' stroke='%23111827' stroke-width='2'/><circle cx='19' cy='19' r='1.9' fill='white'/><path d='M33 0 L34 3 L37 4 L34 5 L33 8 L32 5 L29 4 L32 3 Z' fill='%23ffcb05'/></svg>") 19 19,pointer;
+    --cursor-ball-active:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'><defs><clipPath id='c'><circle cx='19' cy='19' r='13'/></clipPath></defs><circle cx='19' cy='19' r='16.6' fill='none' stroke='%23f0a6ff' stroke-width='2' opacity='.9'/><g clip-path='url(%23c)'><rect x='5' y='5' width='28' height='14' fill='%236d28d9'/><circle cx='10.5' cy='10.5' r='3.4' fill='%23ec4899'/><circle cx='27.5' cy='10.5' r='3.4' fill='%23ec4899'/><path d='M14 15 L16.2 9.8 L19 13.4 L21.8 9.8 L24 15' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/><rect x='5' y='19' width='28' height='14' fill='%23f8fafc'/><rect x='5' y='17.7' width='28' height='2.6' fill='%23111827'/></g><circle cx='19' cy='19' r='13.9' fill='none' stroke='white' stroke-opacity='.32' stroke-width='1'/><circle cx='19' cy='19' r='13' fill='none' stroke='%23111827' stroke-width='2'/><circle cx='19' cy='19' r='5.4' fill='white' stroke='%23111827' stroke-width='2'/><circle cx='19' cy='19' r='2.6' fill='%23ffcb05'/></svg>") 19 19,pointer;
+  }
+  body{cursor:var(--cursor-ball)}
+  a,button,select,label,.card,.stage-foil,[role="button"]{cursor:var(--cursor-ball-hover)}
+  input[type="search"],input[type="text"],textarea{cursor:text}
+  body:active,body:active *:not(input):not(textarea):not(select){cursor:var(--cursor-ball-active)}
+}
+.cursor-spark{position:fixed;z-index:200;pointer-events:none;display:block;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.cursor-ring{position:fixed;z-index:200;pointer-events:none;width:36px;height:36px;margin:-18px 0 0 -18px;
+  border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 18px rgba(255,203,5,.65),inset 0 0 12px rgba(255,203,5,.35)}
 </style>
 </head>
 <body>
@@ -1160,6 +1177,56 @@ function openDetail(id,cardNo){
 }
 
 render();
+})();
+</script>
+<script>
+/* Poké Ball cursor sparkle trail + catch burst on click (fine pointers only) */
+(function(){
+  if(!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var colors=["#ffcb05","#ee1515","#ffffff","#ff9d00"],lastX=-999,lastY=-999,lastT=0,live=0;
+  function spark(x,y,dx,dy,size,dur){
+    if(live>40) return;
+    live++;
+    var s=document.createElement("i");
+    s.className="cursor-spark";
+    s.style.left=x+"px";s.style.top=y+"px";
+    s.style.width=size+"px";s.style.height=size+"px";
+    s.style.background=colors[Math.floor(Math.random()*colors.length)];
+    document.body.appendChild(s);
+    var done=function(){if(s.parentNode)s.remove();live--;};
+    var anim=s.animate([
+      {transform:"translate(-50%,-50%) rotate(0deg) scale(1)",opacity:.95},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) rotate(150deg) scale(.12)",opacity:0}
+    ],{duration:dur,easing:"cubic-bezier(.2,.8,.3,1)"});
+    anim.onfinish=done;
+    setTimeout(done,dur+120);
+  }
+  document.addEventListener("pointermove",function(e){
+    if(e.pointerType==="touch") return;
+    var now=performance.now(),dx=e.clientX-lastX,dy=e.clientY-lastY;
+    if(now-lastT<55||dx*dx+dy*dy<900) return;
+    lastX=e.clientX;lastY=e.clientY;lastT=now;
+    spark(e.clientX+(Math.random()*16-8),e.clientY+(Math.random()*16-8),
+      Math.random()*26-13,12+Math.random()*18,6+Math.random()*6,640);
+  },{passive:true});
+  document.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="touch") return;
+    var ring=document.createElement("i");
+    ring.className="cursor-ring";
+    ring.style.left=e.clientX+"px";ring.style.top=e.clientY+"px";
+    document.body.appendChild(ring);
+    var anim=ring.animate([
+      {transform:"scale(.35)",opacity:1},
+      {transform:"scale(2.3)",opacity:0}
+    ],{duration:520,easing:"cubic-bezier(.2,.8,.3,1)"});
+    anim.onfinish=function(){ring.remove();};
+    setTimeout(function(){if(ring.parentNode)ring.remove();},700);
+    for(var i=0;i<10;i++){
+      var a=(i/10)*Math.PI*2+Math.random()*.5,d=28+Math.random()*24;
+      spark(e.clientX,e.clientY,Math.cos(a)*d,Math.sin(a)*d,7+Math.random()*7,580);
+    }
+  },{passive:true});
 })();
 </script>
 </body>
