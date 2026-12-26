@@ -110,19 +110,16 @@
           <span class="pc-body"><span class="qc-label mono">SIDE QUEST // 151</span><span class="pc-title">151 Pokédex <span class="pc-arrow">&#8599;</span></span><span class="pc-sub">Every original as its TCG card, GO stats underneath.</span></span>
         </a>
       </figure>
-      <figure class="quote-chip quote-chip-a project-chip">
-        <a href="https://piercemiller.github.io/selah/" target="_blank" rel="noopener" aria-label="Selah — Bible study site">
-          <span class="pc-body"><span class="qc-label mono">SIDE QUEST // SELAH</span><span class="pc-title">Selah <span class="pc-arrow">&#8599;</span></span><span class="pc-sub">Read deeply. Live faithfully. A Bible-study site built to help people study Scripture for themselves.</span></span>
-        </a>
-      </figure>
-      <figure class="quote-chip quote-chip-b project-chip">
-        <a href="#lab" aria-label="Movies 4K — see the lab">
-          <span class="pc-body"><span class="qc-label mono">SIDE QUEST // MOVIES 4K</span><span class="pc-title">Movies 4K <span class="pc-arrow">&#8599;</span></span><span class="pc-sub">A movie catalogue and Plex portal for the home library.</span></span>
-        </a>
-      </figure>
-      <figure class="quote-chip quote-chip-c project-chip">
+      <figure class="quote-chip quote-chip-a project-chip logo-chip">
         <a href="https://pvpaotearoanz.github.io/" target="_blank" rel="noopener" aria-label="PVP Aotearoa Quiz">
+          <img src="https://pvpaotearoanz.github.io/img/ic_icon.png" alt="PVP Aotearoa Quiz logo" width="72" height="72" loading="lazy" decoding="async">
           <span class="pc-body"><span class="qc-label mono">SIDE QUEST // PVP</span><span class="pc-title">PVP Aotearoa Quiz <span class="pc-arrow">&#8599;</span></span><span class="pc-sub">Timed Pokémon type-effectiveness quiz — 15 seconds a question.</span></span>
+        </a>
+      </figure>
+      <figure class="quote-chip quote-chip-b project-chip logo-chip">
+        <a href="https://piercemiller.github.io/music%20player/" target="_blank" rel="noopener" aria-label="Music Player">
+          <span class="vinyl-disc" aria-hidden="true"></span>
+          <span class="pc-body"><span class="qc-label mono">SIDE QUEST // MUSIC</span><span class="pc-title">Music Player <span class="pc-arrow">&#8599;</span></span><span class="pc-sub">A browser-based music player experiment.</span></span>
         </a>
       </figure>
     </figure>
@@ -182,7 +179,9 @@
       .project-chip .pc-arrow{color:var(--accent,#22d3ee)}
       .card-chip img{flex:0 0 auto;width:72px;height:auto;border-radius:6px;border:1px solid rgba(34,211,238,.35);box-shadow:0 10px 26px rgba(0,0,0,.5);transform:rotate(-6deg);filter:grayscale(.35) contrast(1.05) brightness(.96);transition:transform .35s ease,filter .35s ease}
       .card-chip a:hover img,.card-chip a:focus-visible img{transform:rotate(0deg) translateY(-3px);filter:grayscale(0) contrast(1) brightness(1)}
-      @media(max-width:900px){.card-chip img{width:64px}}
+      .logo-chip img{flex:0 0 auto;width:72px;height:72px;object-fit:contain;border-radius:14px}
+      .vinyl-disc{flex:0 0 auto;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#22d3ee 0 7px,#0a0e14 8px 11px,#1b2735 12px 28px,#0a0e14 29px 34px,#24344a 35px);border:1px solid rgba(34,211,238,.4);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+      @media(max-width:900px){.card-chip img{width:64px}.logo-chip img,.vinyl-disc{width:60px;height:60px}}
       @media (prefers-reduced-motion:reduce){.card-chip img{transition:none}}
     </style>
     <div class="journal-grid journal-grid--scattered">
