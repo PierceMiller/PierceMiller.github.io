@@ -215,7 +215,6 @@ main#lab-main{height:100dvh;display:flex}
  .lab-diagram{height:auto;min-height:100dvh}
 }
 @media(max-height:560px) and (min-width:981px){
- .dg-caption{display:none}
  .dg-services ul{gap:.45rem}
  .dg-drop{height:18px}
 }
@@ -241,9 +240,28 @@ main#lab-main{height:100dvh;display:flex}
  .dg-svc span.dg-docker{font-size:.56rem;padding:.12rem .4rem;white-space:nowrap;letter-spacing:.06em}
  .dg-svc span.dg-docker img{width:12px;height:12px}
 }
-/* short desktop embeds: caption is the first thing to clip, drop it before it does */
-@media(max-height:680px) and (min-width:1181px){
- .dg-caption{display:none}
+/* desktop embeds (16/9 iframe): compact vertically so the caption always fits */
+@media(min-width:1181px){
+ .dg-main{min-height:0}
+ .dg-stage{flex:1;min-height:0}
+ .dg-caption{flex:none}
+}
+@media(max-height:900px) and (min-width:1181px){
+ .lab-diagram{padding:.9rem 1.2rem}
+ .dg-main{--dg-device-h:clamp(52px,9vh,78px)}
+ .dg-drop{height:clamp(22px,4vh,36px)}
+ .dg-mesh{padding:1rem .9rem .7rem}
+ .dg-server{padding:.8rem .8rem .7rem}
+ .dg-server-sub{margin-bottom:.7rem}
+ .dg-logo-grid{gap:.6rem .7rem}
+ .dg-svc img{width:clamp(36px,min(4vw,6.5vh),52px);height:clamp(36px,min(4vw,6.5vh),52px)}
+ .dg-pipeline{margin-top:.5rem}
+ .dg-jarvis{margin-top:.5rem;padding:.45rem .7rem}
+ .dg-mesh-note{margin-top:.45rem}
+ .dg-caption{margin-top:.55rem;font-size:.68rem}
+ .dg-services ul{gap:.45rem}
+ .dg-zone{padding:.7rem 1rem}
+ .dg-dns{margin-top:.5rem;padding:.55rem}
 }
 @media(max-width:1180px){
  body{overflow-y:auto;scrollbar-width:none}
