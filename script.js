@@ -117,7 +117,7 @@
   });
 
   // Lab stats: single source of truth in lab-stats.json, refreshed by the
-  // Plex upkeep sync (tools/update-lab-stats.py). HTML values are the
+  // homelab upkeep sync (tools/update-lab-stats.py). HTML values are the
   // no-JS / fetch-failed fallback and are kept in sync by the same script.
   var labChips = document.querySelectorAll("[data-lab-stat]");
   if (labChips.length && window.fetch) {
@@ -125,10 +125,14 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (stats) {
         if (!stats) return;
-        var labels = { movies: "MOVIES", shows: "SHOWS", services: "SERVICES", openPorts: "OPEN PORTS" };
+        var labels = { services: "SERVICES", photos: "PHOTOS", domainsBlocked: "DOMAINS BLOCKED", openPorts: "OPEN PORTS" };
         labChips.forEach(function (el) {
           var key = el.getAttribute("data-lab-stat");
-          if (typeof stats[key] === "number") el.textContent = stats[key] + " " + labels[key];
+          if (typeof stats[key] !== "number" || !labels[key]) return;
+          var value = key === "domainsBlocked" && stats[key] >= 1000
+            ? Math.floor(stats[key] / 1000) + "K"
+            : stats[key].toLocaleString("en-NZ");
+          el.textContent = value + " " + labels[key];
         });
       })
       .catch(function () { /* keep fallback values */ });
