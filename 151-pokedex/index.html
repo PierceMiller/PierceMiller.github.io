@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://assets.tcgdex.net">
+<link rel="preload" as="image" href="https://assets.tcgdex.net/en/sv/sv03.5/006/high.webp">
 <title>151 Pokédex — The Originals</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +68,7 @@ h1 .thin{display:block;font-size:.42em;font-weight:700;letter-spacing:.14em;colo
 .hstat span{font-size:11px;letter-spacing:.18em;color:var(--faint);font-family:"JetBrains Mono",monospace}
 
 /* featured stage */
-.stage{position:relative;min-height:520px;display:grid;place-items:center;padding-bottom:78px}
+.stage{position:relative;min-height:624px;display:grid;place-items:center;padding-bottom:172px}
 .rings{position:absolute;width:min(560px,88vw);aspect-ratio:1;border-radius:50%;pointer-events:none}
 .rings i{position:absolute;inset:0;border-radius:50%;border:1px dashed color-mix(in srgb,var(--glow) 55%,transparent);animation:spin 46s linear infinite}
 .rings i:nth-child(2){inset:9%;border-style:solid;border-color:rgba(255,255,255,.08);animation:spinr 60s linear infinite}
@@ -75,9 +77,22 @@ h1 .thin{display:block;font-size:.42em;font-weight:700;letter-spacing:.14em;colo
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
 .stage-glow{position:absolute;width:68%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--glow) 52%,transparent),transparent 66%);filter:blur(28px);transition:background .8s}
-.stage img{position:relative;width:min(460px,84vw);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55));
-  animation:floaty 5.2s ease-in-out infinite;transition:opacity .35s,transform .35s}
-.stage img.swap{opacity:0;transform:translateY(16px) scale(.96)}
+.stage-float{position:relative;animation:floaty 5.2s ease-in-out infinite;transition:opacity .35s,transform .35s}
+.stage-float.swap{opacity:0;transform:translateY(16px) scale(.96)}
+.foil{position:relative;border-radius:4.6%/3.4%;isolation:isolate}
+.foil img{display:block;width:100%;height:auto;border-radius:inherit}
+.foil::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  mix-blend-mode:color-dodge;
+  background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.40),rgba(255,255,255,0) 46%),
+    linear-gradient(115deg,transparent 0%,rgba(255,0,128,.20) 22%,rgba(255,203,5,.20) 38%,rgba(0,229,255,.22) 54%,rgba(124,77,255,.20) 70%,transparent 88%);
+  background-size:100% 100%,220% 220%;background-position:0 0,var(--mx,50%) 0}
+.foil:hover::after{opacity:.45}
+body.holo .foil::after{opacity:.85}
+body.holo .foil img{filter:saturate(1.14) contrast(1.04)}
+body.holo .stage-foil::after,body.holo .d-foil::after{animation:foilshift 3.4s ease-in-out infinite alternate}
+@keyframes foilshift{from{background-position:0 0,0% 0}to{background-position:0 0,100% 0}}
+.stage-foil{width:min(312px,76vw);cursor:pointer;box-shadow:0 38px 54px -12px rgba(0,0,0,.72),0 0 64px -18px var(--glow);
+  transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-2.5deg);transition:transform .22s ease-out}
 @keyframes floaty{0%,100%{transform:translateY(-8px)}50%{transform:translateY(10px)}}
 .stage-card{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);text-align:center;width:max-content;max-width:94%}
 .stage-dex{font-family:"JetBrains Mono",monospace;letter-spacing:.3em;font-size:12px;color:#c6cde6;text-shadow:0 2px 12px #000,0 0 22px #000}
@@ -131,13 +146,14 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 70%,transparent);
   box-shadow:0 22px 44px -14px color-mix(in srgb,var(--c) 55%,transparent)}
 .card .watermark{position:absolute;top:2px;right:8px;font-family:Unbounded,sans-serif;font-weight:900;font-size:54px;color:rgba(255,255,255,.055);line-height:1;pointer-events:none}
-.card .dexno{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--muted)}
-.card .artwrap{position:relative;display:grid;place-items:center;padding:8px 0 2px}
+.card .dexno{display:flex;align-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--muted);padding-right:42px;min-height:20px}
+.card .cardno{margin-left:auto;color:var(--faint);letter-spacing:.14em;font-size:11px}
+.card .artwrap{position:relative;display:grid;place-items:center;padding:10px 0 4px}
 .card .artwrap::before{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,color-mix(in srgb,var(--c) 44%,transparent),transparent 68%);filter:blur(16px);opacity:.75;transition:.3s}
 .card:hover .artwrap::before{opacity:1;transform:scale(1.14)}
-.card img{position:relative;width:148px;height:148px;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45));transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
-.card:hover img{transform:scale(1.09) rotate(-2deg)}
+.grid-foil{width:min(100%,196px);box-shadow:0 20px 32px -12px rgba(0,0,0,.68);transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
+.card:hover .grid-foil{transform:translateY(-4px) rotate(-1.4deg) scale(1.03)}
 .card h3{margin:8px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.01em}
 .card .genus{color:var(--faint);font-size:12.5px;margin:0 0 11px}
 .types{display:flex;gap:6px;flex-wrap:wrap}
@@ -148,7 +164,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .cp span{font-size:9.5px;letter-spacing:.18em;color:var(--faint);font-family:"JetBrains Mono",monospace}
 .go-mini{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);text-align:right;line-height:1.55}
 .go-mini b{color:var(--ink)}
-.badge{position:absolute;top:14px;left:14px;z-index:2;font-size:9.5px;font-weight:800;letter-spacing:.16em;padding:4px 9px;border-radius:999px;
+.badge{display:inline-block;margin-left:7px;vertical-align:2px;font-size:9.5px;font-weight:800;letter-spacing:.16em;padding:4px 9px;border-radius:999px;
   background:linear-gradient(92deg,#ffcb05,#ff8a00);color:#1a1200}
 .badge.myth{background:linear-gradient(92deg,#f0a6ff,#8b5cf6);color:#fff}
 .vsbtn{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
@@ -164,7 +180,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
   border-radius:999px;padding:9px 10px 9px 18px;box-shadow:0 24px 50px rgba(0,0,0,.55);transition:transform .4s cubic-bezier(.2,.9,.3,1.3),visibility .4s;max-width:calc(100vw - 20px);visibility:hidden}
 .tray.show{transform:translate(-50%,0);visibility:visible}
 .tray .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap}
-.tray img{width:38px;height:38px;object-fit:contain}
+.tray img{width:31px;height:43px;object-fit:contain;border-radius:4px}
 .tray .tname-m{display:none}
 .tray .vs{font-family:Unbounded,sans-serif;color:var(--accent);font-size:13px}
 
@@ -182,9 +198,11 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .d-hero{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:44px 0 6px}
 .d-hero::before{content:"";position:absolute;inset:-40px -30vw auto;height:560px;pointer-events:none;
   background:radial-gradient(640px 420px at 26% 40%,color-mix(in srgb,var(--c) 34%,transparent),transparent 66%)}
-.d-art{position:relative;display:grid;place-items:center;min-height:380px}
+.d-art{position:relative;display:grid;place-items:center;min-height:500px}
 .d-art .rings{width:min(430px,86vw)}
-.d-art img{position:relative;width:min(400px,80vw);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 36px 42px rgba(0,0,0,.55));animation:floaty 5.2s ease-in-out infinite}
+.d-float{position:relative;animation:floaty 5.2s ease-in-out infinite}
+.d-foil{width:min(350px,78vw);box-shadow:0 40px 56px -14px rgba(0,0,0,.74),0 0 70px -20px var(--c);
+  transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(1.5deg);transition:transform .22s ease-out}
 .d-dex{font-family:"JetBrains Mono",monospace;letter-spacing:.32em;color:var(--muted);font-size:13px}
 .d-name{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(38px,6vw,66px);line-height:1.02;margin:10px 0 4px}
 .d-genus{color:var(--muted);font-size:16px;margin:0 0 16px}
@@ -247,7 +265,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:16px;p
 .evo{flex:1 1 130px;max-width:210px;text-align:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:16px 10px 13px;transition:.22s;color:var(--ink)}
 .evo:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 75%,transparent);box-shadow:0 16px 32px -12px color-mix(in srgb,var(--c) 60%,transparent)}
 .evo.current{border-color:var(--accent);background:rgba(255,203,5,.07)}
-.evo img{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+.evo-foil{width:96px;margin:0 auto 7px;box-shadow:0 14px 22px -8px rgba(0,0,0,.65)}
 .evo b{display:block;font-size:15px;margin-top:4px}
 .evo span{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint)}
 .evo-arrow{display:grid;place-items:center;color:var(--faint);font-size:19px;flex:0 0 auto;align-self:center}
@@ -274,7 +292,7 @@ footer b{color:var(--muted)}
 /* compare sheet */
 .vs-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;padding-top:56px}
 .vs-side{text-align:center}
-.vs-side img{width:min(240px,38vw);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5))}
+.vs-foil{width:min(238px,38vw);margin:0 auto;box-shadow:0 28px 40px -12px rgba(0,0,0,.7)}
 .vs-side h3{font-family:Unbounded,sans-serif;font-size:clamp(19px,3.4vw,30px);margin:8px 0 10px}
 .vs-mid{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(24px,4vw,42px);color:var(--accent);padding-top:110px;text-shadow:0 0 34px rgba(255,170,0,.5)}
 .vs-rows{margin-top:30px}
@@ -292,15 +310,15 @@ footer b{color:var(--muted)}
   .pillbtn{padding:7px 13px;font-size:12.5px;white-space:nowrap}
   .hero{min-height:0;padding-top:18px}
   .hero-grid{grid-template-columns:1fr;padding-top:14px}
-  .stage{min-height:430px;order:-1;margin-top:2px;padding-bottom:84px}
-  .stage img{width:min(330px,78vw)}
+  .stage{min-height:516px;order:-1;margin-top:2px;padding-bottom:150px}
+  .stage-foil{width:min(250px,72vw)}
   .d-hero{grid-template-columns:1fr;padding-top:66px}
-  .d-art{min-height:300px}
-  .d-art img{width:min(300px,76vw)}
+  .d-art{min-height:0;padding:8px 0 4px}
+  .d-foil{width:min(288px,76vw)}
   .d-cols{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
   .card{padding:14px 14px 13px}
-  .card img{width:112px;height:112px}
+  .grid-foil{width:min(100%,152px)}
   .card h3{font-size:17px}
   .go-mini{display:none}
   .vs-mid{padding-top:64px}
@@ -332,11 +350,11 @@ footer b{color:var(--muted)}
 
   <div class="hero-grid">
     <div>
-      <p class="kicker">POKÉMON GO FIELD GUIDE</p>
+      <p class="kicker">POKÉMON GO FIELD GUIDE · SCARLET &amp; VIOLET—151 TCG</p>
       <h1><span class="num">151</span><span class="thin">THE ORIGINALS</span></h1>
-      <p class="hero-sub">Every Kanto Pokémon, dressed for battle. Max CP, GO stats, movesets,
-      weaknesses, evolution candy and <b>copy-ready search strings</b> — the whole first
-      generation in one fast, beautiful dex.</p>
+      <p class="hero-sub">Every Kanto Pokémon as its <b>Scarlet &amp; Violet—151 trading card</b>.
+      Max CP, GO stats, movesets, weaknesses, evolution candy and <b>copy-ready search strings</b> —
+      the whole first generation in one fast, beautiful binder.</p>
       <div class="hero-cta">
         <button class="btn-primary" data-jump="dex">Open the Pokédex ↓</button>
         <button class="btn-ghost" id="heroFeaturedBtn">View featured</button>
@@ -352,7 +370,7 @@ footer b{color:var(--muted)}
     <div class="stage" id="stage">
       <div class="stage-glow"></div>
       <div class="rings"><i></i><i></i><i></i></div>
-      <img id="stageImg" alt="">
+      <div class="stage-float" id="stageFloat"><div class="foil stage-foil" id="stageFoil"><img id="stageImg" alt="" width="600" height="825" fetchpriority="high"></div></div>
       <div class="stage-card">
         <div class="stage-dex" id="stageDex"></div>
         <div class="stage-name" id="stageName"></div>
@@ -388,7 +406,7 @@ footer b{color:var(--muted)}
         <option value="height">Tallest</option>
         <option value="weight">Heaviest</option>
       </select>
-      <button class="toggle" id="shinyToggle" aria-pressed="false">✨ Shiny dex</button>
+      <button class="toggle" id="holoToggle" aria-pressed="false" title="Add a holographic foil sheen to every card">✨ Holo foil</button>
     </div>
     <div class="chips" id="typeChips"></div>
     <div class="chips" id="specialChips"></div>
@@ -403,7 +421,7 @@ footer b{color:var(--muted)}
 
 <footer>
   <b>151 Pokédex</b> — built for the hunt.<br>
-  Data: PokéAPI + Pokémon GO game master (via pokemon-go-api) · Max CP shown for 100% IVs · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. Fan project, not affiliated.
+  Card images: Scarlet &amp; Violet—151 (MEW) via TCGdex · Data: PokéAPI + Pokémon GO game master (via pokemon-go-api) · Max CP shown for 100% IVs · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. Fan project, not affiliated.
 </footer>
 
 <div class="tray" id="tray"></div>
@@ -449,38 +467,69 @@ fairy:{fire:.5,fighting:2,poison:.5,dragon:2,dark:2,steel:.5}};
 const GO_MULT={2:1.6,1:1,0.5:0.625,0:0.390625};
 const byId={}; DEX.forEach(p=>byId[p.id]=p);
 const pad=n=>String(n).padStart(3,"0");
-const art=(p,shiny)=>"assets/"+pad(p.id)+(shiny?"s":"n")+".webp";
+const art=(p,size)=>"https://assets.tcgdex.net/en/sv/sv03.5/"+pad(p.id)+"/"+(size||"high")+".webp"; /* Scarlet & Violet—151 (sv03.5) TCG card via TCGdex CDN, card number = dex number; remote so this single file works anywhere (e.g. GitHub Pages) with no assets folder */
+const artSet=p=>art(p,"low")+" 245w, "+art(p)+" 600w";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const typePill=t=>'<span class="type" style="--tc:'+TYPE_COLORS[t]+'">'+t+'</span>';
 const bst=p=>p.stats.reduce((a,b)=>a+b,0);
 
-let state={q:"",type:null,special:null,sort:"dex",shiny:false,compare:[],current:null,detailShiny:false,moveTab:"fast"};
+let state={q:"",type:null,special:null,sort:"dex",holo:false,compare:[],current:null,moveTab:"fast"};
+
+/* pointer tilt + glare on the big cards */
+function attachTilt(el){
+  if(!el||window.matchMedia("(prefers-reduced-motion: reduce)").matches
+     ||window.matchMedia("(hover: none)").matches)return;
+  el.addEventListener("pointermove",e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.setProperty("--mx",(x*100)+"%");
+    el.style.setProperty("--my",(y*100)+"%");
+    el.style.setProperty("--ry",((x-.5)*14)+"deg");
+    el.style.setProperty("--rx",((.5-y)*12)+"deg");
+  });
+  el.addEventListener("pointerleave",()=>{
+    el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg");
+    el.style.setProperty("--mx","50%");el.style.setProperty("--my","50%");
+  });
+}
+function setHolo(v){
+  state.holo=v;
+  document.body.classList.toggle("holo",v);
+  const t=document.getElementById("holoToggle");
+  t.classList.toggle("on",v);t.setAttribute("aria-pressed",v);
+  const d=document.getElementById("dHolo");
+  if(d)d.classList.toggle("on",v);
+  const rt=document.getElementById("resultTitle");
+  rt.textContent=rt.textContent.replace(/ · holo$/,"")+(v?" · holo":"");
+}
 
 /* ---------- hero featured ---------- */
 const FEATURED=[6,94,25,149,150,130,3,143,133,151];
 let featIdx=0,featTimer=null;
 const stageImg=document.getElementById("stageImg");
+const stageFloat=document.getElementById("stageFloat");
 function showFeatured(i,animate){
   featIdx=(i+FEATURED.length)%FEATURED.length;
   const p=byId[FEATURED[featIdx]];
   document.documentElement.style.setProperty("--glow",TYPE_COLORS[p.types[0]]);
   const apply=()=>{
-    stageImg.src=art(p,false); stageImg.alt=p.name+" artwork";
+    stageImg.srcset=artSet(p); stageImg.sizes="(max-width:860px) 72vw, 312px"; stageImg.src=art(p); stageImg.alt=p.name+" — Scarlet & Violet 151 TCG card "+pad(p.id)+"/165";
+    new Image().src=art(byId[FEATURED[(featIdx+1)%FEATURED.length]]);
     document.getElementById("stageDex").textContent="№ "+pad(p.id)+" · "+p.genus.toUpperCase();
     document.getElementById("stageName").textContent=p.name;
     document.getElementById("stageTypes").innerHTML=p.types.map(typePill).join("");
     document.querySelectorAll("#stageDots .dot").forEach((d,j)=>d.classList.toggle("on",j===featIdx));
-    stageImg.classList.remove("swap");
+    stageFloat.classList.remove("swap");
   };
-  if(animate){stageImg.classList.add("swap");setTimeout(apply,240);}else apply();
+  if(animate){stageFloat.classList.add("swap");setTimeout(apply,240);}else apply();
 }
 document.getElementById("stageDots").innerHTML=FEATURED.map((id,i)=>
   '<button class="dot" data-i="'+i+'" aria-label="Featured '+byId[id].name+'"><i></i></button>').join("");
 document.querySelectorAll("#stageDots .dot").forEach(d=>d.onclick=()=>{showFeatured(+d.dataset.i,true);restartFeat();});
 document.getElementById("stagePrev").onclick=()=>{showFeatured(featIdx-1,true);restartFeat();};
 document.getElementById("stageNext").onclick=()=>{showFeatured(featIdx+1,true);restartFeat();};
-stageImg.style.cursor="pointer";
-stageImg.onclick=()=>openDetail(FEATURED[featIdx]);
+document.getElementById("stageFoil").onclick=()=>openDetail(FEATURED[featIdx]);
+attachTilt(document.getElementById("stageFoil"));
 document.getElementById("heroFeaturedBtn").onclick=()=>openDetail(FEATURED[featIdx]);
 function restartFeat(){
   clearInterval(featTimer);
@@ -531,13 +580,7 @@ const searchEl=document.getElementById("search");
 let searchDeb=null;
 searchEl.addEventListener("input",()=>{clearTimeout(searchDeb);searchDeb=setTimeout(()=>{state.q=searchEl.value.trim().toLowerCase();render();},110);});
 document.getElementById("sort").onchange=e=>{state.sort=e.target.value;render();};
-const shinyToggle=document.getElementById("shinyToggle");
-shinyToggle.onclick=()=>{
-  state.shiny=!state.shiny;
-  shinyToggle.classList.toggle("on",state.shiny);
-  shinyToggle.setAttribute("aria-pressed",state.shiny);
-  render();
-};
+document.getElementById("holoToggle").onclick=()=>setHolo(!state.holo);
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{
   if(b.dataset.jump==="legendary")setSpecial("legendary");
   document.getElementById("dex").scrollIntoView({behavior:"smooth"});
@@ -582,7 +625,7 @@ function render(){
   const title=state.q?('“'+state.q+'”'):
     state.special?SPECIALS.find(s=>s.key===state.special).label.replace(/^[★ ]+/,""):
     state.type?(state.type[0].toUpperCase()+state.type.slice(1)+" types"):"All 151";
-  document.getElementById("resultTitle").textContent=title+(state.shiny?" · shiny":"");
+  document.getElementById("resultTitle").textContent=title+(state.holo?" · holo":"");
   document.getElementById("resultCount").textContent=list.length+" / 151 SHOWN";
   if(!list.length){
     grid.innerHTML='<div class="empty"><b>No Pokémon found</b>Try a name, a type, or a move — like “frenzy plant”.</div>';
@@ -593,12 +636,11 @@ function render(){
     const badge=p.mythical?'<span class="badge myth">MYTHICAL</span>':p.legendary?'<span class="badge">LEGENDARY</span>':"";
     const picked=state.compare.includes(p.id);
     return '<article class="card" data-id="'+p.id+'" style="--c:'+c+'" tabindex="0" role="button" aria-label="Open '+esc(p.name)+'">'
-      +badge
       +'<button class="vsbtn'+(picked?" picked":"")+'" data-vs="'+p.id+'" aria-label="Compare '+esc(p.name)+'">VS</button>'
       +'<div class="watermark">'+pad(p.id)+'</div>'
-      +'<div class="dexno">№ '+pad(p.id)+'</div>'
-      +'<div class="artwrap"><img loading="lazy" src="'+art(p,state.shiny)+'" alt="'+esc(p.name)+(state.shiny?" shiny":"")+' artwork"></div>'
-      +'<h3>'+esc(p.name)+'</h3><p class="genus">'+esc(p.genus)+'</p>'
+      +'<div class="dexno">№ '+pad(p.id)+'<span class="cardno">MEW '+pad(p.id)+'/165</span></div>'
+      +'<div class="artwrap"><div class="foil grid-foil"><img loading="lazy" decoding="async" width="600" height="825" src="'+art(p,'low')+'" srcset="'+artSet(p)+'" sizes="(max-width:860px) 152px, 196px" alt="'+esc(p.name)+' — Scarlet &amp; Violet 151 TCG card '+pad(p.id)+'/165"></div></div>'
+      +'<h3>'+esc(p.name)+badge+'</h3><p class="genus">'+esc(p.genus)+'</p>'
       +'<div class="types">'+p.types.map(typePill).join("")+'</div>'
       +'<div class="card-foot"><div class="cp"><b>'+p.go.cp50.toLocaleString()+'</b><span>MAX CP · LV50</span></div>'
       +'<div class="go-mini">ATK <b>'+p.go.attack+'</b> · DEF <b>'+p.go.defense+'</b><br>STA <b>'+p.go.stamina+'</b></div></div>'
@@ -627,9 +669,9 @@ function toggleCompare(id){
 function renderTray(){
   if(!state.compare.length){tray.classList.remove("show");return;}
   const [a,b]=state.compare.map(id=>byId[id]);
-  tray.innerHTML='<span class="who"><img src="'+art(a,state.shiny)+'" alt=""><span class="tname">'+esc(a.name)+'</span></span>'
+  tray.innerHTML='<span class="who"><img src="'+art(a,'low')+'" alt=""><span class="tname">'+esc(a.name)+'</span></span>'
     +'<span class="vs">VS</span>'
-    +(b?'<span class="who"><img src="'+art(b,state.shiny)+'" alt=""><span class="tname">'+esc(b.name)+'</span></span>'
+    +(b?'<span class="who"><img src="'+art(b,'low')+'" alt=""><span class="tname">'+esc(b.name)+'</span></span>'
         +'<button class="btn-primary" id="trayGo" style="padding:11px 20px">Compare</button>'
        :'<span class="who" style="color:var(--muted)"><span class="tname">pick one more…</span><span class="tname-m">+1</span></span>')
     +'<button class="arrowbtn" id="trayClear" aria-label="Clear compare">✕</button>';
@@ -657,7 +699,7 @@ function openCompare(){
     ["SPEED",a.stats[5],b.stats[5],180],
     ["HEIGHT (M)",a.height,b.height,9],
     ["WEIGHT (KG)",a.weight,b.weight,460]];
-  const side=p=>'<div class="vs-side"><img src="'+art(p,state.shiny)+'" alt="'+esc(p.name)+'">'
+  const side=p=>'<div class="vs-side"><div class="foil vs-foil"><img width="600" height="825" src="'+art(p)+'" srcset="'+artSet(p)+'" sizes="(max-width:860px) 38vw, 238px" alt="'+esc(p.name)+' — TCG card '+pad(p.id)+'/165"></div>'
     +'<div class="stage-dex">№ '+pad(p.id)+'</div><h3>'+esc(p.name)+'</h3>'
     +'<div class="types" style="justify-content:center">'+p.types.map(typePill).join("")+'</div>'
     +'<p style="margin-top:16px"><button class="pillbtn" data-open="'+p.id+'">Full entry →</button></p></div>';
@@ -742,7 +784,7 @@ function moveRow(m,p,isFast){
 }
 function openDetail(id){
   const p=byId[id];if(!p)return;
-  state.current=id;state.detailShiny=state.shiny;state.moveTab="fast";
+  state.current=id;state.moveTab="fast";
   document.getElementById("navBtns").style.display="flex";
   const c=TYPE_COLORS[p.types[0]];
   const mu=matchups(p);
@@ -761,14 +803,14 @@ function openDetail(id){
   document.getElementById("detail").innerHTML=
   '<div class="d-hero" style="--c:'+c+'">'
     +'<div class="d-art"><div class="rings"><i></i><i></i><i></i></div>'
-    +'<img id="dImg" src="'+art(p,state.detailShiny)+'" alt="'+esc(p.name)+' artwork"></div>'
-    +'<div><div class="d-dex">№ '+pad(p.id)+' / 151'+(p.legendary?" · LEGENDARY":p.mythical?" · MYTHICAL":"")+'</div>'
+    +'<div class="d-float"><div class="foil d-foil" id="dFoil"><img id="dImg" width="600" height="825" src="'+art(p)+'" srcset="'+artSet(p)+'" sizes="(max-width:860px) 76vw, 350px" alt="'+esc(p.name)+' — Scarlet &amp; Violet 151 TCG card '+pad(p.id)+'/165"></div></div></div>'
+    +'<div><div class="d-dex">№ '+pad(p.id)+' · TCG MEW '+pad(p.id)+'/165'+(p.legendary?" · LEGENDARY":p.mythical?" · MYTHICAL":"")+'</div>'
     +'<h2 class="d-name">'+esc(p.name)+'</h2>'
     +'<p class="d-genus">'+esc(p.genus)+'</p>'
     +'<div class="types">'+p.types.map(typePill).join("")+'</div>'
     +'<p class="d-flavor">'+esc(p.flavor)+'”</p>'
     +'<div class="d-actions">'
-    +'<button class="toggle'+(state.detailShiny?" on":"")+'" id="dShiny" style="height:46px">✨ '+(state.detailShiny?"Shiny form":"See shiny")+'</button>'
+    +'<button class="toggle'+(state.holo?" on":"")+'" id="dHolo" style="height:46px" aria-pressed="'+state.holo+'">✨ Holo foil</button>'
     +'<button class="toggle" id="dCompare" style="height:46px">VS Compare</button>'
     +'</div>'
     +'<div class="facts">'
@@ -813,7 +855,7 @@ function openDetail(id){
       const sp=byId[s.id];
       return (i>0?'<div class="evo-arrow">→</div>':"")
         +'<button class="evo'+(s.id===p.id?" current":"")+'" data-evo="'+s.id+'" style="--c:'+TYPE_COLORS[sp.types[0]]+'">'
-        +'<img loading="lazy" src="'+art(sp,state.detailShiny)+'" alt="'+esc(sp.name)+'"><b>'+esc(sp.name)+'</b>'
+        +'<div class="foil evo-foil"><img loading="lazy" decoding="async" width="600" height="825" src="'+art(sp,'low')+'" alt="'+esc(sp.name)+' — TCG card '+pad(sp.id)+'/165"></div><b>'+esc(sp.name)+'</b>'
         +'<span>№ '+pad(sp.id)+(s.how?" · "+esc(s.how):"")+'</span></button>';
     }).join("")
     +'</div>'
@@ -849,17 +891,8 @@ function openDetail(id){
     renderMoves();
   });
   document.querySelectorAll("[data-evo]").forEach(el=>el.onclick=()=>openDetail(+el.dataset.evo));
-  const shinyBtn=document.getElementById("dShiny");
-  shinyBtn.onclick=()=>{
-    state.detailShiny=!state.detailShiny;
-    document.getElementById("dImg").src=art(p,state.detailShiny);
-    shinyBtn.classList.toggle("on",state.detailShiny);
-    shinyBtn.innerHTML="✨ "+(state.detailShiny?"Shiny form":"See shiny");
-    document.querySelectorAll("[data-evo] img").forEach(img=>{
-      const sp=byId[+img.closest("[data-evo]").dataset.evo];
-      img.src=art(sp,state.detailShiny);
-    });
-  };
+  attachTilt(document.getElementById("dFoil"));
+  document.getElementById("dHolo").onclick=()=>setHolo(!state.holo);
   document.getElementById("dCompare").onclick=()=>{
     if(!state.compare.includes(p.id))toggleCompare(p.id);
     closeOverlay();
