@@ -1,0 +1,1586 @@
+/*
+  The Lab — homelab diagram styles (lab.html only).
+  Loaded after style.css, which provides the shared design tokens
+  (--ink, --muted, --accent, --line) and base page styles.
+  Sections: diagram frame, services sidebar, network bus,
+  zones/connectors, Tailscale mesh + Pegasus tiles, Jarvis node,
+  responsive/embed sizing fixes at the end (order matters —
+  later blocks intentionally override earlier ones).
+*/
+/* ===== rich topology diagram (Will Grana-inspired, Pierce's actual stack) ===== */
+.lab-diagram {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  gap: 1.1rem;
+  background: #070b11;
+  border: 1px solid var(--line);
+  padding: 1.4rem;
+  position: relative;
+  overflow: hidden;
+}
+.lab-diagram::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 78% 8%, rgba(34, 211, 238, 0.1), transparent 42%),
+    radial-gradient(circle at 12% 92%, rgba(52, 211, 153, 0.07), transparent 40%);
+  pointer-events: none;
+}
+.dg-services {
+  position: relative;
+  border-right: 1px solid var(--line);
+  padding-right: 1.1rem;
+}
+.dg-services h3 {
+  font-family: Anton, sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+.dg-services h3 em {
+  font-size: 1.15em;
+}
+.dg-services .dg-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.dg-services ul {
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+}
+.dg-services li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #d7e3f0;
+}
+.dg-services li img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+  margin-top: 0.1rem;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
+}
+.dg-services li b {
+  display: block;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+.dg-services li span {
+  color: var(--muted);
+}
+.dg-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+.dg-main {
+  --dg-a: clamp(230px, 24vw, 300px);
+  --dg-device-h: 78px;
+}
+.dg-top {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr auto;
+  align-items: start;
+  gap: 0;
+}
+.dg-node {
+  text-align: center;
+  padding: 0 0.2rem;
+}
+.dg-top .dg-node:first-child,
+.dg-top .dg-node:last-child {
+  width: min(210px, 22vw);
+}
+.dg-top .dg-cloud {
+  width: 100%;
+}
+.dg-node .dg-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-top: 0.45rem;
+}
+.dg-node .dg-sub2 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.dg-cloud {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  max-width: 100%;
+  height: var(--dg-device-h);
+}
+.dg-cloud svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dg-cloud b {
+  position: relative;
+  font-family: Anton, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: #0a0e14;
+}
+.dg-cloud.ts b {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+}
+.dg-cloud.ts img {
+  width: 30px;
+  height: 30px;
+}
+.dg-device {
+  height: var(--dg-device-h);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.dg-device svg {
+  height: 74px;
+  width: auto;
+}
+.dg-link-h {
+  height: 2px;
+  min-width: 20px;
+  margin-top: calc(var(--dg-device-h) / 2);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 13px);
+  opacity: 0.85;
+  animation: dgflow 1s linear infinite;
+}
+/* router→UniFi: UniFi node is wider than its centred icon, so extend the
+   dashed segment across that dead space to the icon edge (fibre-side gap) */
+.dg-top .dg-link-h:nth-child(4) {
+  width: calc(100% + max(0px, (min(210px, 22vw) - 111px)/2));
+}
+@keyframes dgflow {
+  to {
+    background-position: 13px 0;
+  }
+}
+.dg-drop {
+  position: relative;
+  height: 44px;
+  --dg-home-x: calc(var(--dg-a)/2);
+  --dg-mesh-x: calc(var(--dg-a) + 124px + (100% - var(--dg-a) - 124px) * 0.78);
+}
+.dg-drop i {
+  position: absolute;
+  display: block;
+}
+.dg-bus-stem {
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 50%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, #22d3ee 0 7px, transparent 7px 13px);
+  animation: dgflow-v 1s linear infinite;
+}
+/* bus splits at the centre junction: left half flows LEFT toward At Home,
+   right half flows RIGHT toward the mesh (Pierce: "half of the lines going
+   right, the other half going left") */
+.dg-bus-bar {
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(90deg, #22d3ee 0 7px, transparent 7px 13px);
+  animation: dgflow 1s linear infinite;
+}
+.dg-bus-bar-left {
+  left: var(--dg-home-x);
+  right: 50%;
+  animation-direction: reverse;
+}
+.dg-bus-bar-right {
+  left: 50%;
+  right: calc(100% - var(--dg-mesh-x));
+}
+.dg-bus-home,
+.dg-bus-mesh {
+  top: 50%;
+  width: 2px;
+  height: 50%;
+  transform: translateX(-50%);
+}
+.dg-bus-home {
+  left: var(--dg-home-x);
+  background: repeating-linear-gradient(180deg, #fbbf24 0 7px, transparent 7px 13px);
+  animation: dgflow-v 1s linear infinite;
+}
+.dg-bus-mesh {
+  left: var(--dg-mesh-x);
+  background: repeating-linear-gradient(180deg, #22d3ee 0 7px, transparent 7px 13px);
+  animation: dgflow-v 1s linear infinite;
+}
+.dg-bus-home::after,
+.dg-bus-mesh::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+.dg-bus-home::after {
+  border-top: 9px solid #fbbf24;
+}
+.dg-bus-mesh::after {
+  border-top: 9px solid #22d3ee;
+}
+.dg-bus-dot {
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22d3ee;
+  transform: translate(-50%, -50%);
+}
+@keyframes dgflow-v {
+  to {
+    background-position: 0 13px;
+  }
+}
+.dg-stage {
+  display: grid;
+  grid-template-columns: var(--dg-a) 124px 1fr;
+  grid-template-rows: auto auto;
+  gap: 1rem 0;
+  align-items: stretch;
+}
+.dg-zone {
+  border: 1px solid;
+  border-radius: 14px;
+  padding: 1rem 0.9rem 1.1rem;
+  position: relative;
+}
+.dg-zone h4 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.dg-zone-clients {
+  grid-column: 1;
+  grid-row: 1;
+  background: rgba(251, 191, 36, 0.055);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+.dg-zone-clients h4 {
+  color: #fcd34d;
+}
+.dg-zone-remote {
+  grid-column: 1;
+  grid-row: 2;
+  background: rgba(167, 139, 250, 0.055);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+.dg-zone-remote h4 {
+  color: #c4b5fd;
+}
+.dg-clients {
+  display: grid;
+  gap: 1.05rem;
+}
+.dg-client {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d7e3f0;
+  text-align: center;
+}
+.dg-client svg {
+  width: 52px;
+  height: 40px;
+  stroke: #e5edf7;
+  fill: none;
+  stroke-width: 2.4;
+}
+.dg-remote-devices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.dg-conn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 0.2rem;
+}
+.dg-conn-lan {
+  grid-column: 2;
+  grid-row: 1;
+}
+.dg-conn-tunnel {
+  grid-column: 2;
+  grid-row: 2;
+}
+.dg-conn .dg-arrow {
+  width: 100%;
+  height: 2px;
+  position: relative;
+}
+.dg-conn .dg-arrow::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: inherit;
+  transform: translateY(-50%);
+}
+.dg-conn-tunnel .dg-arrow::before {
+  background: #a78bfa;
+}
+.dg-conn .dg-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 9px solid;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.dg-conn-lan .dg-arrow {
+  background: #fbbf24;
+}
+.dg-conn-lan .dg-arrow::after {
+  border-left-color: #fbbf24;
+}
+.dg-conn-tunnel .dg-arrow {
+  background: repeating-linear-gradient(90deg, #a78bfa 0 7px, transparent 7px 13px);
+  animation: dgflow 1s linear infinite;
+}
+.dg-conn-tunnel .dg-arrow::after {
+  border-left-color: #a78bfa;
+}
+.dg-conn span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.dg-conn-lan span {
+  color: #fcd34d;
+}
+.dg-conn-tunnel span {
+  color: #c4b5fd;
+}
+/* Tailscale mesh envelope wrapping Pegasus — the VPN layer FOR the server */
+.dg-mesh {
+  grid-column: 3;
+  grid-row: 1/3;
+  position: relative;
+  border: 2px dashed rgba(167, 139, 250, 0.75);
+  border-radius: 18px;
+  background: rgba(167, 139, 250, 0.045);
+  padding: 1.7rem 1rem 1.1rem;
+}
+.dg-mesh-label {
+  position: absolute;
+  top: 0;
+  left: 1.4rem;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #0a0f18;
+  box-shadow:
+    0 0 0 4px #070b11,
+    0 0 16px 8px rgba(7, 11, 17, 0.78);
+  border: 1px solid rgba(167, 139, 250, 0.75);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ddd6fe;
+  white-space: nowrap;
+}
+.dg-mesh-label img {
+  width: 20px;
+  height: 20px;
+}
+.dg-pipeline {
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(0.58rem, 1vw, 0.72rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-top: clamp(0.6rem, 1.6vh, 1rem);
+}
+.dg-mesh-note {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+/* Jarvis node: AI assistant reaching Pegasus over the mesh (not on the server) */
+.dg-jarvis {
+  position: relative;
+  margin-top: clamp(0.6rem, 1.6vh, 1rem);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1px dashed rgba(34, 211, 238, 0.65);
+  border-radius: 12px;
+  background: rgba(34, 211, 238, 0.06);
+  padding: 0.55rem 0.9rem;
+}
+.dg-jarvis::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * clamp(0.6rem, 1.6vh, 1rem));
+  width: 2px;
+  height: clamp(0.6rem, 1.6vh, 1rem);
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, #22d3ee 0 5px, transparent 5px 9px);
+  animation: dgflow-v 1s linear infinite;
+}
+.dg-jarvis svg {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.55));
+}
+.dg-jarvis .dg-rings {
+  transform-origin: 32px 32px;
+  animation: dgspin 24s linear infinite;
+}
+@keyframes dgspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dg-jarvis b {
+  display: block;
+  font-family: Anton, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  color: #a5f3fc;
+  line-height: 1.1;
+}
+.dg-jarvis span {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 0.15rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-jarvis::before,
+  .dg-jarvis .dg-rings {
+    animation: none;
+  }
+}
+.dg-server {
+  background: rgba(7, 14, 10, 0.55);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 12px;
+  padding: 1rem 0.8rem 0.9rem;
+}
+.dg-server-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: Anton, sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.15rem;
+}
+.dg-server-sub {
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.dg-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.9rem 0.5rem;
+}
+.dg-svc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d7e3f0;
+}
+.dg-svc img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  transition: transform 0.2s;
+}
+.dg-svc:hover img {
+  transform: scale(1.12);
+}
+.dg-svc span {
+  color: var(--muted);
+  font-size: 0.56rem;
+}
+.dg-svc span.dg-docker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: #7dd3fc;
+  border: 1px solid rgba(36, 150, 237, 0.55);
+  background: rgba(36, 150, 237, 0.12);
+  border-radius: 999px;
+  padding: 0.14rem 0.5rem 0.14rem 0.38rem;
+  letter-spacing: 0.1em;
+}
+.dg-svc span.dg-docker img {
+  width: 15px;
+  height: 15px;
+  filter: none;
+}
+.dg-svc:hover span.dg-docker img {
+  transform: none;
+}
+.dg-dns {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px dashed rgba(228, 0, 43, 0.55);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fecdd3;
+  text-align: center;
+}
+.dg-dns img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+}
+.dg-caption {
+  position: relative;
+  margin-top: 1.1rem;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-link-h,
+  .dg-drop i,
+  .dg-conn-tunnel .dg-arrow {
+    animation: none;
+  }
+}
+@media (max-width: 980px) {
+  .lab-diagram {
+    grid-template-columns: 1fr;
+    padding: 1.1rem;
+  }
+  .dg-services {
+    order: 2;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    padding: 1.1rem 0 0;
+  }
+  .dg-services ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dg-main {
+    --dg-device-h: 64px;
+  }
+  .dg-cloud {
+    width: 118px;
+  }
+  .dg-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 0.6rem;
+  }
+  .dg-zone-clients {
+    grid-column: 1;
+    grid-row: auto;
+    order: 1;
+  }
+  .dg-conn-lan {
+    grid-column: 1;
+    grid-row: auto;
+    order: 2;
+  }
+  .dg-zone-remote {
+    grid-column: 1;
+    grid-row: auto;
+    order: 3;
+  }
+  .dg-conn-tunnel {
+    grid-column: 1;
+    grid-row: auto;
+    order: 4;
+  }
+  .dg-mesh {
+    grid-column: 1;
+    grid-row: auto;
+    order: 5;
+    margin-top: 0.9rem;
+  }
+  .dg-conn {
+    flex-direction: row;
+    gap: 0.7rem;
+    padding: 0.15rem 0;
+  }
+  .dg-conn .dg-arrow {
+    width: 2px;
+    height: 34px;
+    flex: none;
+  }
+  .dg-conn-lan .dg-arrow {
+    background: #fbbf24;
+  }
+  .dg-conn-tunnel .dg-arrow {
+    background: repeating-linear-gradient(180deg, #a78bfa 0 7px, transparent 7px 13px);
+    animation: dgflow-v 1s linear infinite;
+  }
+  .dg-conn .dg-arrow::before {
+    left: 50%;
+    top: -1px;
+    transform: translateX(-50%);
+  }
+  .dg-conn .dg-arrow::after {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -1px;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 0;
+  }
+  .dg-conn-lan .dg-arrow::after {
+    border-top: 9px solid #fbbf24;
+  }
+  .dg-conn-tunnel .dg-arrow::after {
+    border-top: 9px solid #a78bfa;
+  }
+  .dg-mesh-label {
+    font-size: 0.56rem;
+    padding: 0.4rem 0.7rem;
+    max-width: 94%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .dg-drop {
+    display: none;
+  }
+  .dg-clients {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dg-logo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .dg-services ul {
+    grid-template-columns: 1fr;
+  }
+  .dg-cloud {
+    width: 118px;
+    height: 64px;
+  }
+  .dg-device svg {
+    height: 56px;
+  }
+  .dg-logo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dg-svc img {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ===== full-screen homelab (Pierce: "just the homelab") ===== */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+main#lab-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.lab-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(0.5rem, 1.4vh, 1.4rem) clamp(0.6rem, 1.6vw, 1.4rem);
+}
+.lab-diagram {
+  flex: 1 0 auto;
+  overflow: visible;
+  border: none;
+  padding: clamp(0.8rem, 1.8vh, 1.8rem) clamp(0.8rem, 1.5vw, 1.5rem);
+  grid-template-columns: minmax(240px, 292px) 1fr;
+  gap: clamp(1rem, 1.9vw, 1.9rem);
+}
+.dg-services {
+  padding-right: clamp(1.1rem, 2.4vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.dg-services h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+}
+.dg-services ul {
+  gap: clamp(0.35rem, 1vh, 0.85rem);
+}
+.dg-services li {
+  font-size: clamp(0.88rem, 1.1vw, 1rem);
+}
+.dg-services li img {
+  width: 30px;
+  height: 30px;
+}
+.dg-services li b {
+  font-size: 1rem;
+}
+.dg-main {
+  justify-content: center;
+}
+.dg-main {
+  --dg-device-h: clamp(62px, 11vh, 104px);
+}
+.dg-cloud {
+  width: min(210px, 22vw);
+}
+.dg-cloud b {
+  font-size: 1.4rem;
+}
+.dg-device svg {
+  height: calc(var(--dg-device-h) - 6px);
+}
+.dg-node .dg-label {
+  font-size: 0.82rem;
+}
+.dg-node .dg-sub2 {
+  font-size: 0.68rem;
+}
+.dg-drop {
+  height: clamp(34px, 6vh, 56px);
+}
+.dg-zone {
+  padding: clamp(0.8rem, 1.8vh, 1.3rem) 1.1rem;
+}
+.dg-zone h4 {
+  font-size: 0.78rem;
+}
+.dg-client {
+  font-size: 0.74rem;
+}
+.dg-client svg {
+  width: clamp(48px, 7vh, 66px);
+  height: clamp(36px, 5.5vh, 50px);
+}
+.dg-conn span {
+  font-size: 0.64rem;
+}
+.dg-mesh {
+  padding: clamp(1.4rem, 3vh, 2rem) 1rem clamp(0.9rem, 2vh, 1.3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.dg-mesh-label {
+  font-size: 0.76rem;
+  padding: 0.55rem 1.2rem;
+}
+.dg-server {
+  padding: clamp(0.9rem, 2vh, 1.4rem) 0.85rem clamp(0.8rem, 1.8vh, 1.2rem);
+}
+.dg-server-head {
+  font-size: clamp(1.6rem, min(3vw, 5vh), 2.6rem);
+}
+.dg-server-sub {
+  font-size: 0.7rem;
+  margin-bottom: 1.3rem;
+}
+.dg-logo-grid {
+  gap: clamp(0.7rem, 1.8vh, 1.3rem) 0.7rem;
+}
+.dg-svc {
+  font-size: 0.74rem;
+}
+.dg-svc img {
+  width: clamp(40px, min(4.4vw, 7.5vh), 68px);
+  height: clamp(40px, min(4.4vw, 7.5vh), 68px);
+}
+.dg-svc span {
+  font-size: 0.64rem;
+}
+.dg-pipeline {
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(0.58rem, 1vw, 0.72rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-top: clamp(0.6rem, 1.6vh, 1rem);
+}
+.dg-mesh-note {
+  font-size: 0.7rem;
+}
+.dg-dns {
+  font-size: 0.68rem;
+  padding: 0.7rem;
+}
+.dg-caption {
+  font-size: 0.74rem;
+  margin-top: clamp(0.7rem, 1.8vh, 1.3rem);
+}
+.dg-clients {
+  gap: clamp(0.6rem, 1.6vh, 1.05rem);
+}
+.dg-dns {
+  margin-top: clamp(0.6rem, 1.6vh, 1rem);
+}
+@media (max-width: 980px) {
+  .lab-diagram {
+    grid-template-columns: 1fr;
+  }
+  .dg-services {
+    order: 2;
+    padding: 1.1rem 0 0;
+  }
+  .dg-stage {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .dg-top .dg-node:first-child,
+  .dg-top .dg-node:last-child {
+    width: min(118px, 30vw);
+  }
+  .dg-main {
+    --dg-device-h: 64px;
+  }
+  .dg-device svg {
+    height: 56px;
+  }
+  .dg-svc img {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* ===== pure embed: diagram only, fills iframe ===== */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #070b11;
+}
+body {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+}
+main#lab-main {
+  height: 100dvh;
+  display: flex;
+}
+.lab-stage {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+}
+.lab-diagram {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  border: none;
+}
+@media (max-width: 980px) {
+  body {
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  body::-webkit-scrollbar {
+    display: none;
+  }
+  main#lab-main {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .lab-diagram {
+    height: auto;
+    min-height: 100dvh;
+  }
+}
+@media (max-height: 560px) and (min-width: 981px) {
+  .dg-services ul {
+    gap: 0.45rem;
+  }
+  .dg-drop {
+    height: 18px;
+  }
+}
+/* fit-width: never clip right edge in embed at mid viewports */
+.lab-diagram,
+.dg-main,
+.dg-stage,
+.dg-mesh,
+.dg-server {
+  min-width: 0;
+}
+@media (max-width: 1400px) and (min-width: 1181px) {
+  .lab-diagram {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 0.9rem;
+  }
+  .dg-services {
+    padding-right: 0.9rem;
+  }
+  .dg-services h3 {
+    font-size: 1.6rem;
+  }
+  .dg-services .dg-sub {
+    margin-bottom: 0.6rem;
+  }
+  .dg-services ul {
+    gap: 0.45rem;
+  }
+  .dg-services li {
+    font-size: 0.78rem;
+    line-height: 1.3;
+    gap: 0.5rem;
+  }
+  .dg-services li img {
+    width: 22px;
+    height: 22px;
+  }
+  .dg-services li b {
+    font-size: 0.84rem;
+    line-height: 1.2;
+  }
+  .dg-services li div {
+    min-width: 0;
+  }
+  .dg-main {
+    --dg-a: 165px;
+  }
+  .dg-stage {
+    grid-template-columns: var(--dg-a) 112px minmax(0, 1fr);
+  }
+  .dg-conn span {
+    font-size: 0.58rem;
+  }
+  .dg-drop {
+    --dg-mesh-x: calc(var(--dg-a) + 112px + (100% - var(--dg-a) - 112px) * 0.78);
+  }
+  .dg-mesh {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+  .dg-server {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+  .dg-logo-grid {
+    gap: 0.9rem 0.55rem;
+  }
+  .dg-svc img {
+    width: 48px;
+    height: 48px;
+  }
+  .dg-svc span.dg-docker {
+    font-size: 0.56rem;
+    padding: 0.12rem 0.4rem;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+  }
+  .dg-svc span.dg-docker img {
+    width: 12px;
+    height: 12px;
+  }
+}
+/* desktop embeds (16/9 iframe): compact vertically so the caption always fits */
+@media (min-width: 1181px) {
+  .dg-main {
+    min-height: 0;
+  }
+  .dg-stage {
+    flex: 1;
+    min-height: 0;
+  }
+  .dg-caption {
+    flex: none;
+  }
+}
+@media (max-height: 900px) and (min-width: 1181px) {
+  .lab-diagram {
+    padding: 0.9rem 1.2rem;
+  }
+  .dg-main {
+    --dg-device-h: clamp(52px, 9vh, 78px);
+  }
+  .dg-drop {
+    height: clamp(22px, 4vh, 36px);
+  }
+  .dg-mesh {
+    padding: 1rem 0.9rem 0.7rem;
+  }
+  .dg-server {
+    padding: 0.8rem 0.8rem 0.7rem;
+  }
+  .dg-server-sub {
+    margin-bottom: 0.7rem;
+  }
+  .dg-logo-grid {
+    gap: 0.6rem 0.7rem;
+  }
+  .dg-svc img {
+    width: clamp(36px, min(4vw, 6.5vh), 52px);
+    height: clamp(36px, min(4vw, 6.5vh), 52px);
+  }
+  .dg-pipeline {
+    margin-top: 0.5rem;
+  }
+  .dg-jarvis {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.7rem;
+  }
+  .dg-mesh-note {
+    margin-top: 0.45rem;
+  }
+  .dg-caption {
+    margin-top: 0.55rem;
+    font-size: 0.68rem;
+  }
+  .dg-services ul {
+    gap: 0.45rem;
+  }
+  .dg-zone {
+    padding: 0.7rem 1rem;
+  }
+  .dg-dns {
+    margin-top: 0.5rem;
+    padding: 0.55rem;
+  }
+}
+@media (max-width: 1180px) {
+  body {
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  body::-webkit-scrollbar {
+    display: none;
+  }
+  main#lab-main {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .lab-diagram {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 100dvh;
+    padding: 0.85rem;
+  }
+  .dg-mesh {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+  .dg-server {
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
+  }
+  .dg-services {
+    order: 2;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    padding: 1.1rem 0 0;
+  }
+  .dg-services ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dg-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 0.6rem;
+  }
+  .dg-zone-clients,
+  .dg-conn-lan,
+  .dg-zone-remote,
+  .dg-conn-tunnel,
+  .dg-mesh {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .dg-zone-clients {
+    order: 1;
+  }
+  .dg-conn-lan {
+    order: 2;
+  }
+  .dg-zone-remote {
+    order: 3;
+  }
+  .dg-conn-tunnel {
+    order: 4;
+  }
+  .dg-mesh {
+    order: 5;
+    margin-top: 0.9rem;
+  }
+  .dg-conn {
+    flex-direction: row;
+    gap: 0.7rem;
+    padding: 0.15rem 0;
+  }
+  .dg-conn .dg-arrow {
+    width: 2px;
+    height: 34px;
+    flex: none;
+  }
+  .dg-drop {
+    display: none;
+  }
+  .dg-clients {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dg-logo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* phone widths: must follow the 1180px block so it wins the cascade */
+@media (max-width: 520px) {
+  .dg-logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dg-services ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dg-svc {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dg-services li div {
+    min-width: 0;
+  }
+  .dg-svc span.dg-docker {
+    font-size: 0.56rem;
+    padding: 0.12rem 0.4rem;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+  }
+  .dg-svc span.dg-docker img {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (min-width: 1181px) {
+  .dg-stage {
+    grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .dg-zone {
+    display: flex;
+    flex-direction: column;
+  }
+  .dg-clients {
+    flex: 1;
+    align-content: space-evenly;
+  }
+  .dg-remote-devices {
+    flex: 1;
+    align-items: center;
+  }
+  .dg-mesh {
+    justify-content: flex-start;
+    padding-bottom: 0.85rem;
+  }
+  .dg-server {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .dg-logo-grid {
+    flex: 1;
+    align-content: space-evenly;
+  }
+  .dg-jarvis {
+    padding: 0.7rem 0.95rem;
+  }
+  .dg-mesh-note {
+    margin-top: 0.75rem;
+  }
+}
+@media (max-width: 1180px) {
+  .dg-conn span {
+    text-align: left;
+  }
+}
+/* Pegasus fill (Pierce: "a lot of space in pegasus"): 9 services as a
+   3x3 of proper tiles with big icons — no empty fifth cell, no void band
+   above the pipeline. Away devices centred + bigger to kill its upper void. */
+@media (min-width: 1181px) {
+  .dg-server {
+    justify-content: flex-start;
+  }
+  .dg-logo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.7rem, 1.6vh, 1.1rem);
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    align-content: space-evenly;
+  }
+  .dg-svc {
+    background: rgba(255, 255, 255, 0.032);
+    border: 1px solid rgba(148, 197, 255, 0.1);
+    border-radius: 14px;
+    padding: clamp(0.7rem, 1.8vh, 1.15rem) 0.5rem;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    justify-content: center;
+  }
+  .dg-svc img {
+    width: clamp(56px, min(6vw, 9.5vh), 88px);
+    height: clamp(56px, min(6vw, 9.5vh), 88px);
+  }
+  .dg-svc span {
+    font-size: 0.68rem;
+  }
+  .dg-svc span.dg-docker {
+    font-size: 0.64rem;
+    padding: 0.2rem 0.6rem 0.2rem 0.45rem;
+  }
+  .dg-svc span.dg-docker img {
+    width: 17px;
+    height: 17px;
+  }
+  .dg-pipeline {
+    margin-top: clamp(0.7rem, 1.6vh, 1rem);
+    padding-top: clamp(0.55rem, 1.3vh, 0.85rem);
+    border-top: 1px solid rgba(148, 197, 255, 0.12);
+  }
+  .dg-remote-devices {
+    align-content: center;
+    gap: 1rem;
+  }
+  .dg-zone-remote .dg-client {
+    font-size: 0.8rem;
+    gap: 0.55rem;
+  }
+  .dg-zone-remote .dg-client svg {
+    width: clamp(56px, 8vh, 76px);
+    height: clamp(44px, 6.2vh, 60px);
+  }
+}
+@media (max-height: 900px) and (min-width: 1181px) {
+  .dg-logo-grid {
+    gap: 0.55rem;
+  }
+  .dg-svc {
+    padding: 0.55rem 0.4rem;
+    gap: 0.35rem;
+    font-size: 0.74rem;
+  }
+  .dg-svc img {
+    width: clamp(40px, 6.8vh, 56px);
+    height: clamp(40px, 6.8vh, 56px);
+  }
+  .dg-pipeline {
+    margin-top: 0.5rem;
+    padding-top: 0.45rem;
+  }
+  .dg-zone-remote .dg-client svg {
+    width: 52px;
+    height: 42px;
+  }
+}
+
+/* caption-overlap fix (QA 283c961): stage content must shrink to the frame.
+   Jarvis bar, remote line and caption are pinned flex-none; the 3x3 grid
+   rows are minmax(0,1fr) and tile icons scale with vh so mesh content can
+   never overflow into the caption at desktop embed or compact heights. */
+@media (min-width: 1181px) {
+  .dg-main {
+    justify-content: flex-start;
+    min-height: 0;
+    height: 100%;
+  }
+  .dg-top,
+  .dg-drop,
+  .dg-caption {
+    flex: none;
+  }
+  .dg-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .dg-zone {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .dg-mesh {
+    min-height: 0;
+  }
+  .dg-server {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .dg-logo-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .dg-svc {
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(0.45rem, 1.2vh, 0.9rem) 0.5rem;
+  }
+  .dg-svc img {
+    width: clamp(44px, min(5vw, 6vh), 68px);
+    height: clamp(44px, min(5vw, 6vh), 68px);
+  }
+  .dg-pipeline {
+    flex: none;
+  }
+  .dg-jarvis {
+    flex: none;
+  }
+  .dg-mesh-note {
+    flex: none;
+  }
+}
+@media (max-height: 900px) and (min-width: 1181px) {
+  .dg-svc {
+    padding: 0.45rem 0.4rem;
+  }
+  .dg-svc img {
+    width: clamp(36px, 5.5vh, 50px);
+    height: clamp(36px, 5.5vh, 50px);
+  }
+  .dg-server-head {
+    font-size: 1.5rem;
+  }
+  .dg-server-sub {
+    margin-bottom: 0.5rem;
+  }
+  .dg-mesh {
+    padding-top: 1.2rem;
+    padding-bottom: 0.6rem;
+  }
+  .dg-jarvis {
+    padding: 0.45rem 0.7rem;
+    margin-top: 0.5rem;
+  }
+  .dg-jarvis svg {
+    width: 36px;
+    height: 36px;
+  }
+  .dg-mesh-note {
+    margin-top: 0.45rem;
+  }
+  .dg-caption {
+    margin-top: 0.5rem;
+  }
+}
+@media (max-height: 700px) and (min-width: 1181px) {
+  .dg-svc img {
+    width: clamp(28px, 4.6vh, 38px);
+    height: clamp(28px, 4.6vh, 38px);
+  }
+  .dg-svc {
+    font-size: 0.66rem;
+    gap: 0.25rem;
+    padding: 0.35rem 0.35rem;
+  }
+  .dg-server {
+    padding: 0.6rem 0.7rem 0.55rem;
+  }
+  .dg-pipeline {
+    margin-top: 0.4rem;
+    padding-top: 0.35rem;
+  }
+  .dg-jarvis b {
+    font-size: 0.95rem;
+  }
+  .dg-jarvis span {
+    font-size: 0.54rem;
+  }
+}
+/* full-screen tile clip fix (Pierce screenshot c2b2489): at full-screen
+   viewport heights the tile content (icon+name+sublabel/pill) was taller
+   than its minmax(0,1fr) row, so overflow:hidden cut sublabels in half.
+   Tile internals now scale conservatively with vh at every desktop tier
+   so the whole stack always fits inside its row; embed heights included. */
+@media (min-width: 1181px) {
+  .dg-svc {
+    padding: clamp(0.4rem, 1vh, 0.75rem) 0.5rem;
+    gap: clamp(0.25rem, 0.7vh, 0.45rem);
+    font-size: 0.78rem;
+    line-height: 1.15;
+  }
+  .dg-svc img {
+    flex: none;
+    width: clamp(38px, min(4.5vw, 5vh), 60px);
+    height: clamp(38px, min(4.5vw, 5vh), 60px);
+  }
+  .dg-svc span {
+    font-size: 0.62rem;
+    line-height: 1.15;
+  }
+  .dg-svc span.dg-docker {
+    font-size: 0.58rem;
+    padding: 0.12rem 0.5rem 0.12rem 0.38rem;
+  }
+  .dg-svc span.dg-docker img {
+    width: 13px;
+    height: 13px;
+  }
+  .dg-server-sub {
+    margin-bottom: clamp(0.5rem, 1.4vh, 1rem);
+  }
+}
+@media (max-height: 900px) and (min-width: 1181px) {
+  .dg-svc {
+    padding: 0.4rem 0.4rem;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+  }
+  .dg-svc img {
+    width: clamp(30px, 4.6vh, 44px);
+    height: clamp(30px, 4.6vh, 44px);
+  }
+  .dg-svc span {
+    font-size: 0.58rem;
+  }
+  .dg-svc span.dg-docker {
+    font-size: 0.54rem;
+    padding: 0.1rem 0.42rem 0.1rem 0.32rem;
+  }
+  .dg-svc span.dg-docker img {
+    width: 11px;
+    height: 11px;
+  }
+}
+@media (max-height: 700px) and (min-width: 1181px) {
+  .dg-svc {
+    padding: 0.32rem 0.35rem;
+    gap: 0.22rem;
+    font-size: 0.66rem;
+  }
+  .dg-svc img {
+    width: clamp(24px, 4vh, 34px);
+    height: clamp(24px, 4vh, 34px);
+  }
+  .dg-svc span {
+    font-size: 0.54rem;
+  }
+}
+
+/* At Home DNS pill clip fix (Pierce, full-screen): the clients stack
+   (heading + 3 devices + gaps) plus the DNS pill was taller than its
+   stage row at full-screen heights, so the zone's overflow:hidden cut
+   the pill at the panel's bottom edge. Device icons/gaps now scale
+   with vh, the clients grid may shrink, and the pill is pinned
+   flex:none so it always renders whole inside the panel. */
+@media (min-width: 1181px) {
+  .dg-zone-clients h4 {
+    flex: none;
+    margin-bottom: clamp(0.4rem, 1.2vh, 1rem);
+  }
+  .dg-zone-clients .dg-clients {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: clamp(0.35rem, 1.2vh, 1.05rem);
+  }
+  .dg-zone-clients .dg-client {
+    gap: clamp(0.15rem, 0.5vh, 0.35rem);
+    min-height: 0;
+  }
+  .dg-zone-clients .dg-client svg {
+    flex: none;
+    width: clamp(40px, 6vh, 66px);
+    height: clamp(30px, 4.6vh, 50px);
+  }
+  .dg-dns {
+    flex: none;
+    margin-top: clamp(0.45rem, 1.2vh, 1rem);
+    padding: clamp(0.45rem, 1vh, 0.7rem);
+  }
+  .dg-dns img {
+    width: clamp(18px, 2.6vh, 24px);
+    height: clamp(18px, 2.6vh, 24px);
+  }
+}
