@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Lab — Pierce Miller's Homelab</title>
-<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server and Immich photo library, UniFi networking, Tailscale mesh VPN, Pi-hole DNS ad blocking, Docker containers running Immich and Pi-hole, and a Sonarr, Radarr, Prowlarr and Requestrr automation stack — nothing exposed publicly.">
+<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server and Immich photo library, UniFi networking, Tailscale mesh VPN, Pi-hole DNS ad blocking, Docker containers running Immich, Pi-hole and Vaultwarden, and a Sonarr, Radarr, Prowlarr and Requestrr automation stack — nothing exposed publicly.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0E14'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%2322D3EE' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -309,7 +309,7 @@ main#lab-main{height:100dvh;display:flex}
    above the pipeline. Away devices centred + bigger to kill its upper void. */
 @media(min-width:1181px){
  .dg-server{justify-content:flex-start}
- .dg-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,1.6vh,1.1rem);width:100%;max-width:820px;margin:0 auto;align-content:space-evenly}
+ .dg-logo-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.7rem,1.6vh,1.1rem);width:100%;max-width:980px;margin:0 auto;align-content:space-evenly}
  .dg-svc{background:rgba(255,255,255,.032);border:1px solid rgba(148,197,255,.10);border-radius:14px;padding:clamp(.7rem,1.8vh,1.15rem) .5rem;gap:.5rem;font-size:.82rem;justify-content:center}
  .dg-svc img{width:clamp(56px,min(6vw,9.5vh),88px);height:clamp(56px,min(6vw,9.5vh),88px)}
  .dg-svc span{font-size:.68rem}
@@ -339,7 +339,7 @@ main#lab-main{height:100dvh;display:flex}
  .dg-zone{min-height:0;overflow:hidden}
  .dg-mesh{min-height:0}
  .dg-server{flex:1 1 auto;min-height:0}
- .dg-logo-grid{flex:1 1 auto;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr))}
+ .dg-logo-grid{flex:1 1 auto;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
  .dg-svc{min-height:0;overflow:hidden;padding:clamp(.45rem,1.2vh,.9rem) .5rem}
  .dg-svc img{width:clamp(44px,min(5vw,6vh),68px);height:clamp(44px,min(5vw,6vh),68px)}
  .dg-pipeline{flex:none}
@@ -390,12 +390,46 @@ main#lab-main{height:100dvh;display:flex}
  .dg-svc img{width:clamp(24px,4vh,34px);height:clamp(24px,4vh,34px)}
  .dg-svc span{font-size:.54rem}
 }
+
+/* ===== mobile/tablet presentation (Pierce 28 Dec: pill clipping on iPad,
+   "find a better way to show on mobile devices") =====
+   <=1180px: simplified stacked topology — sidebar list hidden (the same
+   services are the Pegasus tiles), zones full-width in flow order
+   At Home -> Away -> Pegasus -> Jarvis, readable type, nothing clipped
+   or squished; page scrolls instead of shrinking. Desktop unchanged. */
+.dg-dns{box-sizing:border-box;max-width:100%;min-width:0;flex-wrap:wrap;line-height:1.45}
+.dg-dns span{min-width:0;overflow-wrap:break-word}
+@media(max-width:1180px){
+ .dg-services{display:none}
+ .lab-diagram{padding:1rem .85rem 1.2rem}
+ .dg-top{flex-wrap:wrap;gap:.6rem}
+ .dg-zone{padding:1rem .85rem}
+ .dg-dns{font-size:.66rem;letter-spacing:.06em;padding:.6rem .65rem;gap:.5rem}
+ .dg-dns img{width:20px;height:20px}
+ .dg-mesh-label{white-space:normal;text-align:center;line-height:1.4;max-width:92%}
+ .dg-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+ .dg-svc{background:rgba(255,255,255,.032);border:1px solid rgba(148,197,255,.10);border-radius:14px;padding:.8rem .4rem;gap:.4rem;font-size:.72rem;min-width:0;overflow-wrap:anywhere}
+ .dg-svc img{width:48px;height:48px}
+ .dg-svc span.dg-docker{font-size:.56rem;padding:.14rem .45rem .14rem .35rem;letter-spacing:.05em;white-space:normal;text-align:center}
+ .dg-pipeline{line-height:1.7;overflow-wrap:break-word}
+ .dg-jarvis{flex-wrap:wrap}
+ .dg-caption{line-height:1.7;overflow-wrap:break-word}
+ .dg-clients,.dg-remote-devices{flex-wrap:wrap}
+}
+@media(max-width:640px){
+ .dg-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dg-svc img{width:44px;height:44px}
+ .dg-dns{font-size:.62rem}
+ .dg-server-head{font-size:1.6rem}
+ .dg-mesh{padding-left:.6rem;padding-right:.6rem}
+ .dg-server{padding-left:.55rem;padding-right:.55rem}
+}
 </style>
 </head>
 <body>
 <main id="lab-main">
   <section class="lab-stage" aria-label="Homelab diagram">
-<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to run the homelab, deliver morning briefings and handle bookings. Pi-hole filters DNS on the home network, blocking ads for every device. Immich and Pi-hole run in Docker containers on Pegasus; Immich is the self-hosted photo library">
+<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to run the homelab, deliver morning briefings and handle bookings. Pi-hole filters DNS on the home network, blocking ads for every device. Immich, Pi-hole and Vaultwarden run in Docker containers on Pegasus; Immich is the self-hosted photo library and Vaultwarden is the self-hosted password vault">
       <!-- placeholders if Pierce supplies them: VLAN IDs, subnets, hardware models -->
       <aside class="dg-services">
         <h3>Home <em>Lab</em></h3>
@@ -411,7 +445,8 @@ main#lab-main{height:100dvh;display:flex}
           <li><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>Tailscale</b><span>Mesh VPN wrapping Pegasus</span></div></li>
           <li><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>UniFi</b><span>Wi-Fi access point</span></div></li>
           <li><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async"><div><b>Pi-hole</b><span>Ad blocking (DNS) · Docker</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async"><div><b>Docker</b><span>Runs Immich + Pi-hole</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/vaultwarden/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>Vaultwarden</b><span>Self-hosted password vault · Docker</span></div></li>
+          <li><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async"><div><b>Docker</b><span>Runs Immich + Pi-hole + Vaultwarden</span></div></li>
         </ul>
       </aside>
       <div class="dg-main">
@@ -440,7 +475,7 @@ main#lab-main{height:100dvh;display:flex}
               <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="22" y="3" width="20" height="42" rx="4"/><path d="M29 39h6"/></svg>Phone</div>
               <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="7" width="40" height="28" rx="3"/><path d="M6 42h52l-4-7H10Z"/></svg>Laptop</div>
             </div>
-            <p class="dg-dns"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async">DNS → Pi-hole · Ads blocked</p>
+            <p class="dg-dns"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async"><span>DNS → Pi-hole · Ads blocked</span></p>
           </div>
           <div class="dg-conn dg-conn-lan" aria-hidden="true"><div class="dg-arrow"></div><span>LAN · UniFi<br>Pi-hole DNS</span></div>
           <div class="dg-zone dg-zone-remote">
@@ -466,6 +501,7 @@ main#lab-main{height:100dvh;display:flex}
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async">Tailscale<span>VPN agent</span></div>
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/qbittorrent" alt="qBittorrent logo" loading="lazy" decoding="async">qBittorrent<span>Downloads</span></div>
                 <div class="dg-svc"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="Pi-hole logo" loading="lazy" decoding="async">Pi-hole<span class="dg-docker"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async">DNS · Docker</span></div>
+                <div class="dg-svc"><img src="https://cdn.simpleicons.org/vaultwarden/FFFFFF" alt="Vaultwarden logo" loading="lazy" decoding="async">Vaultwarden<span class="dg-docker"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async">Vault · Docker</span></div>
               </div>
               <p class="dg-pipeline">Requestrr → Prowlarr → Sonarr / Radarr → qBittorrent → Library → Plex</p>
             </div>
