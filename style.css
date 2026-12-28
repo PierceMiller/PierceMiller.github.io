@@ -228,8 +228,8 @@ h2 em{font-size:.98em;vertical-align:-.015em;line-height:.9}
 .lab-embed-note a{color:var(--accent)}
 /* homepage embed presentation: taller frame so the diagram breathes (full-screen lab.html unchanged) */
 @media(min-width:1181px){.lab-embed iframe{aspect-ratio:auto;height:clamp(940px,56.25vw,1120px)}}
-@media(max-width:1180px) and (min-width:821px){.lab-embed iframe{aspect-ratio:auto;height:880px}}
-@media(max-width:820px){.lab-embed iframe{aspect-ratio:auto;height:min(165vw,880px);min-height:620px}}
+@media(max-width:1180px) and (min-width:821px){.lab-embed iframe{aspect-ratio:auto;height:1180px}}
+@media(max-width:820px){.lab-embed iframe{aspect-ratio:auto;height:min(260vw,1250px);min-height:900px}}
 
 /* mobile 375px */
 @media(max-width:480px){

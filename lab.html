@@ -390,6 +390,40 @@ main#lab-main{height:100dvh;display:flex}
  .dg-svc img{width:clamp(24px,4vh,34px);height:clamp(24px,4vh,34px)}
  .dg-svc span{font-size:.54rem}
 }
+
+/* ===== mobile/tablet presentation (Pierce 28 Dec: pill clipping on iPad,
+   "find a better way to show on mobile devices") =====
+   <=1180px: simplified stacked topology — sidebar list hidden (the same
+   services are the Pegasus tiles), zones full-width in flow order
+   At Home -> Away -> Pegasus -> Jarvis, readable type, nothing clipped
+   or squished; page scrolls instead of shrinking. Desktop unchanged. */
+.dg-dns{box-sizing:border-box;max-width:100%;min-width:0;flex-wrap:wrap;line-height:1.45}
+.dg-dns span{min-width:0;overflow-wrap:break-word}
+@media(max-width:1180px){
+ .dg-services{display:none}
+ .lab-diagram{padding:1rem .85rem 1.2rem}
+ .dg-top{flex-wrap:wrap;gap:.6rem}
+ .dg-zone{padding:1rem .85rem}
+ .dg-dns{font-size:.66rem;letter-spacing:.06em;padding:.6rem .65rem;gap:.5rem}
+ .dg-dns img{width:20px;height:20px}
+ .dg-mesh-label{white-space:normal;text-align:center;line-height:1.4;max-width:92%}
+ .dg-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+ .dg-svc{background:rgba(255,255,255,.032);border:1px solid rgba(148,197,255,.10);border-radius:14px;padding:.8rem .4rem;gap:.4rem;font-size:.72rem;min-width:0;overflow-wrap:anywhere}
+ .dg-svc img{width:48px;height:48px}
+ .dg-svc span.dg-docker{font-size:.56rem;padding:.14rem .45rem .14rem .35rem;letter-spacing:.05em;white-space:normal;text-align:center}
+ .dg-pipeline{line-height:1.7;overflow-wrap:break-word}
+ .dg-jarvis{flex-wrap:wrap}
+ .dg-caption{line-height:1.7;overflow-wrap:break-word}
+ .dg-clients,.dg-remote-devices{flex-wrap:wrap}
+}
+@media(max-width:640px){
+ .dg-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dg-svc img{width:44px;height:44px}
+ .dg-dns{font-size:.62rem}
+ .dg-server-head{font-size:1.6rem}
+ .dg-mesh{padding-left:.6rem;padding-right:.6rem}
+ .dg-server{padding-left:.55rem;padding-right:.55rem}
+}
 </style>
 </head>
 <body>
@@ -441,7 +475,7 @@ main#lab-main{height:100dvh;display:flex}
               <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="22" y="3" width="20" height="42" rx="4"/><path d="M29 39h6"/></svg>Phone</div>
               <div class="dg-client"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="7" width="40" height="28" rx="3"/><path d="M6 42h52l-4-7H10Z"/></svg>Laptop</div>
             </div>
-            <p class="dg-dns"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async">DNS → Pi-hole · Ads blocked</p>
+            <p class="dg-dns"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async"><span>DNS → Pi-hole · Ads blocked</span></p>
           </div>
           <div class="dg-conn dg-conn-lan" aria-hidden="true"><div class="dg-arrow"></div><span>LAN · UniFi<br>Pi-hole DNS</span></div>
           <div class="dg-zone dg-zone-remote">
