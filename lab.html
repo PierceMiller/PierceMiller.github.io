@@ -3,452 +3,31 @@
   EMBED SNIPPET — paste into any page (once merged to prod):
   <iframe src="https://piercemiller.github.io/lab.html" title="Pierce Miller's homelab" style="width:100%;aspect-ratio:16/9;border:0;display:block;background:#070B11" loading="lazy"></iframe>
   This page is diagram-only for embedding: no header, footer or chat widget.
+  Redesign 30 Dec 2026: services grouped (Media / Home services /
+  Infrastructure) inside Pegasus so the stack can keep growing; the old
+  sidebar list duplicated the tiles and was removed.
 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Lab — Pierce Miller's Homelab</title>
-<meta name="description" content="Inside Pierce Miller's homelab: Pegasus Plex media server and Immich photo library, UniFi networking, Tailscale mesh VPN, Pi-hole DNS ad blocking, Docker containers running Immich, Pi-hole and Vaultwarden, and a Sonarr, Radarr, Prowlarr and Requestrr automation stack — nothing exposed publicly.">
+<meta name="description" content="Inside Pierce Miller's homelab: the Pegasus server running Plex and Tautulli, Immich photos, Pi-hole DNS ad blocking and Vaultwarden in Docker, a Sonarr, Radarr, Prowlarr and Requestrr media stack, UniFi Wi-Fi and a Tailscale mesh VPN — nothing exposed publicly.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0E14'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%2322D3EE' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
-<style>/* ===== rich topology diagram (Will Grana-inspired, Pierce's actual stack) ===== */
-.lab-diagram{display:grid;grid-template-columns:248px 1fr;gap:1.1rem;background:#070B11;border:1px solid var(--line);padding:1.4rem;position:relative;overflow:hidden}
-.lab-diagram::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 8%,rgba(34,211,238,.10),transparent 42%),radial-gradient(circle at 12% 92%,rgba(52,211,153,.07),transparent 40%);pointer-events:none}
-.dg-services{position:relative;border-right:1px solid var(--line);padding-right:1.1rem}
-.dg-services h3{font-family:Anton,sans-serif;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.2rem}
-.dg-services h3 em{font-size:1.15em}
-.dg-services .dg-sub{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
-.dg-services ul{list-style:none;display:grid;gap:.85rem}
-.dg-services li{display:flex;gap:.65rem;align-items:flex-start;font-size:.82rem;line-height:1.45;color:#D7E3F0}
-.dg-services li img{width:26px;height:26px;object-fit:contain;flex:none;margin-top:.1rem;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
-.dg-services li b{display:block;color:var(--ink);font-size:.86rem}
-.dg-services li span{color:var(--muted)}
-.dg-main{position:relative;display:flex;flex-direction:column;gap:0;min-width:0}
-.dg-main{--dg-a:clamp(230px,24vw,300px);--dg-device-h:78px}
-.dg-top{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:start;gap:0}
-.dg-node{text-align:center;padding:0 .2rem}
-.dg-top .dg-node:first-child,.dg-top .dg-node:last-child{width:min(210px,22vw)}
-.dg-top .dg-cloud{width:100%}
-.dg-node .dg-label{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:.45rem}
-.dg-node .dg-sub2{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-.dg-cloud{position:relative;display:inline-flex;align-items:center;justify-content:center;width:150px;max-width:100%;height:var(--dg-device-h)}
-.dg-cloud svg{position:absolute;inset:0;width:100%;height:100%}
-.dg-cloud b{position:relative;font-family:Anton,sans-serif;font-size:1.05rem;letter-spacing:.06em;color:#0A0E14}
-.dg-cloud.ts b{color:#fff;display:flex;align-items:center;gap:.45rem;font-size:.95rem}
-.dg-cloud.ts img{width:30px;height:30px}
-.dg-device{height:var(--dg-device-h);display:flex;align-items:flex-end;justify-content:center}
-.dg-device svg{height:74px;width:auto}
-.dg-link-h{height:2px;min-width:20px;margin-top:calc(var(--dg-device-h)/2);background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 13px);opacity:.85;animation:dgflow 1s linear infinite}
-/* router→UniFi: UniFi node is wider than its centred icon, so extend the
-   dashed segment across that dead space to the icon edge (fibre-side gap) */
-.dg-top .dg-link-h:nth-child(4){width:calc(100% + max(0px,(min(210px,22vw) - 111px)/2))}
-@keyframes dgflow{to{background-position:13px 0}}
-.dg-drop{position:relative;height:44px;--dg-home-x:calc(var(--dg-a)/2);--dg-mesh-x:calc(var(--dg-a) + 124px + (100% - var(--dg-a) - 124px)*.78)}
-.dg-drop i{position:absolute;display:block}
-.dg-bus-stem{left:50%;top:0;width:2px;height:50%;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
-/* bus splits at the centre junction: left half flows LEFT toward At Home,
-   right half flows RIGHT toward the mesh (Pierce: "half of the lines going
-   right, the other half going left") */
-.dg-bus-bar{top:50%;height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow 1s linear infinite}
-.dg-bus-bar-left{left:var(--dg-home-x);right:50%;animation-direction:reverse}
-.dg-bus-bar-right{left:50%;right:calc(100% - var(--dg-mesh-x))}
-.dg-bus-home,.dg-bus-mesh{top:50%;width:2px;height:50%;transform:translateX(-50%)}
-.dg-bus-home{left:var(--dg-home-x);background:repeating-linear-gradient(180deg,#FBBF24 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
-.dg-bus-mesh{left:var(--dg-mesh-x);background:repeating-linear-gradient(180deg,#22D3EE 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
-.dg-bus-home::after,.dg-bus-mesh::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent}
-.dg-bus-home::after{border-top:9px solid #FBBF24}
-.dg-bus-mesh::after{border-top:9px solid #22D3EE}
-.dg-bus-dot{left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#22D3EE;transform:translate(-50%,-50%)}
-@keyframes dgflow-v{to{background-position:0 13px}}
-.dg-stage{display:grid;grid-template-columns:var(--dg-a) 124px 1fr;grid-template-rows:auto auto;gap:1rem 0;align-items:stretch}
-.dg-zone{border:1px solid;border-radius:14px;padding:1rem .9rem 1.1rem;position:relative}
-.dg-zone h4{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;margin-bottom:1rem}
-.dg-zone-clients{grid-column:1;grid-row:1;background:rgba(251,191,36,.055);border-color:rgba(251,191,36,.35)}
-.dg-zone-clients h4{color:#FCD34D}
-.dg-zone-remote{grid-column:1;grid-row:2;background:rgba(167,139,250,.055);border-color:rgba(167,139,250,.35)}
-.dg-zone-remote h4{color:#C4B5FD}
-.dg-clients{display:grid;gap:1.05rem}
-.dg-client{display:flex;flex-direction:column;align-items:center;gap:.35rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#D7E3F0;text-align:center}
-.dg-client svg{width:52px;height:40px;stroke:#E5EDF7;fill:none;stroke-width:2.4}
-.dg-remote-devices{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.dg-conn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;padding:0 .2rem}
-.dg-conn-lan{grid-column:2;grid-row:1}
-.dg-conn-tunnel{grid-column:2;grid-row:2}
-.dg-conn .dg-arrow{width:100%;height:2px;position:relative}
-.dg-conn .dg-arrow::before{content:"";position:absolute;left:-1px;top:50%;width:7px;height:7px;border-radius:50%;background:inherit;transform:translateY(-50%)}
-.dg-conn-tunnel .dg-arrow::before{background:#A78BFA}
-.dg-conn .dg-arrow::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:9px solid;border-top:5px solid transparent;border-bottom:5px solid transparent}
-.dg-conn-lan .dg-arrow{background:#FBBF24}
-.dg-conn-lan .dg-arrow::after{border-left-color:#FBBF24}
-.dg-conn-tunnel .dg-arrow{background:repeating-linear-gradient(90deg,#A78BFA 0 7px,transparent 7px 13px);animation:dgflow 1s linear infinite}
-.dg-conn-tunnel .dg-arrow::after{border-left-color:#A78BFA}
-.dg-conn span{font-family:"JetBrains Mono",monospace;font-size:.54rem;letter-spacing:.07em;text-transform:uppercase;text-align:center;line-height:1.55;white-space:nowrap}
-.dg-conn-lan span{color:#FCD34D}
-.dg-conn-tunnel span{color:#C4B5FD}
-/* Tailscale mesh envelope wrapping Pegasus — the VPN layer FOR the server */
-.dg-mesh{grid-column:3;grid-row:1/3;position:relative;border:2px dashed rgba(167,139,250,.75);border-radius:18px;background:rgba(167,139,250,.045);padding:1.7rem 1rem 1.1rem}
-.dg-mesh-label{position:absolute;top:0;left:1.4rem;transform:translateY(-50%);z-index:2;display:flex;align-items:center;gap:.55rem;background:#0A0F18;box-shadow:0 0 0 4px #070B11,0 0 16px 8px rgba(7,11,17,.78);border:1px solid rgba(167,139,250,.75);border-radius:999px;padding:.45rem 1rem;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#DDD6FE;white-space:nowrap}
-.dg-mesh-label img{width:20px;height:20px}
-.dg-pipeline{font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,1vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:clamp(.6rem,1.6vh,1rem)}
-.dg-mesh-note{margin-top:.9rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#C4B5FD}
-/* Jarvis node: AI assistant reaching Pegasus over the mesh (not on the server) */
-.dg-jarvis{position:relative;margin-top:clamp(.6rem,1.6vh,1rem);display:flex;align-items:center;gap:.85rem;border:1px dashed rgba(34,211,238,.65);border-radius:12px;background:rgba(34,211,238,.06);padding:.55rem .9rem}
-.dg-jarvis::before{content:"";position:absolute;left:50%;top:calc(-1 * clamp(.6rem,1.6vh,1rem));width:2px;height:clamp(.6rem,1.6vh,1rem);transform:translateX(-50%);background:repeating-linear-gradient(180deg,#22D3EE 0 5px,transparent 5px 9px);animation:dgflow-v 1s linear infinite}
-.dg-jarvis svg{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 10px rgba(34,211,238,.55))}
-.dg-jarvis .dg-rings{transform-origin:32px 32px;animation:dgspin 24s linear infinite}
-@keyframes dgspin{to{transform:rotate(360deg)}}
-.dg-jarvis b{display:block;font-family:Anton,sans-serif;font-size:1.05rem;letter-spacing:.14em;color:#A5F3FC;line-height:1.1}
-.dg-jarvis span{display:block;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.55;margin-top:.15rem}
-@media (prefers-reduced-motion:reduce){.dg-jarvis::before,.dg-jarvis .dg-rings{animation:none}}
-.dg-server{background:rgba(7,14,10,.55);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:1rem .8rem .9rem}
-.dg-server-head{display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:Anton,sans-serif;font-size:1.5rem;letter-spacing:.05em;margin-bottom:.15rem}
-.dg-server-sub{text-align:center;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
-.dg-logo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem .5rem}
-.dg-svc{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#D7E3F0}
-.dg-svc img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));transition:transform .2s}
-.dg-svc:hover img{transform:scale(1.12)}
-.dg-svc span{color:var(--muted);font-size:.56rem}
-.dg-svc span.dg-docker{display:inline-flex;align-items:center;gap:.32rem;color:#7DD3FC;border:1px solid rgba(36,150,237,.55);background:rgba(36,150,237,.12);border-radius:999px;padding:.14rem .5rem .14rem .38rem;letter-spacing:.1em}
-.dg-svc span.dg-docker img{width:15px;height:15px;filter:none}
-.dg-svc:hover span.dg-docker img{transform:none}
-.dg-dns{margin-top:1rem;display:flex;align-items:center;justify-content:center;gap:.55rem;border:1px dashed rgba(228,0,43,.55);border-radius:10px;padding:.55rem .7rem;font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:#FECDD3;text-align:center}
-.dg-dns img{width:24px;height:24px;object-fit:contain;flex:none}
-.dg-caption{position:relative;margin-top:1.1rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-@media (prefers-reduced-motion:reduce){.dg-link-h,.dg-drop i,.dg-conn-tunnel .dg-arrow{animation:none}}
-@media(max-width:980px){
- .lab-diagram{grid-template-columns:1fr;padding:1.1rem}
- .dg-services{order:2;border-right:0;border-top:1px solid var(--line);padding:1.1rem 0 0}
- .dg-services ul{grid-template-columns:1fr 1fr}
- .dg-main{--dg-device-h:64px}
- .dg-cloud{width:118px}
- .dg-stage{grid-template-columns:1fr;grid-template-rows:none;gap:.6rem}
- .dg-zone-clients{grid-column:1;grid-row:auto;order:1}
- .dg-conn-lan{grid-column:1;grid-row:auto;order:2}
- .dg-zone-remote{grid-column:1;grid-row:auto;order:3}
- .dg-conn-tunnel{grid-column:1;grid-row:auto;order:4}
- .dg-mesh{grid-column:1;grid-row:auto;order:5;margin-top:.9rem}
- .dg-conn{flex-direction:row;gap:.7rem;padding:.15rem 0}
- .dg-conn .dg-arrow{width:2px;height:34px;flex:none}
- .dg-conn-lan .dg-arrow{background:#FBBF24}
- .dg-conn-tunnel .dg-arrow{background:repeating-linear-gradient(180deg,#A78BFA 0 7px,transparent 7px 13px);animation:dgflow-v 1s linear infinite}
- .dg-conn .dg-arrow::before{left:50%;top:-1px;transform:translateX(-50%)}
- .dg-conn .dg-arrow::after{right:auto;left:50%;top:auto;bottom:-1px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}
- .dg-conn-lan .dg-arrow::after{border-top:9px solid #FBBF24}
- .dg-conn-tunnel .dg-arrow::after{border-top:9px solid #A78BFA}
- .dg-mesh-label{font-size:.56rem;padding:.4rem .7rem;max-width:94%;left:50%;transform:translate(-50%,-50%)}
- .dg-drop{display:none}
- .dg-clients{grid-template-columns:repeat(3,1fr)}
- .dg-logo-grid{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:520px){
- .dg-services ul{grid-template-columns:1fr}
- .dg-cloud{width:118px;height:64px}
- .dg-device svg{height:56px}
- .dg-logo-grid{grid-template-columns:repeat(2,1fr)}
- .dg-svc img{width:46px;height:46px}
-}
-
-/* ===== full-screen homelab (Pierce: "just the homelab") ===== */
-body{display:flex;flex-direction:column;min-height:100svh}
-main#lab-main{flex:1;display:flex;flex-direction:column}
-.lab-stage{flex:1;display:flex;flex-direction:column;padding:clamp(.5rem,1.4vh,1.4rem) clamp(.6rem,1.6vw,1.4rem)}
-.lab-diagram{flex:1 0 auto;overflow:visible;border:none;padding:clamp(.8rem,1.8vh,1.8rem) clamp(.8rem,1.5vw,1.5rem);grid-template-columns:minmax(240px,292px) 1fr;gap:clamp(1rem,1.9vw,1.9rem)}
-.dg-services{padding-right:clamp(1.1rem,2.4vw,2.4rem);display:flex;flex-direction:column;justify-content:center}
-.dg-services h3{font-size:clamp(1.6rem,2.4vw,2.2rem)}
-.dg-services ul{gap:clamp(.35rem,1vh,.85rem)}
-.dg-services li{font-size:clamp(.88rem,1.1vw,1rem)}
-.dg-services li img{width:30px;height:30px}
-.dg-services li b{font-size:1rem}
-.dg-main{justify-content:center}
-.dg-main{--dg-device-h:clamp(62px,11vh,104px)}
-.dg-cloud{width:min(210px,22vw)}
-.dg-cloud b{font-size:1.4rem}
-.dg-device svg{height:calc(var(--dg-device-h) - 6px)}
-.dg-node .dg-label{font-size:.82rem}
-.dg-node .dg-sub2{font-size:.68rem}
-.dg-drop{height:clamp(34px,6vh,56px)}
-.dg-zone{padding:clamp(.8rem,1.8vh,1.3rem) 1.1rem}
-.dg-zone h4{font-size:.78rem}
-.dg-client{font-size:.74rem}
-.dg-client svg{width:clamp(48px,7vh,66px);height:clamp(36px,5.5vh,50px)}
-.dg-conn span{font-size:.64rem}
-.dg-mesh{padding:clamp(1.4rem,3vh,2rem) 1rem clamp(.9rem,2vh,1.3rem);display:flex;flex-direction:column;justify-content:center}
-.dg-mesh-label{font-size:.76rem;padding:.55rem 1.2rem}
-.dg-server{padding:clamp(.9rem,2vh,1.4rem) .85rem clamp(.8rem,1.8vh,1.2rem)}
-.dg-server-head{font-size:clamp(1.6rem,min(3vw,5vh),2.6rem)}
-.dg-server-sub{font-size:.7rem;margin-bottom:1.3rem}
-.dg-logo-grid{gap:clamp(.7rem,1.8vh,1.3rem) .7rem}
-.dg-svc{font-size:.74rem}
-.dg-svc img{width:clamp(40px,min(4.4vw,7.5vh),68px);height:clamp(40px,min(4.4vw,7.5vh),68px)}
-.dg-svc span{font-size:.64rem}
-.dg-pipeline{font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,1vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:clamp(.6rem,1.6vh,1rem)}
-.dg-mesh-note{font-size:.7rem}
-.dg-dns{font-size:.68rem;padding:.7rem}
-.dg-caption{font-size:.74rem;margin-top:clamp(.7rem,1.8vh,1.3rem)}
-.dg-clients{gap:clamp(.6rem,1.6vh,1.05rem)}
-.dg-dns{margin-top:clamp(.6rem,1.6vh,1rem)}
-@media(max-width:980px){
- .lab-diagram{grid-template-columns:1fr}
- .dg-services{order:2;padding:1.1rem 0 0}
- .dg-stage{grid-template-columns:1fr}
-}
-@media(max-width:520px){
- .dg-top .dg-node:first-child,.dg-top .dg-node:last-child{width:min(118px,30vw)}
- .dg-main{--dg-device-h:64px}.dg-device svg{height:56px}
- .dg-svc img{width:52px;height:52px}
-}
-
-/* ===== pure embed: diagram only, fills iframe ===== */
-html,body{height:100%;margin:0;background:#070B11}
-body{display:block;min-height:0;overflow:hidden}
-main#lab-main{height:100dvh;display:flex}
-.lab-stage{flex:1;min-height:0;padding:0}
-.lab-diagram{flex:1;min-height:0;height:100%;border:none}
-@media(max-width:980px){
- body{overflow-y:auto;scrollbar-width:none}
- body::-webkit-scrollbar{display:none}
- main#lab-main{height:auto;min-height:100dvh}
- .lab-diagram{height:auto;min-height:100dvh}
-}
-@media(max-height:560px) and (min-width:981px){
- .dg-services ul{gap:.45rem}
- .dg-drop{height:18px}
-}
-/* fit-width: never clip right edge in embed at mid viewports */
-.lab-diagram,.dg-main,.dg-stage,.dg-mesh,.dg-server{min-width:0}
-@media(max-width:1400px) and (min-width:1181px){
- .lab-diagram{grid-template-columns:210px minmax(0,1fr);gap:.9rem;padding:.9rem}
- .dg-services{padding-right:.9rem}
- .dg-services h3{font-size:1.6rem}
- .dg-services .dg-sub{margin-bottom:.6rem}
- .dg-services ul{gap:.45rem}
- .dg-services li{font-size:.78rem;line-height:1.3;gap:.5rem}
- .dg-services li img{width:22px;height:22px}
- .dg-services li b{font-size:.84rem;line-height:1.2}
- .dg-services li div{min-width:0}
- .dg-main{--dg-a:165px}
- .dg-stage{grid-template-columns:var(--dg-a) 112px minmax(0,1fr)}
- .dg-conn span{font-size:.58rem}
- .dg-drop{--dg-mesh-x:calc(var(--dg-a) + 112px + (100% - var(--dg-a) - 112px)*.78)}
- .dg-mesh{padding-left:.9rem;padding-right:.9rem}
- .dg-server{padding-left:.7rem;padding-right:.7rem}
- .dg-logo-grid{gap:.9rem .55rem}
- .dg-svc img{width:48px;height:48px}
- .dg-svc span.dg-docker{font-size:.56rem;padding:.12rem .4rem;white-space:nowrap;letter-spacing:.06em}
- .dg-svc span.dg-docker img{width:12px;height:12px}
-}
-/* desktop embeds (16/9 iframe): compact vertically so the caption always fits */
-@media(min-width:1181px){
- .dg-main{min-height:0}
- .dg-stage{flex:1;min-height:0}
- .dg-caption{flex:none}
-}
-@media(max-height:900px) and (min-width:1181px){
- .lab-diagram{padding:.9rem 1.2rem}
- .dg-main{--dg-device-h:clamp(52px,9vh,78px)}
- .dg-drop{height:clamp(22px,4vh,36px)}
- .dg-mesh{padding:1rem .9rem .7rem}
- .dg-server{padding:.8rem .8rem .7rem}
- .dg-server-sub{margin-bottom:.7rem}
- .dg-logo-grid{gap:.6rem .7rem}
- .dg-svc img{width:clamp(36px,min(4vw,6.5vh),52px);height:clamp(36px,min(4vw,6.5vh),52px)}
- .dg-pipeline{margin-top:.5rem}
- .dg-jarvis{margin-top:.5rem;padding:.45rem .7rem}
- .dg-mesh-note{margin-top:.45rem}
- .dg-caption{margin-top:.55rem;font-size:.68rem}
- .dg-services ul{gap:.45rem}
- .dg-zone{padding:.7rem 1rem}
- .dg-dns{margin-top:.5rem;padding:.55rem}
-}
-@media(max-width:1180px){
- body{overflow-y:auto;scrollbar-width:none}
- body::-webkit-scrollbar{display:none}
- main#lab-main{height:auto;min-height:100dvh}
- .lab-diagram{grid-template-columns:minmax(0,1fr);height:auto;min-height:100dvh;padding:.85rem}
- .dg-mesh{padding-left:.85rem;padding-right:.85rem}
- .dg-server{padding-left:.65rem;padding-right:.65rem}
- .dg-services{order:2;border-right:0;border-top:1px solid var(--line);padding:1.1rem 0 0}
- .dg-services ul{grid-template-columns:1fr 1fr}
- .dg-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:.6rem}
- .dg-zone-clients,.dg-conn-lan,.dg-zone-remote,.dg-conn-tunnel,.dg-mesh{grid-column:1;grid-row:auto}
- .dg-zone-clients{order:1}.dg-conn-lan{order:2}.dg-zone-remote{order:3}.dg-conn-tunnel{order:4}
- .dg-mesh{order:5;margin-top:.9rem}
- .dg-conn{flex-direction:row;gap:.7rem;padding:.15rem 0}
- .dg-conn .dg-arrow{width:2px;height:34px;flex:none}
- .dg-drop{display:none}
- .dg-clients{grid-template-columns:repeat(3,1fr)}
- .dg-logo-grid{grid-template-columns:repeat(3,1fr)}
-}
-/* phone widths: must follow the 1180px block so it wins the cascade */
-@media(max-width:520px){
- .dg-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .dg-services ul{grid-template-columns:minmax(0,1fr)}
- .dg-svc{min-width:0;overflow-wrap:anywhere}
- .dg-services li div{min-width:0}
- .dg-svc span.dg-docker{font-size:.56rem;padding:.12rem .4rem;white-space:nowrap;letter-spacing:.06em}
- .dg-svc span.dg-docker img{width:12px;height:12px}
-}
-@media(min-width:1181px){
- .dg-stage{grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
- .dg-zone{display:flex;flex-direction:column}
- .dg-clients{flex:1;align-content:space-evenly}
- .dg-remote-devices{flex:1;align-items:center}
- .dg-mesh{justify-content:flex-start;padding-bottom:.85rem}
- .dg-server{flex:1;display:flex;flex-direction:column;justify-content:center}
- .dg-logo-grid{flex:1;align-content:space-evenly}
- .dg-jarvis{padding:.7rem .95rem}
- .dg-mesh-note{margin-top:.75rem}
-}
-@media(max-width:1180px){.dg-conn span{text-align:left}}
-/* Pegasus fill (Pierce: "a lot of space in pegasus"): 9 services as a
-   3x3 of proper tiles with big icons — no empty fifth cell, no void band
-   above the pipeline. Away devices centred + bigger to kill its upper void. */
-@media(min-width:1181px){
- .dg-server{justify-content:flex-start}
- .dg-logo-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.7rem,1.6vh,1.1rem);width:100%;max-width:980px;margin:0 auto;align-content:space-evenly}
- .dg-svc{background:rgba(255,255,255,.032);border:1px solid rgba(148,197,255,.10);border-radius:14px;padding:clamp(.7rem,1.8vh,1.15rem) .5rem;gap:.5rem;font-size:.82rem;justify-content:center}
- .dg-svc img{width:clamp(56px,min(6vw,9.5vh),88px);height:clamp(56px,min(6vw,9.5vh),88px)}
- .dg-svc span{font-size:.68rem}
- .dg-svc span.dg-docker{font-size:.64rem;padding:.2rem .6rem .2rem .45rem}
- .dg-svc span.dg-docker img{width:17px;height:17px}
- .dg-pipeline{margin-top:clamp(.7rem,1.6vh,1rem);padding-top:clamp(.55rem,1.3vh,.85rem);border-top:1px solid rgba(148,197,255,.12)}
- .dg-remote-devices{align-content:center;gap:1rem}
- .dg-zone-remote .dg-client{font-size:.8rem;gap:.55rem}
- .dg-zone-remote .dg-client svg{width:clamp(56px,8vh,76px);height:clamp(44px,6.2vh,60px)}
-}
-@media(max-height:900px) and (min-width:1181px){
- .dg-logo-grid{gap:.55rem}
- .dg-svc{padding:.55rem .4rem;gap:.35rem;font-size:.74rem}
- .dg-svc img{width:clamp(40px,6.8vh,56px);height:clamp(40px,6.8vh,56px)}
- .dg-pipeline{margin-top:.5rem;padding-top:.45rem}
- .dg-zone-remote .dg-client svg{width:52px;height:42px}
-}
-
-/* caption-overlap fix (QA 283c961): stage content must shrink to the frame.
-   Jarvis bar, remote line and caption are pinned flex-none; the 3x3 grid
-   rows are minmax(0,1fr) and tile icons scale with vh so mesh content can
-   never overflow into the caption at desktop embed or compact heights. */
-@media(min-width:1181px){
- .dg-main{justify-content:flex-start;min-height:0;height:100%}
- .dg-top,.dg-drop,.dg-caption{flex:none}
- .dg-stage{flex:1 1 auto;min-height:0}
- .dg-zone{min-height:0;overflow:hidden}
- .dg-mesh{min-height:0}
- .dg-server{flex:1 1 auto;min-height:0}
- .dg-logo-grid{flex:1 1 auto;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
- .dg-svc{min-height:0;overflow:hidden;padding:clamp(.45rem,1.2vh,.9rem) .5rem}
- .dg-svc img{width:clamp(44px,min(5vw,6vh),68px);height:clamp(44px,min(5vw,6vh),68px)}
- .dg-pipeline{flex:none}
- .dg-jarvis{flex:none}
- .dg-mesh-note{flex:none}
-}
-@media(max-height:900px) and (min-width:1181px){
- .dg-svc{padding:.45rem .4rem}
- .dg-svc img{width:clamp(36px,5.5vh,50px);height:clamp(36px,5.5vh,50px)}
- .dg-server-head{font-size:1.5rem}
- .dg-server-sub{margin-bottom:.5rem}
- .dg-mesh{padding-top:1.2rem;padding-bottom:.6rem}
- .dg-jarvis{padding:.45rem .7rem;margin-top:.5rem}
- .dg-jarvis svg{width:36px;height:36px}
- .dg-mesh-note{margin-top:.45rem}
- .dg-caption{margin-top:.5rem}
-}
-@media(max-height:700px) and (min-width:1181px){
- .dg-svc img{width:clamp(28px,4.6vh,38px);height:clamp(28px,4.6vh,38px)}
- .dg-svc{font-size:.66rem;gap:.25rem;padding:.35rem .35rem}
- .dg-server{padding:.6rem .7rem .55rem}
- .dg-pipeline{margin-top:.4rem;padding-top:.35rem}
- .dg-jarvis b{font-size:.95rem}
- .dg-jarvis span{font-size:.54rem}
-}
-/* full-screen tile clip fix (Pierce screenshot c2b2489): at full-screen
-   viewport heights the tile content (icon+name+sublabel/pill) was taller
-   than its minmax(0,1fr) row, so overflow:hidden cut sublabels in half.
-   Tile internals now scale conservatively with vh at every desktop tier
-   so the whole stack always fits inside its row; embed heights included. */
-@media(min-width:1181px){
- .dg-svc{padding:clamp(.4rem,1vh,.75rem) .5rem;gap:clamp(.25rem,.7vh,.45rem);font-size:.78rem;line-height:1.15}
- .dg-svc img{flex:none;width:clamp(38px,min(4.5vw,5vh),60px);height:clamp(38px,min(4.5vw,5vh),60px)}
- .dg-svc span{font-size:.62rem;line-height:1.15}
- .dg-svc span.dg-docker{font-size:.58rem;padding:.12rem .5rem .12rem .38rem}
- .dg-svc span.dg-docker img{width:13px;height:13px}
- .dg-server-sub{margin-bottom:clamp(.5rem,1.4vh,1rem)}
-}
-@media(max-height:900px) and (min-width:1181px){
- .dg-svc{padding:.4rem .4rem;gap:.3rem;font-size:.72rem}
- .dg-svc img{width:clamp(30px,4.6vh,44px);height:clamp(30px,4.6vh,44px)}
- .dg-svc span{font-size:.58rem}
- .dg-svc span.dg-docker{font-size:.54rem;padding:.1rem .42rem .1rem .32rem}
- .dg-svc span.dg-docker img{width:11px;height:11px}
-}
-@media(max-height:700px) and (min-width:1181px){
- .dg-svc{padding:.32rem .35rem;gap:.22rem;font-size:.66rem}
- .dg-svc img{width:clamp(24px,4vh,34px);height:clamp(24px,4vh,34px)}
- .dg-svc span{font-size:.54rem}
-}
-
-/* ===== mobile/tablet presentation (Pierce 28 Dec: pill clipping on iPad,
-   "find a better way to show on mobile devices") =====
-   <=1180px: simplified stacked topology — sidebar list hidden (the same
-   services are the Pegasus tiles), zones full-width in flow order
-   At Home -> Away -> Pegasus -> Jarvis, readable type, nothing clipped
-   or squished; page scrolls instead of shrinking. Desktop unchanged. */
-.dg-dns{box-sizing:border-box;max-width:100%;min-width:0;flex-wrap:wrap;line-height:1.45}
-.dg-dns span{min-width:0;overflow-wrap:break-word}
-@media(max-width:1180px){
- .dg-services{display:none}
- .lab-diagram{padding:1rem .85rem 1.2rem}
- .dg-top{flex-wrap:wrap;gap:.6rem}
- .dg-zone{padding:1rem .85rem}
- .dg-dns{flex-direction:column;font-size:.66rem;letter-spacing:.06em;line-height:1.65;padding:1.15rem 1.4rem;margin:.85rem .4rem 0;gap:.65rem;border-radius:14px}
- .dg-dns img{width:22px;height:22px}
- .dg-mesh-label{white-space:normal;text-align:center;line-height:1.4;max-width:92%}
- .dg-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
- .dg-svc{background:rgba(255,255,255,.032);border:1px solid rgba(148,197,255,.10);border-radius:14px;padding:.8rem .4rem;gap:.4rem;font-size:.72rem;min-width:0;overflow-wrap:anywhere}
- .dg-svc img{width:48px;height:48px}
- .dg-svc span.dg-docker{font-size:.56rem;padding:.14rem .45rem .14rem .35rem;letter-spacing:.05em;white-space:normal;text-align:center}
- .dg-pipeline{line-height:1.7;overflow-wrap:break-word}
- .dg-jarvis{flex-wrap:wrap}
- .dg-caption{line-height:1.7;overflow-wrap:break-word}
- .dg-clients,.dg-remote-devices{flex-wrap:wrap}
-}
-@media(max-width:640px){
- .dg-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .dg-svc img{width:44px;height:44px}
- .dg-dns{font-size:.62rem;padding:1.25rem 1.5rem;margin:.9rem .45rem 0;gap:.7rem}
- .dg-server-head{font-size:1.6rem}
- .dg-mesh{padding-left:.6rem;padding-right:.6rem}
- .dg-server{padding-left:.55rem;padding-right:.55rem}
-}
-</style>
+<link rel="stylesheet" href="./lab.css">
 </head>
 <body>
 <main id="lab-main">
   <section class="lab-stage" aria-label="Homelab diagram">
-<div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to run the homelab, deliver morning briefings and handle bookings. Pi-hole filters DNS on the home network, blocking ads for every device. Immich, Pi-hole and Vaultwarden run in Docker containers on Pegasus; Immich is the self-hosted photo library and Vaultwarden is the self-hosted password vault">
-      <!-- placeholders if Pierce supplies them: VLAN IDs, subnets, hardware models -->
-      <aside class="dg-services">
+    <div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. On Pegasus, media services are Plex, Tautulli, Sonarr, Radarr, Prowlarr, Requestrr and qBittorrent; home services are Immich, Pi-hole and Vaultwarden running in Docker; infrastructure is Docker, Tailscale and the UniFi access point. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to run the homelab, deliver morning briefings and handle bookings. Pi-hole filters DNS on the home network, blocking ads for every device.">
+      <header class="dg-head">
         <h3>Home <em>Lab</em></h3>
-        <p class="dg-sub">Services running</p>
-        <ul>
-          <li><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="" loading="lazy" decoding="async"><div><b>Plex</b><span>Media server + streaming</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/immich" alt="" loading="lazy" decoding="async"><div><b>Immich</b><span>Self-hosted photos · Docker</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/sonarr" alt="" loading="lazy" decoding="async"><div><b>Sonarr</b><span>Automated TV organisation</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/radarr" alt="" loading="lazy" decoding="async"><div><b>Radarr</b><span>Automated movie organisation</span></div></li>
-          <li><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="" loading="lazy" decoding="async"><div><b>Prowlarr</b><span>Unified indexer management</span></div></li>
-          <li><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="" loading="lazy" decoding="async"><div><b>Requestrr</b><span>Discord request front door</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/qbittorrent" alt="" loading="lazy" decoding="async"><div><b>qBittorrent</b><span>Download client</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>Tailscale</b><span>Mesh VPN wrapping Pegasus</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>UniFi</b><span>Wi-Fi access point</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="" loading="lazy" decoding="async"><div><b>Pi-hole</b><span>Ad blocking (DNS) · Docker</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/vaultwarden/FFFFFF" alt="" loading="lazy" decoding="async"><div><b>Vaultwarden</b><span>Self-hosted password vault · Docker</span></div></li>
-          <li><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async"><div><b>Docker</b><span>Runs Immich + Pi-hole + Vaultwarden</span></div></li>
-        </ul>
-      </aside>
+        <p class="dg-sub">12 services · grouped, room to grow</p>
+      </header>
       <div class="dg-main">
         <div class="dg-top">
           <div class="dg-node">
@@ -490,20 +69,38 @@ main#lab-main{height:100dvh;display:flex}
             <p class="dg-mesh-label"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="" loading="lazy" decoding="async">Tailscale Mesh — Encrypted VPN</p>
             <div class="dg-server">
               <p class="dg-server-head">PEGASUS</p>
-              <p class="dg-server-sub">Media, photos + automation stack</p>
-              <div class="dg-logo-grid">
-                <div class="dg-svc"><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async">Plex<span>Streaming</span></div>
-                <div class="dg-svc"><img src="https://cdn.simpleicons.org/immich" alt="Immich logo" loading="lazy" decoding="async">Immich<span class="dg-docker"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async">Photos · Docker</span></div>
-                <div class="dg-svc"><img src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async">Sonarr<span>TV</span></div>
-                <div class="dg-svc"><img src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async">Radarr<span>Movies</span></div>
-                <div class="dg-svc"><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async">Prowlarr<span>Indexers</span></div>
-                <div class="dg-svc"><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async">Requestrr<span>Requests</span></div>
-                <div class="dg-svc"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async">Tailscale<span>VPN agent</span></div>
-                <div class="dg-svc"><img src="https://cdn.simpleicons.org/qbittorrent" alt="qBittorrent logo" loading="lazy" decoding="async">qBittorrent<span>Downloads</span></div>
-                <div class="dg-svc"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="Pi-hole logo" loading="lazy" decoding="async">Pi-hole<span class="dg-docker"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async">DNS · Docker</span></div>
-                <div class="dg-svc"><img src="https://cdn.simpleicons.org/vaultwarden/FFFFFF" alt="Vaultwarden logo" loading="lazy" decoding="async">Vaultwarden<span class="dg-docker"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async">Vault · Docker</span></div>
+              <p class="dg-server-sub">One server · three groups of services</p>
+              <div class="dg-groups">
+                <section class="dg-group dg-group-media" aria-label="Media services">
+                  <h5>Media</h5>
+                  <div class="dg-tile-grid">
+                <div class="dg-svc dg-svc-featured"><img src="https://cdn.simpleicons.org/plex/E5A00D" alt="Plex logo" loading="lazy" decoding="async"><b>Plex</b><span>Streaming</span></div>
+                <div class="dg-svc "><img src="https://tautulli.com/images/logo.png" alt="Tautulli logo" loading="lazy" decoding="async"><b>Tautulli</b><span>Plex stats · alerts</span><span class="dg-docker"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async">Docker</span></div>
+                <div class="dg-svc "><img src="https://cdn.simpleicons.org/sonarr" alt="Sonarr logo" loading="lazy" decoding="async"><b>Sonarr</b><span>TV</span></div>
+                <div class="dg-svc "><img src="https://cdn.simpleicons.org/radarr" alt="Radarr logo" loading="lazy" decoding="async"><b>Radarr</b><span>Movies</span></div>
+                <div class="dg-svc "><img src="https://raw.githubusercontent.com/Prowlarr/Prowlarr/develop/Logo/256.png" alt="Prowlarr logo" loading="lazy" decoding="async"><b>Prowlarr</b><span>Indexers</span></div>
+                <div class="dg-svc "><img src="https://raw.githubusercontent.com/thomst08/requestrr/master/Logos/color_gradient.svg" alt="Requestrr logo" loading="lazy" decoding="async"><b>Requestrr</b><span>Requests</span></div>
+                <div class="dg-svc "><img src="https://cdn.simpleicons.org/qbittorrent" alt="qBittorrent logo" loading="lazy" decoding="async"><b>qBittorrent</b><span>Downloads</span></div>
+                  </div>
+                  <p class="dg-pipeline">Requestrr → Prowlarr → Sonarr / Radarr → qBittorrent → Library → Plex · Tautulli watches it all</p>
+                </section>
+                <section class="dg-group dg-group-home" aria-label="Home services">
+                  <h5>Home services</h5>
+                  <div class="dg-tile-stack">
+                <div class="dg-svc dg-svc-row"><img src="https://cdn.simpleicons.org/immich" alt="Immich logo" loading="lazy" decoding="async"><b>Immich</b><span>Photos</span><span class="dg-docker"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async">Docker</span></div>
+                <div class="dg-svc dg-svc-row"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="Pi-hole logo" loading="lazy" decoding="async"><b>Pi-hole</b><span>DNS · ads blocked</span><span class="dg-docker"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async">Docker</span></div>
+                <div class="dg-svc dg-svc-row"><img src="https://cdn.simpleicons.org/vaultwarden/FFFFFF" alt="Vaultwarden logo" loading="lazy" decoding="async"><b>Vaultwarden</b><span>Password vault</span><span class="dg-docker"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="" loading="lazy" decoding="async">Docker</span></div>
+                  </div>
+                </section>
               </div>
-              <p class="dg-pipeline">Requestrr → Prowlarr → Sonarr / Radarr → qBittorrent → Library → Plex</p>
+              <section class="dg-group dg-group-infra" aria-label="Infrastructure">
+                <h5>Infrastructure</h5>
+                <div class="dg-infra-row">
+                <div class="dg-svc dg-svc-infra"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker logo" loading="lazy" decoding="async"><b>Docker</b><span>Runs the containers</span></div>
+                <div class="dg-svc dg-svc-infra"><img src="https://cdn.simpleicons.org/tailscale/FFFFFF" alt="Tailscale logo" loading="lazy" decoding="async"><b>Tailscale</b><span>Mesh VPN</span></div>
+                <div class="dg-svc dg-svc-infra"><img src="https://cdn.simpleicons.org/ubiquiti/FFFFFF" alt="UniFi AP logo" loading="lazy" decoding="async"><b>UniFi AP</b><span>Wi-Fi</span></div>
+                </div>
+              </section>
             </div>
             <div class="dg-jarvis">
               <svg viewBox="0 0 64 64" aria-hidden="true"><g class="dg-rings" fill="none" stroke="#22D3EE"><circle cx="32" cy="32" r="27" stroke-width="2" stroke-dasharray="10 6" opacity=".55"/><circle cx="32" cy="32" r="19" stroke-width="2.5" stroke-dasharray="22 8" opacity=".8"/><circle cx="32" cy="32" r="11" stroke-width="2" opacity=".95"/></g><circle cx="32" cy="32" r="4.5" fill="#A5F3FC"/></svg>
