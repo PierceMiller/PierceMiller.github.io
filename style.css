@@ -653,3 +653,5 @@ img,svg,video{max-width:100%}
  .lab-card-wide{grid-column:1/-1;padding:.9rem 1rem}
 }
 @media(max-width:640px){.lab-mobile{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab-group-label{grid-column:1/-1;margin:.9rem 0 0;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#A5F3FC}
+.lab-group-label:first-child{margin-top:0}
