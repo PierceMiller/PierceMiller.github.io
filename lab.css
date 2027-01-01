@@ -278,7 +278,7 @@ main#lab-main { height: 100dvh; display: flex; }
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: .6rem;
 }
-.dg-tile-stack { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.dg-tile-stack { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: .5rem; }
 .dg-infra-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; width: 100%; max-width: 1060px; margin: 0 auto; }
 
 .dg-svc {
@@ -309,9 +309,12 @@ main#lab-main { height: 100dvh; display: flex; }
 .dg-svc-featured b { font-size: 1.05rem; letter-spacing: .1em; }
 .dg-svc-featured span { font-size: .66rem; }
 
-/* home-service tiles read as rows: icon left, text right */
-.dg-svc-row { flex-direction: row; justify-content: flex-start; text-align: left; gap: .8rem; padding: .55rem .9rem; }
-.dg-svc-row img { width: clamp(36px, min(4vw, 5.4vh), 52px); height: clamp(36px, min(4vw, 5.4vh), 52px); }
+/* home-service tiles read as rows: icon left, text right. Four stacked
+   rows share the height Media splits over two, so icons/gaps run smaller
+   here — otherwise content fills the tile and descriptions sit on the
+   bottom edge instead of inside the padding. */
+.dg-svc-row { flex-direction: row; justify-content: flex-start; text-align: left; gap: .8rem; padding: .65rem .9rem; }
+.dg-svc-row img { width: clamp(34px, min(3.8vw, 4.8vh), 46px); height: clamp(34px, min(3.8vw, 4.8vh), 46px); }
 .dg-svc-row .dg-svc-text { flex: 1 1 auto; align-items: flex-start; }
 .dg-svc-row b { white-space: nowrap; }
 
@@ -384,9 +387,9 @@ main#lab-main { height: 100dvh; display: flex; }
 @media (max-width: 1560px) and (min-width: 1181px) {
   .dg-main { --dg-a: clamp(196px, 17.5vw, 238px); }
   .dg-groups { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); }
-  .dg-svc-row { flex-direction: column; justify-content: center; text-align: center; gap: .35rem; padding: .5rem .45rem; }
-  .dg-svc-row .dg-svc-text { flex: none; align-items: center; }
-  .dg-svc-row img { width: clamp(34px, 4.6vh, 46px); height: clamp(34px, 4.6vh, 46px); }
+  .dg-svc-row { flex-direction: column; justify-content: center; text-align: center; gap: .3rem; padding: .55rem .45rem; }
+  .dg-svc-row .dg-svc-text { flex: none; align-items: center; gap: .18rem; }
+  .dg-svc-row img { width: clamp(29px, 3.8vh, 36px); height: clamp(29px, 3.8vh, 36px); }
 }
 
 /* compact desktop heights (16/9 embed) */
@@ -400,7 +403,10 @@ main#lab-main { height: 100dvh; display: flex; }
   .dg-group { padding: .55rem .6rem .5rem; }
   .dg-group h5 { margin-bottom: .45rem; }
   .dg-svc { padding: .4rem .4rem; gap: .22rem; }
+  .dg-tile-stack { gap: .45rem; }
+  .dg-svc-row { padding-top: .5rem; padding-bottom: .5rem; row-gap: .25rem; }
   .dg-svc img { width: clamp(28px, 4.4vh, 42px); height: clamp(28px, 4.4vh, 42px); }
+  .dg-tile-stack .dg-svc-row img { width: clamp(26px, 3.4vh, 32px); height: clamp(26px, 3.4vh, 32px); }
   .dg-svc-featured img { width: clamp(34px, 5.4vh, 52px); height: clamp(34px, 5.4vh, 52px); }
   .dg-svc b { font-size: .68rem; }
   .dg-svc span { font-size: .55rem; }
@@ -443,10 +449,10 @@ main#lab-main { height: 100dvh; display: flex; }
   .dg-groups { grid-template-columns: minmax(0, 1fr); }
   .dg-tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
   .dg-svc-featured { grid-column: span 1; }
-  .dg-tile-stack { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
+  .dg-tile-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
   .dg-svc { padding: .8rem .4rem; }
   .dg-svc img, .dg-svc-featured img { width: 48px; height: 48px; }
-  .dg-svc-row { flex-direction: column; text-align: center; justify-content: center; gap: .35rem; padding: .8rem .4rem; }
+  .dg-svc-row { flex-direction: column; text-align: center; justify-content: center; gap: .35rem; padding: .95rem .5rem; }
   .dg-svc-row .dg-svc-text { align-items: center; }
   .dg-dns { flex-direction: column; font-size: .66rem; letter-spacing: .06em; line-height: 1.65; padding: 1.1rem 1.3rem; margin: .85rem .3rem 0; gap: .6rem; border-radius: 14px; }
   .dg-jarvis { flex-wrap: wrap; }
