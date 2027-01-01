@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Lab — Pierce Miller's Homelab</title>
-<meta name="description" content="Inside Pierce Miller's homelab: the Pegasus server running Plex and Tautulli, Immich photos, Pi-hole DNS ad blocking and Vaultwarden in Docker, a Sonarr, Radarr, Prowlarr and Requestrr media stack, UniFi Wi-Fi and a Tailscale mesh VPN — nothing exposed publicly.">
+<meta name="description" content="Inside Pierce Miller's homelab: the Pegasus server running Plex and Tautulli, Immich photos, Pi-hole DNS ad blocking, Vaultwarden and a private security dashboard in Docker, a Sonarr, Radarr, Prowlarr and Requestrr media stack, UniFi Wi-Fi and a Tailscale mesh VPN — nothing exposed publicly.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0E14'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%2322D3EE' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +23,10 @@
 <body>
 <main id="lab-main">
   <section class="lab-stage" aria-label="Homelab diagram">
-    <div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. On Pegasus, media services are Plex, Tautulli, Sonarr, Radarr, Prowlarr, Requestrr and qBittorrent; home services are Immich, Pi-hole and Vaultwarden running in Docker; infrastructure is Docker, Tailscale and the UniFi access point. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to run the homelab, deliver morning briefings and handle bookings. Pi-hole filters DNS on the home network, blocking ads for every device.">
+    <div class="lab-diagram" role="img" aria-label="Homelab diagram: fibre internet into the router and UniFi access point. Home clients reach the Pegasus server over the local network. Pegasus sits inside a Tailscale mesh VPN boundary, and remote phone and laptop connect only through that encrypted Tailscale tunnel — no open ports. On Pegasus, media services are Plex, Tautulli, Sonarr, Radarr, Prowlarr, Requestrr and qBittorrent; home services are Immich, Pi-hole, Vaultwarden and a private security dashboard running in Docker; infrastructure is Docker, Tailscale and the UniFi access point. Jarvis, Pierce's AI assistant, also reaches Pegasus through the mesh to run the homelab, deliver morning briefings and handle bookings. Pi-hole filters DNS on the home network, blocking ads for every device.">
       <header class="dg-head">
         <h3>Home <em>Lab</em></h3>
-        <p class="dg-sub">12 services · grouped, room to grow</p>
+        <p class="dg-sub">13 services · grouped, room to grow</p>
       </header>
       <div class="dg-main">
         <div class="dg-top">
@@ -91,6 +91,7 @@
                 <div class="dg-svc dg-svc-row"><img src="https://cdn.simpleicons.org/immich" alt="Immich logo" loading="lazy" decoding="async"><div class="dg-svc-text"><b>Immich</b><span>Photos · Docker</span></div></div>
                 <div class="dg-svc dg-svc-row"><img src="https://cdn.simpleicons.org/pihole/E4002B" alt="Pi-hole logo" loading="lazy" decoding="async"><div class="dg-svc-text"><b>Pi-hole</b><span>DNS · ads blocked · Docker</span></div></div>
                 <div class="dg-svc dg-svc-row"><img src="https://cdn.simpleicons.org/vaultwarden/FFFFFF" alt="Vaultwarden logo" loading="lazy" decoding="async"><div class="dg-svc-text"><b>Vaultwarden</b><span>Password vault · Docker</span></div></div>
+                <div class="dg-svc dg-svc-row"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FCD34D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z'/%3E%3Ccircle cx='12' cy='11' r='3'/%3E%3C/svg%3E" alt="" loading="lazy" decoding="async"><div class="dg-svc-text"><b>Security</b><span>Camera dashboard · private · Docker</span></div></div>
                   </div>
                 </section>
               </div>
