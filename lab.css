@@ -278,7 +278,7 @@ main#lab-main { height: 100dvh; display: flex; }
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: .6rem;
 }
-.dg-tile-stack { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.dg-tile-stack { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: .6rem; }
 .dg-infra-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; width: 100%; max-width: 1060px; margin: 0 auto; }
 
 .dg-svc {
@@ -443,7 +443,7 @@ main#lab-main { height: 100dvh; display: flex; }
   .dg-groups { grid-template-columns: minmax(0, 1fr); }
   .dg-tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
   .dg-svc-featured { grid-column: span 1; }
-  .dg-tile-stack { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
+  .dg-tile-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
   .dg-svc { padding: .8rem .4rem; }
   .dg-svc img, .dg-svc-featured img { width: 48px; height: 48px; }
   .dg-svc-row { flex-direction: column; text-align: center; justify-content: center; gap: .35rem; padding: .8rem .4rem; }
